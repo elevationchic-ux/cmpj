@@ -85,6 +85,7 @@ const UI: Record<string, Entrée> = {
   'a11y.contrast': { fr: 'Contraste élevé', en: 'High contrast' },
   'a11y.print': { fr: 'Imprimer cette page', en: 'Print this page' },
   'a11y.new_tab': { fr: ' (nouvel onglet)', en: ' (new tab)' },
+  'footer.credit': { fr: 'Site conçu par CADC', en: 'Website designed by CADC' },
 
   // En-tête
   'header.menu': { fr: 'Menu', en: 'Menu' },

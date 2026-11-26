@@ -110,6 +110,7 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
         {estPresent(org.tutelle?.ministere)
           ? `${org.tutelle.ministere} ${estPresent(org.tutelle?.sigle) ? `(${org.tutelle.sigle})` : ''}`
           : ''}
+        {' · '}{t(lang, 'footer.credit')}
       </p>
       <p>© {annee} {org.denomination_courte ?? 'CMPJ Régional du Littoral'}.</p>
     </div>
