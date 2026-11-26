@@ -5,15 +5,16 @@
 // visiteurs qui ont demande moins d'animations. Purement decoratif.
 import IconFiliere from './IconFiliere.astro';
 
-// Les 7 metiers formes au Centre, avec leur direction de sortie.
+// Les 7 metiers formes au Centre, leur direction de sortie et leur couleur
+// (vert, brique, jaune : les trois couleurs du Centre, en alternance).
 const icones = [
-  { nom: 'metal', dx: '-190px', dy: '-150px', delai: '0.10s' },
-  { nom: 'electricite', dx: '185px', dy: '-160px', delai: '0.35s' },
-  { nom: 'textile', dx: '-205px', dy: '20px', delai: '0.60s' },
-  { nom: 'automobile', dx: '195px', dy: '30px', delai: '0.85s' },
-  { nom: 'menuiserie', dx: '-150px', dy: '165px', delai: '1.10s' },
-  { nom: 'graphique', dx: '150px', dy: '170px', delai: '1.35s' },
-  { nom: 'maconnerie', dx: '0px', dy: '-195px', delai: '0.5s' },
+  { nom: 'metal', dx: '-190px', dy: '-150px', delai: '0.10s', couleur: 'var(--color-vert)' },
+  { nom: 'electricite', dx: '185px', dy: '-160px', delai: '0.35s', couleur: 'var(--color-brique)' },
+  { nom: 'textile', dx: '-205px', dy: '20px', delai: '0.60s', couleur: 'var(--color-jaune)' },
+  { nom: 'automobile', dx: '195px', dy: '30px', delai: '0.85s', couleur: 'var(--color-vert)' },
+  { nom: 'menuiserie', dx: '-150px', dy: '165px', delai: '1.10s', couleur: 'var(--color-brique)' },
+  { nom: 'graphique', dx: '150px', dy: '170px', delai: '1.35s', couleur: 'var(--color-jaune)' },
+  { nom: 'maconnerie', dx: '0px', dy: '-195px', delai: '0.5s', couleur: 'var(--color-brique)' },
 ];
 ---
 
@@ -23,16 +24,16 @@ const icones = [
   aria-hidden="true"
 >
   <div class="relative flex items-center justify-center">
-    {/* Impulsions ondulées : deux anneaux qui se propagent comme un sonar. */}
-    <span class="splash-onde absolute h-40 w-40 rounded-full border-2 border-vert opacity-0"></span>
-    <span class="splash-onde absolute h-40 w-40 rounded-full border-2 border-brique opacity-0" style="animation-delay: 0.9s"></span>
+    {/* Impulsions ondulées : deux anneaux tricolores qui se propagent. */}
+    <span class="splash-onde absolute h-44 w-44 rounded-full opacity-0"></span>
+    <span class="splash-onde absolute h-44 w-44 rounded-full opacity-0" style="animation-delay: 1.2s"></span>
 
     {/* Pictogrammes des filieres : sortent du centre et s'effacent. */}
     {
       icones.map((i) => (
         <span
           class="splash-icone absolute left-1/2 top-1/2 text-vert"
-          style={`--dx: ${i.dx}; --dy: ${i.dy}; animation-delay: ${i.delai}`}
+          style={`--dx: ${i.dx}; --dy: ${i.dy}; animation-delay: ${i.delai}; color: ${i.couleur}`}
         >
           <IconFiliere nom={i.nom} classe="h-9 w-9 sm:h-11 sm:w-11" />
         </span>
@@ -63,17 +64,28 @@ const icones = [
     }
   }
 
-  /* Anneaux d'impulsion : partent du centre, s'etendent, s'effacent. */
+  /* Ondes d'impulsion : anneaux en degrade conique vert/brique/jaune qui
+     partent du centre, s'etendent et s'effacent. Le masque radial ne garde
+     que l'anneau, pour un rendu de vague et non de disque plein. */
   .splash-onde {
-    animation: splash-onde 2.4s ease-out infinite;
+    background: conic-gradient(
+      from 0deg,
+      var(--color-vert) 0deg,
+      var(--color-brique) 130deg,
+      var(--color-jaune) 250deg,
+      var(--color-vert) 360deg
+    );
+    -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - 16px), #000 calc(100% - 15px));
+    mask-image: radial-gradient(farthest-side, transparent calc(100% - 16px), #000 calc(100% - 15px));
+    animation: splash-onde 2.8s ease-out infinite;
   }
   @keyframes splash-onde {
     0% {
-      transform: scale(0.55);
-      opacity: 0.55;
+      transform: scale(0.45);
+      opacity: 0.7;
     }
     100% {
-      transform: scale(2.1);
+      transform: scale(2.4);
       opacity: 0;
     }
   }
@@ -81,6 +93,7 @@ const icones = [
   /* Pictogramme : apparait au centre, deriv, disparait. */
   .splash-icone {
     --portee: 1;
+    color: var(--color-vert);
     animation: splash-icone 2.4s ease-in-out infinite;
     opacity: 0;
   }
@@ -127,35 +140,39 @@ const icones = [
 
     if (!deja) {
       splash.classList.remove('invisible', 'opacity-0');
+      // Remplissage lent et progressif : la barre doit etre suivie des yeux,
+      // pas traverser l'ecran en un clin d'oeil.
+      barre.style.transitionDuration = '1600ms';
       requestAnimationFrame(() => {
-        barre.style.width = '85%';
+        barre.style.width = '70%';
       });
 
       let termine = false;
       const finir = () => {
         if (termine) return;
         termine = true;
+        barre.style.transitionDuration = '350ms';
         barre.style.width = '100%';
         // La page est prete : on laisse la barre se remplir puis on leve le voile.
         setTimeout(() => {
           splash.classList.add('opacity-0');
           // visibility ne transitionne pas : on la coupe apres le fondu.
           setTimeout(() => splash.classList.add('invisible'), 520);
-        }, 320);
+        }, 400);
       };
 
       const debut = performance.now();
       const attendre = () => {
         if (termine) return;
-        if (document.readyState === 'complete' && performance.now() - debut > 900) {
+        if (document.readyState === 'complete' && performance.now() - debut > 1800) {
           finir();
         } else {
           setTimeout(attendre, 80);
         }
       };
       attendre();
-      // Plafond : au-dela de 3,5 s on leve le voile quoi qu'il arrive.
-      setTimeout(finir, 3500);
+      // Plafond : au-dela de 5 s on leve le voile quoi qu'il arrive.
+      setTimeout(finir, 5000);
     }
   }
 </script>
