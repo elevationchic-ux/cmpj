@@ -86,7 +86,7 @@ const fil = [{ titre: t(lang, 'contact.home'), url: '/' }, { titre: t(lang, 'con
 
       {carte && (
         <div class="mt-6">
-          <button type="button" data-carte={gps.latitude} data-lon={gps.longitude} data-titre={t(lang, 'contact.map_title')}
+          <button type="button" data-lat={gps.latitude} data-lon={gps.longitude} data-titre={t(lang, 'contact.map_title')}
             class="rounded border border-vert px-4 py-2 text-sm font-semibold text-vert no-underline hover:bg-vert-clair">
             {t(lang, 'contact.map_button')}
           </button>
@@ -105,15 +105,19 @@ const fil = [{ titre: t(lang, 'contact.home'), url: '/' }, { titre: t(lang, 'con
   <FormEnhancement />
   {carte && (
     <script>
-      const btn = document.querySelector<HTMLButtonElement>('[data-carte]');
+      const btn = document.querySelector<HTMLButtonElement>('[data-lat]');
       const zone = document.querySelector<HTMLElement>('[data-carte-zone]');
       if (btn && zone) {
         btn.addEventListener('click', () => {
-          const lat = btn.getAttribute('data-carte');
-          const lon = btn.getAttribute('data-lon');
+          // Coordonnees validees en nombres avant injection dans le HTML :
+          // le contenu de organisation.json reste une source fiable, mais la
+          // frontiere DOM merite d'etre propre.
+          const lat = Number(btn.getAttribute('data-lat'));
+          const lon = Number(btn.getAttribute('data-lon'));
           const titre = btn.getAttribute('data-titre') || 'Map';
+          if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
           const d = 0.01;
-          const bbox = [Number(lon) - d, Number(lat) - d, Number(lon) + d, Number(lat) + d].join(',');
+          const bbox = [lon - d, lat - d, lon + d, lat + d].join(',');
           zone.innerHTML = `<iframe title="${titre}" loading="lazy" width="100%" height="360" style="border:0" src="https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&amp;layer=mapnik&marker=${lat},${lon}"></iframe>`;
           btn.remove();
         });
