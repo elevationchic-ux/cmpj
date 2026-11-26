@@ -25,25 +25,25 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
 
 <footer class="mt-16 border-t border-filet bg-vert-nuit pb-24 text-white/90 lg:pb-12">
   <div class="h-1 bg-[linear-gradient(90deg,var(--color-vert)_0_33.3%,var(--color-brique)_33.3%_66.6%,var(--color-jaune)_66.6%_100%)]" aria-hidden="true"></div>
-  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-    <div>
+  <div class="mx-auto grid grid-cols-2 gap-x-6 gap-y-6 px-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="col-span-2 lg:col-span-1">
       <div class="flex items-center gap-3">
-        <Embleme class="h-12 w-12 shrink-0" />
+        <Embleme class="h-10 w-10 shrink-0" />
         <div>
-          <p class="font-serif text-lg font-bold text-white">{org.denomination_courte ?? 'CMPJ Régional du Littoral'}</p>
-          <p class="mt-1 text-sm leading-relaxed text-white/70">{org.denomination_officielle}</p>
+          <p class="font-serif text-base font-bold leading-tight text-white">{org.denomination_courte ?? 'CMPJ Régional du Littoral'}</p>
+          <p class="mt-0.5 text-xs leading-snug text-white/70">{org.denomination_officielle}</p>
         </div>
       </div>
-      {estPresent(org.categorie) && <p class="mt-2 text-sm text-white/70">{org.categorie}</p>}
+      {estPresent(org.categorie) && <p class="mt-1.5 text-xs text-white/70">{org.categorie}</p>}
     </div>
 
-    <div>
-      <h2 class="mb-2 font-serif text-base font-semibold text-white">{t(lang, 'footer.find')}</h2>
+    <div class="col-span-2 lg:col-span-1">
+      <h2 class="mb-1.5 text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'footer.find')}</h2>
       {estPresent(ligneAdresse) && <p class="text-sm text-white/80">{ligneAdresse}</p>}
-      {estPresent(org.horaires) && <p class="mt-1 text-sm text-white/80">{org.horaires}</p>}
+      {estPresent(org.horaires) && <p class="mt-0.5 text-sm text-white/80">{org.horaires}</p>}
       {
         estPresent(contacts.telephones) && (
-          <ul class="mt-1 space-y-0.5 text-sm">
+          <ul class="mt-0.5 space-y-0.5 text-sm">
             {contacts.telephones.map((t: string) => (
               <li>
                 <a class="text-white/80 no-underline hover:underline" href={`tel:${t.replace(/[^+0-9]/g, '')}`}>{t}</a>
@@ -53,7 +53,7 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
         )
       }
       {estPresent(contacts.email) && (
-        <p class="mt-1 text-sm">
+        <p class="mt-0.5 text-sm">
           <a class="text-white/80 no-underline hover:underline" href={`mailto:${contacts.email}`}>{contacts.email}</a>
         </p>
       )}
@@ -67,9 +67,9 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
     {
       sections.length > 0 && (
         <div>
-          <h2 class="mb-2 font-serif text-base font-semibold text-white">{t(lang, 'footer.site')}</h2>
+          <h2 class="mb-1.5 text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'footer.site')}</h2>
           <nav aria-label={t(lang, 'a11y.footer_links')}>
-            <ul class="space-y-1 text-sm">
+            <ul class="space-y-0.5 text-sm">
               {sections.map((lien) => (
                 <li><a class="text-white/80 no-underline hover:underline" href={lien.url}>{lien.titre}</a></li>
               ))}
@@ -81,8 +81,8 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
     }
 
     <div>
-      <h2 class="mb-2 font-serif text-base font-semibold text-white">{t(lang, 'footer.follow')}</h2>
-      <ul class="space-y-1 text-sm">
+      <h2 class="mb-1.5 text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'footer.follow')}</h2>
+      <ul class="space-y-0.5 text-sm">
         {estPresent(reseaux.facebook) && (
           <li><a class="text-white/80 no-underline hover:underline" href={reseaux.facebook} rel="noopener noreferrer" target="_blank">{t(lang, 'footer.facebook')}</a></li>
         )}
@@ -91,8 +91,8 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
         )}
       </ul>
       {pied.length > 0 && (
-        <nav class="mt-4" aria-label={t(lang, 'a11y.footer_links')}>
-          <ul class="space-y-1 text-sm">
+        <nav class="mt-3" aria-label={t(lang, 'a11y.footer_links')}>
+          <ul class="space-y-0.5 text-sm">
             {pied.map((lien) => (
               <li><a class="text-white/80 no-underline hover:underline" href={lien.url}>{lien.titre}</a></li>
             ))}
@@ -103,7 +103,7 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
   </div>
 
   <div class="border-t border-white/15">
-    <div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mx-auto flex max-w-6xl flex-col gap-0.5 px-4 py-3 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
       <p>
         {estPresent(org.tutelle?.ministere)
           ? `${org.tutelle.ministere} ${estPresent(org.tutelle?.sigle) ? `(${org.tutelle.sigle})` : ''}`

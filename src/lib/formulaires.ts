@@ -19,7 +19,7 @@ export function pageAccuse(titre: string, corps: string, ok = true, lang: Lang =
 <title>${escapeHtml(titre)}</title>
 <style>
   :root { color-scheme: light; }
-  body { margin:0; font:17px/1.7 'Segoe UI', system-ui, sans-serif; background:#FAF8F3; color:#1C2321; }
+  body { margin:0; font:17px/1.7 'Segoe UI', system-ui, sans-serif; background:#F6F1E7; color:#1C2321; }
   header { background:${couleur}; color:#fff; padding:14px 20px; font-weight:600; }
   main { max-width:640px; margin:0 auto; padding:32px 20px 64px; }
   .carte { background:#fff; border:1px solid #D9D6CC; border-radius:4px; padding:24px; margin-top:20px; }

@@ -8,7 +8,7 @@ const lang = getLang(Astro.url.pathname);
 
 <div
   id="lisibilite"
-  class="hidden items-center gap-1"
+  class="hidden items-center gap-0.5"
   role="group"
   aria-label={t(lang, 'a11y.text_size')}>
   <button
@@ -16,7 +16,7 @@ const lang = getLang(Astro.url.pathname);
     data-tail="0"
     aria-pressed="true"
     title={t(lang, 'a11y.text_size')}
-    class="lisibilite-bt grid h-9 w-9 place-items-center rounded border border-filet bg-white text-sm font-bold text-vert hover:bg-vert-clair"
+    class="lisibilite-bt grid h-8 w-8 place-items-center rounded border border-filet bg-white text-xs font-bold text-vert hover:bg-vert-clair"
     >A</button
   >
   <button
@@ -24,7 +24,7 @@ const lang = getLang(Astro.url.pathname);
     data-tail="1"
     aria-pressed="false"
     title={t(lang, 'a11y.text_size')}
-    class="lisibilite-bt grid h-9 w-9 place-items-center rounded border border-filet bg-white text-base font-bold text-vert hover:bg-vert-clair"
+    class="lisibilite-bt grid h-8 w-8 place-items-center rounded border border-filet bg-white text-sm font-bold text-vert hover:bg-vert-clair"
     >A</button
   >
   <button
@@ -32,7 +32,7 @@ const lang = getLang(Astro.url.pathname);
     data-tail="2"
     aria-pressed="false"
     title={t(lang, 'a11y.text_size')}
-    class="lisibilite-bt grid h-9 w-9 place-items-center rounded border border-filet bg-white text-lg font-bold text-vert hover:bg-vert-clair"
+    class="lisibilite-bt grid h-8 w-8 place-items-center rounded border border-filet bg-white text-base font-bold text-vert hover:bg-vert-clair"
     >A</button
   >
   <button
@@ -41,9 +41,9 @@ const lang = getLang(Astro.url.pathname);
     aria-pressed="false"
     title={t(lang, 'a11y.contrast')}
     aria-label={t(lang, 'a11y.contrast')}
-    class="lisibilite-bt grid h-9 w-9 place-items-center rounded border border-filet bg-white text-vert hover:bg-vert-clair"
+    class="lisibilite-bt grid h-8 w-8 place-items-center rounded border border-filet bg-white text-vert hover:bg-vert-clair"
   >
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <circle cx="12" cy="12" r="9" />
       <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
     </svg>
