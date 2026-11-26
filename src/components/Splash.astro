@@ -1,0 +1,161 @@
+---
+// Ecran d'ouverture : monogramme CMPJR, impulsions ondulées, pictogrammes des
+// filieres qui jaillissent puis disparaissent, barre de progression.
+// Affiche une seule fois par session, jamais sans JavaScript ni pour les
+// visiteurs qui ont demande moins d'animations. Purement decoratif.
+import IconFiliere from './IconFiliere.astro';
+
+// Les 7 metiers formes au Centre, avec leur direction de sortie.
+const icones = [
+  { nom: 'metal', dx: '-190px', dy: '-150px', delai: '0.10s' },
+  { nom: 'electricite', dx: '185px', dy: '-160px', delai: '0.35s' },
+  { nom: 'textile', dx: '-205px', dy: '20px', delai: '0.60s' },
+  { nom: 'automobile', dx: '195px', dy: '30px', delai: '0.85s' },
+  { nom: 'menuiserie', dx: '-150px', dy: '165px', delai: '1.10s' },
+  { nom: 'graphique', dx: '150px', dy: '170px', delai: '1.35s' },
+  { nom: 'maconnerie', dx: '0px', dy: '-195px', delai: '0.5s' },
+];
+---
+
+<div
+  id="splash"
+  class="invisible fixed inset-0 z-[100] flex flex-col items-center justify-center bg-fond opacity-0 transition-opacity duration-500 impression-fixe"
+  aria-hidden="true"
+>
+  <div class="relative flex items-center justify-center">
+    {/* Impulsions ondulées : deux anneaux qui se propagent comme un sonar. */}
+    <span class="splash-onde absolute h-40 w-40 rounded-full border-2 border-vert opacity-0"></span>
+    <span class="splash-onde absolute h-40 w-40 rounded-full border-2 border-brique opacity-0" style="animation-delay: 0.9s"></span>
+
+    {/* Pictogrammes des filieres : sortent du centre et s'effacent. */}
+    {
+      icones.map((i) => (
+        <span
+          class="splash-icone absolute left-1/2 top-1/2 text-vert"
+          style={`--dx: ${i.dx}; --dy: ${i.dy}; animation-delay: ${i.delai}`}
+        >
+          <IconFiliere nom={i.nom} classe="h-9 w-9 sm:h-11 sm:w-11" />
+        </span>
+      ))
+    }
+
+    <p class="relative font-serif text-6xl font-bold tracking-[0.18em] text-vert-nuit sm:text-7xl">CMPJR</p>
+  </div>
+
+  {/* Barre de progression : remplie par le script selon le chargement reel. */}
+  <div class="absolute bottom-16 h-1 w-56 overflow-hidden rounded-full bg-filet sm:w-72" role="presentation">
+    <div class="splash-barre h-full w-0 rounded-full bg-vert transition-[width] duration-300 ease-out"></div>
+  </div>
+</div>
+
+<style>
+  /* Respiration du monogramme : une impulsion douce, jamais agressive. */
+  #splash p {
+    animation: splash-respire 2.4s ease-in-out infinite;
+  }
+  @keyframes splash-respire {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.025);
+    }
+  }
+
+  /* Anneaux d'impulsion : partent du centre, s'etendent, s'effacent. */
+  .splash-onde {
+    animation: splash-onde 2.4s ease-out infinite;
+  }
+  @keyframes splash-onde {
+    0% {
+      transform: scale(0.55);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(2.1);
+      opacity: 0;
+    }
+  }
+
+  /* Pictogramme : apparait au centre, deriv, disparait. */
+  .splash-icone {
+    --portee: 1;
+    animation: splash-icone 2.4s ease-in-out infinite;
+    opacity: 0;
+  }
+  @media (max-width: 640px) {
+    .splash-icone {
+      --portee: 0.5;
+    }
+  }
+  @keyframes splash-icone {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+    12% {
+      opacity: 1;
+    }
+    55% {
+      opacity: 1;
+      transform: translate(calc(-50% + var(--dx) * 0.55 * var(--portee)), calc(-50% + var(--dy) * 0.55 * var(--portee))) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--dx) * var(--portee)), calc(-50% + var(--dy) * var(--portee))) scale(0.85);
+    }
+  }
+</style>
+
+<script>
+  // Ecran d'ouverture : une fois par session, uniquement si le visiteur n'a
+  // pas demande moins d'animations. La barre suit le chargement reel de la
+  // page, avec un minimum lisible et un plafond pour ne jamais piéger.
+  const splash = document.getElementById('splash');
+  const barre = splash?.querySelector<HTMLElement>('.splash-barre');
+  const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (splash && barre && !reduit) {
+    let deja = false;
+    try {
+      deja = sessionStorage.getItem('cmpj-splash') === '1';
+      sessionStorage.setItem('cmpj-splash', '1');
+    } catch {
+      /* stockage indisponible : on affiche quand meme une fois */
+    }
+
+    if (!deja) {
+      splash.classList.remove('invisible', 'opacity-0');
+      requestAnimationFrame(() => {
+        barre.style.width = '85%';
+      });
+
+      let termine = false;
+      const finir = () => {
+        if (termine) return;
+        termine = true;
+        barre.style.width = '100%';
+        // La page est prete : on laisse la barre se remplir puis on leve le voile.
+        setTimeout(() => {
+          splash.classList.add('opacity-0');
+          // visibility ne transitionne pas : on la coupe apres le fondu.
+          setTimeout(() => splash.classList.add('invisible'), 520);
+        }, 320);
+      };
+
+      const debut = performance.now();
+      const attendre = () => {
+        if (termine) return;
+        if (document.readyState === 'complete' && performance.now() - debut > 900) {
+          finir();
+        } else {
+          setTimeout(attendre, 80);
+        }
+      };
+      attendre();
+      // Plafond : au-dela de 3,5 s on leve le voile quoi qu'il arrive.
+      setTimeout(finir, 3500);
+    }
+  }
+</script>

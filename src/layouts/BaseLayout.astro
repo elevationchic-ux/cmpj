@@ -13,6 +13,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import BarreActionMobile from '../components/BarreActionMobile.astro';
+import Splash from '../components/Splash.astro';
 
 interface Props {
   title: string;
@@ -162,6 +163,7 @@ const meme = sansVides({
 
     <BarreActionMobile org={org} />
     <WhatsAppButton org={org} />
+    <Splash />
     {lang === 'fr' && !props.noindex && (
       <script>
         // Memoire de langue : sur la page d'accueil seulement, si un choix anglais a ete
