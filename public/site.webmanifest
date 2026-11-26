@@ -4,6 +4,7 @@
   "description": "Site officiel du Centre Multifonctionnel de Promotion des Jeunes Régional du Littoral, New-Bell, Douala.",
   "lang": "fr",
   "dir": "ltr",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

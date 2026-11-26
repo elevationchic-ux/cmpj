@@ -372,6 +372,22 @@ const UI: Record<string, Entrée> = {
   'downloads.heading': { fr: 'Documents à télécharger', en: 'Downloadable documents' },
 
   // Plan du site
+  // Recherche globale
+  'search.title': { fr: 'Recherche', en: 'Search' },
+  'search.heading': { fr: 'Rechercher sur le site', en: 'Search the site' },
+  'search.desc': {
+    fr: 'Filières, actualités et événements publiés par le Centre.',
+    en: 'Trades, news and events published by the Centre.',
+  },
+  'search.label': { fr: 'Votre recherche', en: 'Your search' },
+  'search.placeholder': { fr: 'Un mot, un métier, une formation…', en: 'A word, a trade, a course…' },
+  'search.nb_resultats': { fr: 'Résultats : {n}', en: 'Results: {n}' },
+  'search.empty': { fr: 'Aucun résultat. Essayez un autre mot ou consultez le plan du site.', en: 'No result. Try another word or browse the site map.' },
+  'search.no_content': { fr: 'Aucun contenu indexé pour le moment.', en: 'No content indexed yet.' },
+  'search.type_formation': { fr: 'Filière', en: 'Trade' },
+  'search.type_actualite': { fr: 'Actualité', en: 'News' },
+  'search.type_evenement': { fr: 'Événement', en: 'Event' },
+
   'sitemap.heading': { fr: 'Plan du site', en: 'Site map' },
   'sitemap.sections': { fr: 'Sections', en: 'Sections' },
   'sitemap.trades': { fr: 'Filières', en: 'Trades' },
@@ -390,6 +406,7 @@ const UI: Record<string, Entrée> = {
   '404.home': { fr: "Retour à l'accueil", en: 'Back to home' },
   '404.sitemap': { fr: 'Consulter le plan du site', en: 'View the site map' },
   '404.contact': { fr: 'Contacter le Centre', en: 'Contact the Centre' },
+  '404.search': { fr: 'Rechercher', en: 'Search' },
   '500.title': { fr: 'Erreur du site', en: 'Site error' },
   '500.heading': { fr: 'Une erreur est survenue', en: 'An error occurred' },
   '500.body': {

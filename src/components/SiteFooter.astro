@@ -73,6 +73,7 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
               {sections.map((lien) => (
                 <li><a class="text-white/80 no-underline hover:underline" href={lien.url}>{lien.titre}</a></li>
               ))}
+              <li><a class="text-white/80 no-underline hover:underline" href={localizeUrl('/recherche/', lang)}>{t(lang, 'search.title')}</a></li>
             </ul>
           </nav>
         </div>

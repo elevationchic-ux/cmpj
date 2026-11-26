@@ -1,0 +1,76 @@
+---
+// Recherche globale : filieres, actualites et evenements publies.
+// Composant partage FR/EN. Sans JavaScript, la liste complete reste visible ;
+// le filtre de saisie est une amelioration progressive.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EnTetePage from '../EnTetePage.astro';
+import { getResultatsRecherche } from '../../lib/recherche';
+import { estPresent } from '../../lib/contenu';
+import { getLang, localizeUrl, t, type Lang } from '../../lib/i18n';
+
+const lang: Lang = getLang(Astro.url.pathname);
+const resultats = await getResultatsRecherche(lang);
+
+const titre = `${t(lang, 'search.heading')}${t(lang, 'brand.suffix')}`;
+const description = t(lang, 'search.desc');
+const fil = [{ titre: t(lang, 'news.home'), url: '/' }, { titre: t(lang, 'search.title') }];
+const etiquetteType = (type: string) => t(lang, `search.type_${type}`);
+---
+
+<BaseLayout title={titre} description={description}>
+  <EnTetePage titre={t(lang, 'search.heading')} chapeau={description} fil={fil} />
+
+  <div class="section-titre mx-auto max-w-4xl px-4 py-10">
+    <div class="mb-6 max-w-sm">
+      <label for="q" class="block text-sm font-semibold">{t(lang, 'search.label')}</label>
+      <input
+        id="q"
+        type="search"
+        autocomplete="off"
+        placeholder={t(lang, 'search.placeholder')}
+        class="mt-1 w-full rounded border border-filet bg-white px-3 py-2.5 outline-none focus:border-vert"
+        data-q
+      />
+    </div>
+
+    <p class="sr-only" role="status" aria-live="polite" data-compte data-modele={t(lang, 'search.nb_resultats')}>
+      {t(lang, 'search.nb_resultats').replace('{n}', String(resultats.length))}
+    </p>
+
+    {
+      resultats.length > 0 ? (
+        <ul class="divide-y divide-filet border-y border-filet" data-liste>
+          {resultats.map((r) => (
+            <li class="py-4" data-titre={r.titre.toLowerCase()} data-extrait={r.extrait.toLowerCase()}>
+              <a href={localizeUrl(r.url, lang)} class="group block no-underline">
+                <span class="text-xs font-semibold uppercase tracking-wide text-vert">{etiquetteType(r.type)}</span>
+                <span class="mt-1 block text-lg text-vert-nuit group-hover:underline">{r.titre}</span>
+                {estPresent(r.extrait) && <span class="mt-0.5 block text-sm text-encre/80">{r.extrait}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>{t(lang, 'search.no_content')}</p>
+      )
+    }
+  </div>
+
+  <script>
+    const q = document.querySelector<HTMLInputElement>('[data-q]');
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-liste] > li'));
+    const compte = document.querySelector<HTMLElement>('[data-compte]');
+    const modele = compte?.dataset.modele || '';
+    const appliquer = () => {
+      const texte = (q?.value || '').trim().toLowerCase();
+      let visibles = 0;
+      items.forEach((li) => {
+        const ok = !texte || [li.dataset.titre, li.dataset.extrait].some((v) => (v || '').includes(texte));
+        li.style.display = ok ? '' : 'none';
+        if (ok) visibles++;
+      });
+      if (compte) compte.textContent = modele.replace('{n}', String(visibles));
+    };
+    q?.addEventListener('input', appliquer);
+  </script>
+</BaseLayout>

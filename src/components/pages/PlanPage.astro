@@ -11,6 +11,7 @@ const nav = await getNavigation(lang);
 const filieres = await getFilieresPubliees(lang);
 const actualites = await getActualitesPubliees(lang);
 const pagesSpeciales = [
+  { titre: t(lang, 'search.title'), url: '/recherche/' },
   { titre: t(lang, 'sitemap.legal'), url: '/mentions-legales/' },
   { titre: t(lang, 'sitemap.privacy'), url: '/confidentialite/' },
 ];
