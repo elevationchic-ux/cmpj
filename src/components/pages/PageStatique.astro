@@ -4,6 +4,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EnTetePage from '../EnTetePage.astro';
+import Chronologie from '../Chronologie.astro';
 import { getLang, t, type Lang } from '../../lib/i18n';
 
 interface Props {
@@ -22,5 +23,6 @@ const fil = [{ titre: t(lang, 'contact.home'), url: '/' }, { titre: page.data.ti
     <div class="prose">
       <Content />
     </div>
+    {page.data.chronologie === true && <Chronologie />}
   </article>
 </BaseLayout>

@@ -169,6 +169,21 @@ const pages = defineCollection({
     slug: texteLibre,
     ordre: z.number().optional(),
     publie: publiable,
+    // Une page peut demander l'affichage de la frise chronologique (collection chronologie).
+    chronologie: z.boolean().optional(),
+  }),
+});
+
+// Frise chronologique des reperes du Centre. Affichee uniquement sur les pages
+// dont le frontmatter porte « chronologie: true ». Vide = section masquee.
+const chronologie = defineCollection({
+  loader: file('contenu/chronologie.json'),
+  schema: z.object({
+    lang: langue,
+    annee: z.string(),
+    titre: z.string(),
+    texte: texteLibre,
+    ordre: z.number().optional(),
   }),
 });
 
@@ -224,4 +239,5 @@ export const collections = {
   telechargements,
   faq,
   galerie,
+  chronologie,
 };

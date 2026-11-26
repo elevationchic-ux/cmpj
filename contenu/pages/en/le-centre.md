@@ -4,6 +4,7 @@ description: Presentation of the CMPJ Littoral Region, its mission, its supervis
 slug: le-centre
 ordre: 1
 publie: true
+chronologie: true
 lang: en
 ---
 

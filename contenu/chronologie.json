@@ -1,0 +1,50 @@
+[
+  {
+    "id": "creation-cmpj",
+    "lang": "fr",
+    "annee": "2005",
+    "titre": "Création des CMPJ",
+    "texte": "Les Centres Multifonctionnels de Promotion des Jeunes sont créés par le décret n° 2005/151 du 5 mai 2005 portant organisation du MINJEC.",
+    "ordre": 1
+  },
+  {
+    "id": "classement-categories",
+    "lang": "fr",
+    "annee": "2010",
+    "titre": "Classement en quatre catégories",
+    "texte": "Le décret n° 2010/1099/PM du 7 mai 2010 organise le fonctionnement des CMPJ et les répartit entre centres de référence, centres régionaux, centres départementaux et centres d'arrondissement.",
+    "ordre": 2
+  },
+  {
+    "id": "centre-regional-newbell",
+    "lang": "fr",
+    "annee": "Aujourd'hui",
+    "titre": "Un centre régional à New-Bell",
+    "texte": "Le centre de New-Bell, à Douala, fonctionne comme centre de catégorie régionale : il accueille les jeunes de la région Littoral dans les filières de formation professionnelle.",
+    "ordre": 3
+  },
+  {
+    "id": "creation-cmpj-en",
+    "lang": "en",
+    "annee": "2005",
+    "titre": "Creation of the CMPJ",
+    "texte": "The Multi-purpose Youth Promotion Centres were created by Decree No. 2005/151 of 5 May 2005 governing the organisation of MINJEC.",
+    "ordre": 1
+  },
+  {
+    "id": "classement-categories-en",
+    "lang": "en",
+    "annee": "2010",
+    "titre": "Classification into four categories",
+    "texte": "Decree No. 2010/1099/PM of 7 May 2010 governs the organisation and operation of the CMPJ and divides them into reference centres, regional centres, departmental centres and subdivision centres.",
+    "ordre": 2
+  },
+  {
+    "id": "centre-regional-newbell-en",
+    "lang": "en",
+    "annee": "Today",
+    "titre": "A regional centre in New-Bell",
+    "texte": "The centre in New-Bell, Douala, operates as a regional category centre: it welcomes young people from the Littoral Region into vocational training tracks.",
+    "ordre": 3
+  }
+]

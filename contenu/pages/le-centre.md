@@ -4,6 +4,7 @@ description: Présentation du CMPJ Régional du Littoral, sa mission, sa tutelle
 slug: le-centre
 ordre: 1
 publie: true
+chronologie: true
 ---
 
 Le Centre Multifonctionnel de Promotion des Jeunes (CMPJ) Régional du Littoral est une structure publique d'encadrement de proximité située à New-Bell, à Douala. Il travaille sous la tutelle du Ministère de la Jeunesse et de l'Éducation Civique (MINJEC).

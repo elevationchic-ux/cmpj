@@ -60,6 +60,7 @@ contenu/                 Texte et données éditables (dossier principal de la d
   telechargements.json   Liste des documents PDF à télécharger
   faq.json               Questions fréquentes de la page Admission
   galerie.json           Albums de la galerie photo
+  chronologie.json       Frise « Repères » des pages qui la demandent
 src/                     Code du site (gabarits et logique)
   layouts/BaseLayout.astro   Chassis commun : en-tête, métadonnées, données structurées
   pages/                     Une route par page du site
@@ -154,6 +155,10 @@ Fichier : `contenu/faq.json`. Tableau d'objets `{ id, lang, question, reponse, o
 ### Galerie
 
 Fichier : `contenu/galerie.json`. Tableau d'albums, chacun avec un titre, une date et une liste `media` (url, legende, credits, type). Les photographies doivent être réelles, légendées et diffusées avec l'accord des personnes visibles. Un tableau vide masque la galerie.
+
+### Frise chronologique
+
+Fichier : `contenu/chronologie.json`. Tableau d'objets `{ id, lang, annee, titre, texte, ordre }`. La frise ne s'affiche que sur les pages dont le frontmatter Markdown porte `chronologie: true` (aujourd'hui : Le Centre). Les repères doivent correspondre à des faits officiels (textes réglementaires, dates confirmées par la direction) : rien d'inventé. Un tableau vide masque la section.
 
 ### Image de partage et favicons
 
