@@ -184,6 +184,16 @@ const telechargements = defineCollection({
   }),
 });
 
+const faq = defineCollection({
+  loader: file('contenu/faq.json'),
+  schema: z.object({
+    lang: langue,
+    question: z.string(),
+    reponse: z.string(),
+    ordre: z.number().optional(),
+  }),
+});
+
 const galerie = defineCollection({
   loader: file('contenu/galerie.json'),
   schema: z.object({
@@ -212,5 +222,6 @@ export const collections = {
   evenements,
   pages,
   telechargements,
+  faq,
   galerie,
 };

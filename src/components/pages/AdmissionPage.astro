@@ -6,7 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EnTetePage from '../EnTetePage.astro';
 import FormInscription from '../FormInscription.astro';
 import FormEnhancement from '../FormEnhancement.astro';
-import { getFilieresPubliees, getOrganisation, lienWhatsApp, getPageBySlug, getTelechargements, estPresent } from '../../lib/contenu';
+import { getFilieresPubliees, getOrganisation, lienWhatsApp, getPageBySlug, getTelechargements, getFaq, estPresent } from '../../lib/contenu';
 import { getLang, t, type Lang } from '../../lib/i18n';
 
 const lang: Lang = getLang(Astro.url.pathname);
@@ -15,6 +15,7 @@ const { Content } = page ? await render(page) : { Content: null };
 const filieres = await getFilieresPubliees(lang);
 const documents = await getTelechargements(lang);
 const aDesDocuments = documents.length > 0;
+const faq = await getFaq(lang);
 const org = await getOrganisation(lang);
 const whatsapp = lienWhatsApp(org.contacts?.whatsapp, t(lang, 'admission.whatsapp_msg'));
 
@@ -64,6 +65,27 @@ const fil = [{ titre: t(lang, 'admission.home'), url: '/' }, { titre: t(lang, 'a
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    faq.length > 0 && (
+      <section class="section-titre mx-auto max-w-3xl px-4 pb-10">
+        <div class="rounded-2xl border border-filet bg-white p-6">
+          <h2>{t(lang, 'faq.heading')}</h2>
+          <div class="mt-4 divide-y divide-filet">
+            {faq.map((q) => (
+              <details class="group py-3">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-vert-nuit marker:hidden [&::-webkit-details-marker]:hidden">
+                  {q.question}
+                  <svg class="h-5 w-5 shrink-0 text-vert transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+                </summary>
+                <p class="mt-2 text-encre/85">{q.reponse}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     )

@@ -393,6 +393,16 @@ const UI: Record<string, Entrée> = {
   'ev.time': { fr: 'Heure', en: 'Time' },
   'ev.place': { fr: 'Lieu', en: 'Location' },
 
+  // Foire aux questions (page Admission)
+  'faq.heading': { fr: 'Questions fréquentes', en: 'Frequently asked questions' },
+
+  // Bandeau d'appel final de l'accueil
+  'home.band_h': { fr: 'Prêt à construire votre avenir ?', en: 'Ready to build your future?' },
+  'home.band_p': {
+    fr: 'Choisissez une filière, préparez votre dossier et rejoignez le Centre.',
+    en: 'Choose a trade, prepare your file and join the Centre.',
+  },
+
   'sitemap.heading': { fr: 'Plan du site', en: 'Site map' },
   'sitemap.sections': { fr: 'Sections', en: 'Sections' },
   'sitemap.trades': { fr: 'Filières', en: 'Trades' },

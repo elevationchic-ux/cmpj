@@ -33,6 +33,14 @@ export async function getTelechargements(lang: Lang = 'fr') {
   return entrees.filter((e) => langOf(e) === lang).map((e) => e.data);
 }
 
+export async function getFaq(lang: Lang = 'fr') {
+  const entrees = await getCollection('faq');
+  return entrees
+    .filter((e) => langOf(e) === lang)
+    .map((e) => e.data)
+    .sort((a, b) => (a.ordre ?? 999) - (b.ordre ?? 999));
+}
+
 export async function getGalerie(lang: Lang = 'fr') {
   const entrees = await getCollection('galerie');
   return entrees.filter((e) => langOf(e) === lang).map((e) => e.data);

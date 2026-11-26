@@ -1,0 +1,100 @@
+[
+  {
+    "id": "demarche",
+    "lang": "fr",
+    "question": "Comment se passe l'inscription au Centre ?",
+    "reponse": "L'admission se fait par le dépôt d'un dossier complet au secrétariat du Centre : choisissez la filière, retirez le dossier de candidature, constituez-le avec les pièces demandées pour la session, déposez-le dans les délais, puis réglez le paiement prévu à la régie des finances.",
+    "ordre": 1
+  },
+  {
+    "id": "en-ligne",
+    "lang": "fr",
+    "question": "Puis-je m'inscrire entièrement en ligne ?",
+    "reponse": "La pré-inscription en ligne prépare votre démarche : elle permet au secrétariat de vous recontacter et de vous indiquer les pièces à réunir. Le dossier de candidature complet se dépose ensuite au secrétariat du Centre.",
+    "ordre": 2
+  },
+  {
+    "id": "ou-retirer",
+    "lang": "fr",
+    "question": "Où retirer le dossier de candidature ?",
+    "reponse": "Au secrétariat du CMPJ Régional du Littoral, à New-Bell, Douala. En cas de doute, renseignez-vous auprès du secrétariat avant votre venue.",
+    "ordre": 3
+  },
+  {
+    "id": "documents",
+    "lang": "fr",
+    "question": "Quels documents dois-je fournir ?",
+    "reponse": "Les pièces à fournir sont fixées pour chaque session par la direction du Centre. Elles sont communiquées par le secrétariat lors du retrait du dossier et rappelées sur les avis officiels.",
+    "ordre": 4
+  },
+  {
+    "id": "frais",
+    "lang": "fr",
+    "question": "Combien coûtent les formations ?",
+    "reponse": "Les frais de scolarité sont fixés pour chaque session par la direction du Centre. Le paiement se règle à la régie des finances, qui délivre un reçu : conservez-le, il atteste de votre situation administrative.",
+    "ordre": 5
+  },
+  {
+    "id": "calendrier",
+    "lang": "fr",
+    "question": "Quand ont lieu les inscriptions ?",
+    "reponse": "Les dates d'ouverture et de clôture des inscriptions sont fixées pour chaque session par la direction du Centre. Elles sont communiquées par le secrétariat et rappelées sur les avis officiels.",
+    "ordre": 6
+  },
+  {
+    "id": "apres-paiement",
+    "lang": "fr",
+    "question": "Que faire après le paiement ?",
+    "reponse": "Conservez le reçu délivré par la régie des finances, puis suivez les indications données par le secrétariat pour la confirmation de votre inscription.",
+    "ordre": 7
+  },
+  {
+    "id": "demarche-en",
+    "lang": "en",
+    "question": "How does registration at the Centre work?",
+    "reponse": "Admission is by submitting a complete file at the Centre's registry office: choose your trade, collect the application file, gather the required documents for the session, submit it before the deadline, then pay the amount set at the finance office.",
+    "ordre": 1
+  },
+  {
+    "id": "en-ligne-en",
+    "lang": "en",
+    "question": "Can I register entirely online?",
+    "reponse": "Online pre-registration prepares your application: it lets the registry office contact you and tell you which documents to gather. The complete application file is then submitted at the Centre's registry office.",
+    "ordre": 2
+  },
+  {
+    "id": "ou-retirer-en",
+    "lang": "en",
+    "question": "Where do I collect the application file?",
+    "reponse": "At the registry office of the CMPJ Regional Centre of the Littoral, in New-Bell, Douala. If in doubt, check with the registry office before coming.",
+    "ordre": 3
+  },
+  {
+    "id": "documents-en",
+    "lang": "en",
+    "question": "Which documents do I need to provide?",
+    "reponse": "The required documents are set for each session by the Centre's management. They are communicated by the registry office when you collect the file and recalled on official notices.",
+    "ordre": 4
+  },
+  {
+    "id": "frais-en",
+    "lang": "en",
+    "question": "How much do the courses cost?",
+    "reponse": "Tuition fees are set for each session by the Centre's management. Payment is made at the finance office, which issues a receipt: keep it, as it proves your administrative status.",
+    "ordre": 5
+  },
+  {
+    "id": "calendrier-en",
+    "lang": "en",
+    "question": "When does registration open?",
+    "reponse": "Registration opening and closing dates are set for each session by the Centre's management. They are communicated by the registry office and recalled on official notices.",
+    "ordre": 6
+  },
+  {
+    "id": "apres-paiement-en",
+    "lang": "en",
+    "question": "What should I do after paying?",
+    "reponse": "Keep the receipt issued by the finance office, then follow the registry office's instructions for confirming your registration.",
+    "ordre": 7
+  }
+]

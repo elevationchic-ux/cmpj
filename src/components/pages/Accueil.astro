@@ -200,7 +200,7 @@ const resumeCourt = (r: string | null | undefined): string => {
           <ul class="mt-4 divide-y divide-filet">
             {actualites.map((a) => (
               <li class="py-4">
-                <a href={localizeUrl(`/actualites/${a.id}/`, lang)} class="group block no-underline">
+                <a href={localizeUrl(`/actualites/${a.id}/`, lang)} class="group block rounded-lg px-2 py-1 no-underline transition-colors hover:bg-vert-clair/60">
                   <time class="text-sm text-gris">{formatDate(a.data.date, lang)}</time>
                   <h3 class="mt-0.5 text-lg font-serif text-vert-nuit group-hover:underline">{a.data.titre}</h3>
                   {estPresent(a.data.resume) && <p class="mt-1 text-encre/80">{a.data.resume}</p>}
@@ -212,4 +212,15 @@ const resumeCourt = (r: string | null | undefined): string => {
       </section>
     )
   }
+
+  <section class="motif-kente bg-vert-nuit text-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 text-center lg:py-14">
+      <h2 class="text-white">{t(lang, 'home.band_h')}</h2>
+      <p class="mx-auto mt-2 max-w-xl text-white/85">{t(lang, 'home.band_p')}</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-2">
+        <a href={localizeUrl('/formations/', lang)} class="rounded bg-brique px-4 py-2.5 font-semibold text-white no-underline shadow-sm transition hover:bg-white hover:text-vert-nuit">{t(lang, 'home.cta_trades')}</a>
+        <a href={localizeUrl('/admission/', lang)} class="rounded border border-white/60 px-4 py-2.5 font-semibold text-white no-underline transition hover:bg-white/10">{t(lang, 'home.cta_apply')}</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -58,6 +58,7 @@ contenu/                 Texte et données éditables (dossier principal de la d
   actualites/            Articles d'actualité (Markdown), dossier vide tant qu'aucun article n'est fourni
   evenements/            Événements à venir (Markdown)
   telechargements.json   Liste des documents PDF à télécharger
+  faq.json               Questions fréquentes de la page Admission
   galerie.json           Albums de la galerie photo
 src/                     Code du site (gabarits et logique)
   layouts/BaseLayout.astro   Chassis commun : en-tête, métadonnées, données structurées
@@ -133,6 +134,8 @@ Fichier : `contenu/telechargements.json`. Tableau d'objets :
 ```json
 [
   {
+    "id": "demande-admission",
+    "lang": "fr",
     "titre": "Formulaire de demande d'admission",
     "url": "/documents/demande-admission.pdf",
     "format": "PDF",
@@ -142,7 +145,11 @@ Fichier : `contenu/telechargements.json`. Tableau d'objets :
 ]
 ```
 
-Placer les fichiers PDF dans `public/documents/`. Un tableau vide masque la section Téléchargements.
+Chaque entrée porte un `id` unique (`-en` pour la version anglaise) et un `lang` (`fr` ou `en`). Placer les fichiers PDF dans `public/documents/`. Un tableau vide masque la section Téléchargements.
+
+### Questions fréquentes
+
+Fichier : `contenu/faq.json`. Tableau d'objets `{ id, lang, question, reponse, ordre }`, affichés en accordéons sur la page Admission. Les réponses doivent reprendre uniquement des faits publiés ailleurs sur le site (démarche, secrétariat, régie des finances) : rien d'inventé. Un tableau vide masque la section.
 
 ### Galerie
 
