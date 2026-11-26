@@ -389,6 +389,10 @@ const UI: Record<string, Entrée> = {
   'search.type_actualite': { fr: 'Actualité', en: 'News' },
   'search.type_evenement': { fr: 'Événement', en: 'Event' },
 
+  // Libelles du flux iCalendar
+  'ev.time': { fr: 'Heure', en: 'Time' },
+  'ev.place': { fr: 'Lieu', en: 'Location' },
+
   'sitemap.heading': { fr: 'Plan du site', en: 'Site map' },
   'sitemap.sections': { fr: 'Sections', en: 'Sections' },
   'sitemap.trades': { fr: 'Filières', en: 'Trades' },

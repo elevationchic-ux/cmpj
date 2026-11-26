@@ -3,7 +3,7 @@
 // dans chaque langue. Aucun service tiers, XML ecrit directement.
 import { getCollection } from 'astro:content';
 import { getActualitesPubliees, getOrganisation, getSite, slugActualite, estPresent } from './contenu';
-import { localizeUrl, type Lang } from './i18n';
+import { localizeUrl, t, type Lang } from './i18n';
 
 function echapperXml(valeur: string): string {
   return valeur
@@ -72,28 +72,59 @@ function dateIcs(date: Date): string {
   return `${a}${m}${j}`;
 }
 
+// Pliage iCalendar : aucune ligne ne depasse 75 octets. Le decoupage compte
+// les octets UTF-8 pour ne jamais scinder un caractere accentue ; la suite
+// de ligne commence par une espace (CRLF + espace, retirée a la lecture).
+function plierIcs(valeur: string): string {
+  const lignes: string[] = [];
+  let courante = '';
+  let octets = 0;
+  for (const caractere of valeur) {
+    const n = new TextEncoder().encode(caractere).length;
+    if (octets + n > 74 && courante !== '') {
+      lignes.push(courante);
+      courante = '';
+      octets = 0;
+    }
+    courante += caractere;
+    octets += n;
+  }
+  lignes.push(courante);
+  return lignes.join('\r\n ');
+}
+
 export async function fluxIcs(lang: Lang, origine: string, domaine: string): Promise<string> {
-  const entrees = await getCollection('evenements', (e) => e.data.publie === true && langOf(e) === lang);
+  const org = await getOrganisation(lang);
+  const maintenant = Date.now();
+  const entrees = (await getCollection('evenements', (e) => e.data.publie === true && langOf(e) === lang))
+    .map((e) => ({ e, date: new Date(e.data.date) }))
+    .filter((x) => x.date.getTime() >= maintenant)
+    .sort((a, b) => a.date.getTime() - b.date.getTime());
+  const calname = org.denomination_courte ?? 'CMPJ';
   const lignes = entrees
-    .map((e) => {
-      const d = new Date(e.data.date);
+    .map(({ e, date: d }) => {
       const lendemain = new Date(d.getTime() + 86400000);
       const lien = new URL(localizeUrl('/actualites/', lang), origine).href;
-      const description = [e.data.resume, e.data.heure ? `Heure : ${e.data.heure}` : null, e.data.lieu ? `Lieu : ${e.data.lieu}` : null]
-        .filter(estPresent)
-        .join(' — ');
+      const details = [
+        estPresent(e.data.heure) ? `${t(lang, 'ev.time')} : ${e.data.heure}` : null,
+        estPresent(e.data.lieu) ? `${t(lang, 'ev.place')} : ${e.data.lieu}` : null,
+      ].filter(estPresent);
+      const description = [e.data.resume, ...details].filter(estPresent).join(' — ');
+      const uid = `${e.id.replace(/[^A-Za-z0-9_-]/g, '-')}-${dateIcs(d)}@${domaine}`;
       return [
         'BEGIN:VEVENT',
-        `UID:${echapperIcs(e.id)}-${dateIcs(d)}@${domaine}`,
+        `UID:${echapperIcs(uid)}`,
         `DTSTAMP:${dateIcs(new Date())}T000000Z`,
         `DTSTART;VALUE=DATE:${dateIcs(d)}`,
         `DTEND;VALUE=DATE:${dateIcs(lendemain)}`,
         `SUMMARY:${echapperIcs(e.data.titre)}`,
         description ? `DESCRIPTION:${echapperIcs(description)}` : null,
+        estPresent(e.data.lieu) ? `LOCATION:${echapperIcs(String(e.data.lieu))}` : null,
         `URL:${lien}`,
         'END:VEVENT',
       ]
-        .filter(Boolean)
+        .filter((l): l is string => l !== null)
+        .map(plierIcs)
         .join('\r\n');
     })
     .join('\r\n');
@@ -104,6 +135,8 @@ export async function fluxIcs(lang: Lang, origine: string, domaine: string): Pro
     'PRODID:-//CMPJ Regional du Littoral//Site officiel//FR',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
+    `X-WR-CALNAME:${echapperIcs(calname)}`,
+    'X-WR-TIMEZONE:Africa/Douala',
     lignes,
     'END:VCALENDAR',
     '',
