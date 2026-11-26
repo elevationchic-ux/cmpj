@@ -124,6 +124,8 @@ diplome:
 
 Dossiers : `contenu/actualites/` et `contenu/evenements/`. Un fichier Markdown par élément. L'en-tête porte le titre, la date au format `AAAA-MM-JJ`, la catégorie et un résumé. Tant que ces dossiers sont vides, les pages concernées affichent une phrase descriptive neutre et le fil d'actualité reste vide, sans message « à venir ».
 
+Deux flux publics sont générés automatiquement dans chaque langue : `/actualites.xml` (fil RSS des actualités) et `/evenements.ics` (agenda iCalendar des événements à venir). Ils se vident proprement quand aucune actualité ni aucun événement n'est publié.
+
 ### Documents à télécharger
 
 Fichier : `contenu/telechargements.json`. Tableau d'objets :

@@ -83,6 +83,12 @@ const fil = [{ titre: t(lang, 'news.home'), url: '/' }, { titre: t(lang, 'news.c
         <p>{t(lang, 'news.empty')}</p>
       )
     }
+
+    <p class="mt-6 text-sm">
+      <a class="font-semibold no-underline hover:underline" href={localizeUrl('/actualites.xml', lang)} type="application/rss+xml">{t(lang, 'news.feed_rss')}</a>
+      <span class="mx-2 text-gris" aria-hidden="true">·</span>
+      <a class="font-semibold no-underline hover:underline" href={localizeUrl('/evenements.ics', lang)}>{t(lang, 'news.feed_ics')}</a>
+    </p>
   </div>
 
   <script>

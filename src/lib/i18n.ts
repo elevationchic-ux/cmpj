@@ -97,6 +97,7 @@ const UI: Record<string, Entrée> = {
     en: 'Contact details of the secretariat are published on the Contact page.',
   },
   'footer.follow': { fr: 'Suivre le Centre', en: 'Follow the Centre' },
+  'footer.site': { fr: 'Le site', en: 'This site' },
   'footer.facebook': { fr: 'Page Facebook', en: 'Facebook page' },
   'footer.tiktok': { fr: 'Compte TikTok', en: 'TikTok account' },
 
@@ -345,6 +346,8 @@ const UI: Record<string, Entrée> = {
     en: 'Announcements, ceremonies and information from the Centre are published on this page, in chronological order.',
   },
   'news.nb_resultats': { fr: 'Resultats : {n}', en: 'Results: {n}' },
+  'news.feed_rss': { fr: 'Flux RSS', en: 'RSS feed' },
+  'news.feed_ics': { fr: 'Agenda (.ics)', en: 'Calendar (.ics)' },
   'news.desc': {
     fr: 'Annonces, cérémonies et informations publiées par le CMPJ Régional du Littoral.',
     en: 'Announcements, ceremonies and information published by the CMPJ Regional Centre of the Littoral.',
@@ -363,6 +366,9 @@ const UI: Record<string, Entrée> = {
     fr: 'Photographies et vidéos des activités du CMPJ Régional du Littoral à New-Bell, Douala.',
     en: 'Photographs and videos of the activities of the CMPJ Regional Centre of the Littoral in New-Bell, Douala.',
   },
+
+  // Téléchargements
+  'downloads.heading': { fr: 'Documents à télécharger', en: 'Downloadable documents' },
 
   // Plan du site
   'sitemap.heading': { fr: 'Plan du site', en: 'Site map' },

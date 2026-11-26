@@ -6,13 +6,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EnTetePage from '../EnTetePage.astro';
 import FormInscription from '../FormInscription.astro';
 import FormEnhancement from '../FormEnhancement.astro';
-import { getFilieresPubliees, getOrganisation, lienWhatsApp, getPageBySlug } from '../../lib/contenu';
+import { getFilieresPubliees, getOrganisation, lienWhatsApp, getPageBySlug, getTelechargements, estPresent } from '../../lib/contenu';
 import { getLang, t, type Lang } from '../../lib/i18n';
 
 const lang: Lang = getLang(Astro.url.pathname);
 const page = await getPageBySlug('admission', lang);
 const { Content } = page ? await render(page) : { Content: null };
 const filieres = await getFilieresPubliees(lang);
+const documents = await getTelechargements(lang);
+const aDesDocuments = documents.length > 0;
 const org = await getOrganisation(lang);
 const whatsapp = lienWhatsApp(org.contacts?.whatsapp, t(lang, 'admission.whatsapp_msg'));
 
@@ -40,6 +42,32 @@ const fil = [{ titre: t(lang, 'admission.home'), url: '/' }, { titre: t(lang, 'a
       )}
     </section>
   </div>
+
+  {
+    aDesDocuments && (
+      <section class="section-titre mx-auto max-w-6xl px-4 pb-10">
+        <div class="rounded-2xl border border-filet bg-white p-6">
+          <h2>{t(lang, 'downloads.heading')}</h2>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+            {documents.map((doc) => (
+              <li>
+                <a href={doc.url} class="group flex items-start gap-3 rounded-xl border border-filet bg-fond px-4 py-3 no-underline transition hover:border-vert/50 hover:bg-vert-clair" download>
+                  <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+                  <span>
+                    <span class="block font-semibold text-vert-nuit group-hover:underline">{doc.titre}</span>
+                    <span class="mt-0.5 block text-sm text-encre/75">
+                      {[estPresent(doc.format) ? doc.format : null, estPresent(doc.taille) ? doc.taille : null].filter(Boolean).join(' · ')}
+                      {estPresent(doc.description) ? ` — ${doc.description}` : ''}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   <FormEnhancement />
 </BaseLayout>

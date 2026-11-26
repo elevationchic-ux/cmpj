@@ -115,6 +115,11 @@ const meme = sansVides({
 
     <script type="application/ld+json" set:html={JSON.stringify(meme)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${org.denomination_courte ?? 'CMPJ'} — ${t(lang, 'news.heading')}`}
+      href={new URL(localizeUrl('/actualites.xml', lang), Astro.site ?? Astro.url).href} />
   </head>
   <body>
     <span id="haut" aria-hidden="true"></span>

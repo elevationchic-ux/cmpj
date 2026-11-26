@@ -75,14 +75,33 @@
     color-scheme: light;
   }
 
-  /* Contraste eleve : demande par le visiteur via le controle de lisibilite.
-     Les variables de la charte sont renforcees ; les boutons gardent leurs couleurs. */
+  /* Contraste eleve : demande par le visiteur via le controle de lisibilite
+     ou par le systeme d'exploitation (prefers-contrast). Les variables de la
+     charte sont renforcees ; les boutons gardent leurs couleurs. */
   html.contraste {
     --color-fond: #ffffff;
     --color-encre: #000000;
     --color-gris: #1f2937;
     --color-filet: #4b5563;
     --color-vert-clair: #d3ede0;
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --color-fond: #ffffff;
+      --color-encre: #000000;
+      --color-gris: #1f2937;
+      --color-filet: #4b5563;
+      --color-vert-clair: #d3ede0;
+    }
+  }
+
+  /* Mode couleurs forcees (Windows High Contrast) : le motif decoratif s'efface,
+     le focus reste visible. */
+  @media (forced-colors: active) {
+    .motif-kente {
+      background-image: none;
+    }
   }
 
   html {

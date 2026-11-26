@@ -8,6 +8,10 @@ const { org } = Astro.props;
 const lang: Lang = getLang(Astro.url.pathname);
 const nav = await getNavigation(lang);
 const pied = (nav.liens_pied ?? []).map((l) => ({ ...l, url: localizeUrl(l.url, lang) }));
+const sections = (nav.liens ?? [])
+  .slice()
+  .sort((a, b) => (a.ordre ?? 99) - (b.ordre ?? 99))
+  .map((l) => ({ ...l, url: localizeUrl(l.url, lang) }));
 
 const adr = org.adresse ?? {};
 const contacts = org.contacts ?? {};
@@ -21,7 +25,7 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
 
 <footer class="mt-16 border-t border-filet bg-vert-nuit pb-24 text-white/90 lg:pb-12">
   <div class="h-1 bg-[linear-gradient(90deg,var(--color-vert)_0_33.3%,var(--color-brique)_33.3%_66.6%,var(--color-jaune)_66.6%_100%)]" aria-hidden="true"></div>
-  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
     <div>
       <div class="flex items-center gap-3">
         <Embleme class="h-12 w-12 shrink-0" />
@@ -59,6 +63,21 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
         )
       }
     </div>
+
+    {
+      sections.length > 0 && (
+        <div>
+          <h2 class="mb-2 font-serif text-base font-semibold text-white">{t(lang, 'footer.site')}</h2>
+          <nav aria-label={t(lang, 'a11y.footer_links')}>
+            <ul class="space-y-1 text-sm">
+              {sections.map((lien) => (
+                <li><a class="text-white/80 no-underline hover:underline" href={lien.url}>{lien.titre}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      )
+    }
 
     <div>
       <h2 class="mb-2 font-serif text-base font-semibold text-white">{t(lang, 'footer.follow')}</h2>
