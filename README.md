@@ -162,10 +162,10 @@ Pour remplacer l'image de partage par une photographie réelle, déposer le fich
 
 Deux formulaires sont en service : pré-inscription (page Admission) et contact (page Contact), avec consentement explicite à la politique de confidentialité.
 
-- Validation côté navigateur et côté serveur. Les messages d'erreur sont en français.
+- Validation côté navigateur et côté serveur, dans la langue de la page.
 - Anti-spam discret, sans CAPTCHA visible ni service tiers : un champ piège invisible et un contrôle de durée. Un envoi trop rapide est rejeté.
 - Le site fonctionne sans JavaScript : l'envoi est traité par la fonction et renvoie une page d'accusé de réception. Avec JavaScript, la confirmation s'affiche sans rechargement.
-- Chaque demande valide est archivée dans un stockage privé (Vercel Blob) lorsque `BLOB_READ_WRITE_TOKEN` est configuré, puis transmise à `FORMS_WEBHOOK_URL` si défini. La liste des demandes déposées est consultable par la direction sur `/api/demandes` avec `Authorization: Bearer <ADMIN_TOKEN>` ; sans `ADMIN_TOKEN`, la route n'existe pas.
+- Chaque demande valide est archivée dans un stockage privé (Vercel Blob) lorsque `BLOB_READ_WRITE_TOKEN` est configuré, puis transmise à `FORMS_WEBHOOK_URL` si défini. Les pannes d'archivage ou de webhook sont journalisées dans les logs du déploiement. La liste des demandes déposées est consultable par la direction sur `/api/demandes` avec `Authorization: Bearer <ADMIN_TOKEN>` ; le contenu d'une demande s'obtient via `/api/demandes?fichier=demandes/<type>/<nom>.json`. Sans `ADMIN_TOKEN`, la route n'existe pas.
 
 ## Configuration du nom de domaine
 

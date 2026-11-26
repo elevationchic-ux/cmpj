@@ -48,13 +48,19 @@ export async function transmettre(
 ): Promise<void> {
   if (!cible) return;
   try {
-    await fetch(cible, {
+    const reponse = await fetch(cible, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(payload),
     });
-  } catch {
-    // L'echec de la transmission ne doit pas exposer de donnee au visiteur.
+    // Une reponse d'erreur du webhook est journalisee : la direction doit
+    // pouvoir retrouver la demande dans les logs Vercel si l'archivage
+    // priv'e est indisponible.
+    if (!reponse.ok) {
+      console.error(`[formulaires] webhook a repondu ${reponse.status}`);
+    }
+  } catch (erreur) {
+    console.error('[formulaires] webhook injoignable', erreur);
   }
 }
 
@@ -71,7 +77,10 @@ export async function archiver(type: string, payload: Record<string, unknown>): 
       contentType: 'application/json',
       addRandomSuffix: false,
     });
-  } catch {
-    // Meme regle : une panne de stockage ne doit rien reveler au visiteur.
+  } catch (erreur) {
+    // La panne est journalisee (visible dans les logs Vercel) meme si le
+    // visiteur n'a rien a en savoir : une demande non archivee doit se
+    // retrouver.
+    console.error(`[formulaires] archivage ${type} impossible`, erreur);
   }
 }

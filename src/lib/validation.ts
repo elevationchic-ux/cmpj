@@ -36,12 +36,14 @@ export function validerInscription(form: FormData | URLSearchParams, lang: Lang 
   const email = propre(form, 'email');
   const telephone = propre(form, 'telephone');
   const filiere = propre(form, 'filiere');
+  const annee = propre(form, 'annee');
 
   if (nom.length < 2) erreurs.nom = t(lang, 'err.name');
   if (prenom.length < 2) erreurs.prenom = t(lang, 'err.first_name');
   if (!emailRegex.test(email)) erreurs.email = t(lang, 'err.email');
   if (!telephoneRegex.test(telephone)) erreurs.telephone = t(lang, 'err.phone');
   if (filiere === '') erreurs.filiere = t(lang, 'err.trade');
+  if (annee !== '' && !/^\d{4}$/.test(annee)) erreurs.annee = t(lang, 'err.birth_year');
   if (propre(form, 'consentement') === '') erreurs.consentement = t(lang, 'err.consent');
 
   return {

@@ -55,6 +55,7 @@ const erreur = 'mt-1 hidden text-sm text-brique';
   <div>
     <label for="i-annee" class="block font-semibold">{t(lang, 'form.birth_year')}</label>
     <input id="i-annee" name="annee" type="number" min="1960" max="2020" inputmode="numeric" enterkeyhint="next" class={champ} />
+    <p class={erreur} data-err="annee"></p>
   </div>
 
   <div>

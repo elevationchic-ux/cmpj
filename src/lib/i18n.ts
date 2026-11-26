@@ -298,6 +298,7 @@ const UI: Record<string, Entrée> = {
   },
   'err.phone': { fr: 'Indiquez un numéro de téléphone joignable.', en: 'Please enter a reachable phone number.' },
   'err.trade': { fr: 'Choisissez une filière.', en: 'Please choose a trade.' },
+  'err.birth_year': { fr: 'Indiquez une année de naissance à quatre chiffres.', en: 'Please enter a four-digit birth year.' },
   'err.consent': {
     fr: 'Veuillez accepter la politique de confidentialité pour envoyer le formulaire.',
     en: 'Please accept the privacy policy to send the form.',

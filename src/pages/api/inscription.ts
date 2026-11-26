@@ -44,6 +44,8 @@ export const POST: APIRoute = async ({ request }) => {
     email: assainir(donnees.email),
     telephone: assainir(donnees.telephone),
     filiere: assainir(donnees.filiere),
+    annee: assainir(donnees.annee),
+    commentaire: assainir(donnees.commentaire),
     recu_le: new Date().toISOString(),
   };
   await archiver('inscription', charge);

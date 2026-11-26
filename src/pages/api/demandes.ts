@@ -14,8 +14,21 @@ export const GET: APIRoute = async ({ request }) => {
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
     return Response.json({ demandes: [], note: 'stockage non configure' });
   }
+  const fichier = new URL(request.url).searchParams.get('fichier');
   try {
-    const { list } = await import('@vercel/blob');
+    const { list, get } = await import('@vercel/blob');
+    // Lecture du contenu d'une demande precise : ?fichier=demandes/... .
+    // Le nom doit rester dans le dossier prive des demandes.
+    if (fichier) {
+      if (!fichier.startsWith('demandes/') || fichier.includes('..')) {
+        return new Response('Not found', { status: 404 });
+      }
+      const obj = await get(fichier, { access: 'private' });
+      if (!obj || !obj.stream) return new Response('Not found', { status: 404 });
+      return new Response(obj.stream, {
+        headers: { 'content-type': 'application/json; charset=utf-8' },
+      });
+    }
     const r = await list({ prefix: 'demandes/', limit: 200 });
     return Response.json({
       demandes: r.blobs.map((b) => ({
