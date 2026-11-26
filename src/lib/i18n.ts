@@ -81,6 +81,8 @@ const UI: Record<string, Entrée> = {
   'a11y.footer_links': { fr: 'Liens de pied de page', en: 'Footer links' },
   'a11y.toggle': { fr: 'Changer de langue', en: 'Change language' },
   'a11y.news_nav': { fr: 'Navigation entre les actualités', en: 'News navigation' },
+  'a11y.text_size': { fr: 'Taille du texte', en: 'Text size' },
+  'a11y.contrast': { fr: 'Contraste élevé', en: 'High contrast' },
 
   // En-tête
   'header.menu': { fr: 'Menu', en: 'Menu' },
@@ -101,6 +103,7 @@ const UI: Record<string, Entrée> = {
   // Barre d'action mobile
   'mob.choose': { fr: 'Choisir une filière', en: 'Choose a trade' },
   'mob.pre': { fr: 'Se préinscrire', en: 'Pre-register' },
+  'mob.call': { fr: 'Appeler', en: 'Call' },
 
   // Bouton WhatsApp
   'wa.aria': { fr: 'Écrire au Centre sur WhatsApp', en: 'Message the Centre on WhatsApp' },
@@ -163,6 +166,7 @@ const UI: Record<string, Entrée> = {
   'formations.search_placeholder': { fr: 'Nom de la filière', en: 'Trade name' },
   'formations.card_cta': { fr: 'Voir la filière', en: 'View the trade' },
   'formations.empty_search': { fr: 'Aucune filière ne correspond à votre recherche.', en: 'No trade matches your search.' },
+  'formations.nb_resultats': { fr: 'Resultats : {n}', en: 'Results: {n}' },
   'formations.empty_list': {
     fr: 'Le Centre communique ses filières ouvertes à la formation sur cette page.',
     en: 'The Centre announces the trades open for training on this page.',
@@ -259,6 +263,9 @@ const UI: Record<string, Entrée> = {
     fr: "Les champs marqués d'un astérisque sont obligatoires.",
     en: 'Fields marked with an asterisk are required.',
   },
+  'form.consent_before': { fr: "J'accepte la ", en: 'I accept the ' },
+  'form.consent_link': { fr: 'politique de confidentialité', en: 'privacy policy' },
+  'form.consent_after': { fr: '.', en: '.' },
   'form.pre_note': {
     fr: 'Cette pré-inscription prépare le dépôt du dossier et ne vaut pas inscription définitive. Les informations saisies ne sont pas publiées.',
     en: 'This pre-registration prepares your file submission and is not a final enrolment. The information you enter is not published.',
@@ -289,6 +296,10 @@ const UI: Record<string, Entrée> = {
   },
   'err.phone': { fr: 'Indiquez un numéro de téléphone joignable.', en: 'Please enter a reachable phone number.' },
   'err.trade': { fr: 'Choisissez une filière.', en: 'Please choose a trade.' },
+  'err.consent': {
+    fr: 'Veuillez accepter la politique de confidentialité pour envoyer le formulaire.',
+    en: 'Please accept the privacy policy to send the form.',
+  },
 
   // Pages d'accusé sans JavaScript
   'ack.incomplete_contact': { fr: 'Formulaire incomplet', en: 'Incomplete form' },
@@ -333,6 +344,7 @@ const UI: Record<string, Entrée> = {
     fr: "Les annonces, cérémonies et informations du Centre sont publiées sur cette page, dans l'ordre chronologique.",
     en: 'Announcements, ceremonies and information from the Centre are published on this page, in chronological order.',
   },
+  'news.nb_resultats': { fr: 'Resultats : {n}', en: 'Results: {n}' },
   'news.desc': {
     fr: 'Annonces, cérémonies et informations publiées par le CMPJ Régional du Littoral.',
     en: 'Announcements, ceremonies and information published by the CMPJ Regional Centre of the Littoral.',
@@ -381,6 +393,8 @@ const UI: Record<string, Entrée> = {
     fr: "Une erreur est survenue lors de l'affichage de la page.",
     en: 'An error occurred while displaying the page.',
   },
+  '500.home': { fr: "Retour à l'accueil", en: 'Back to home' },
+  '500.contact': { fr: 'Contacter le Centre', en: 'Contact the Centre' },
 
   // Suffixe de titre commun (marque : nom officiel, non traduit)
   'brand.suffix': { fr: ' | CMPJ Régional du Littoral', en: ' | CMPJ Regional Centre of the Littoral' },

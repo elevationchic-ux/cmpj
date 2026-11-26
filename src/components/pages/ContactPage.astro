@@ -36,33 +36,34 @@ const fil = [{ titre: t(lang, 'contact.home'), url: '/' }, { titre: t(lang, 'con
       {aUneCoordonnee ? (
         <dl class="mt-4 space-y-4">
           {estPresent(ligneAdresse) && (
-            <div>
-              <dt class="font-semibold">{t(lang, 'contact.dt_address')}</dt>
-              <dd>{ligneAdresse}</dd>
+            <div class="flex gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              <div><dt class="font-semibold">{t(lang, 'contact.dt_address')}</dt><dd>{ligneAdresse}</dd></div>
             </div>
           )}
           {estPresent(org.horaires) && (
-            <div>
-              <dt class="font-semibold">{t(lang, 'contact.dt_hours')}</dt>
-              <dd>{org.horaires}</dd>
+            <div class="flex gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+              <div><dt class="font-semibold">{t(lang, 'contact.dt_hours')}</dt><dd>{org.horaires}</dd></div>
             </div>
           )}
           {estPresent(contacts.telephones) && (
-            <div>
-              <dt class="font-semibold">{t(lang, 'contact.dt_phone')}</dt>
+            <div class="flex gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5-2.5 1.5a12.5 12.5 0 0 0 5.5 5.5l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg>
+              <div><dt class="font-semibold">{t(lang, 'contact.dt_phone')}</dt>
               <dd>
                 <ul class="space-y-0.5">
                   {contacts.telephones?.map((tel: string) => (
                     <li><a class="no-underline hover:underline" href={`tel:${tel.replace(/[^+0-9]/g, '')}`}>{tel}</a></li>
                   ))}
                 </ul>
-              </dd>
+              </dd></div>
             </div>
           )}
           {estPresent(contacts.email) && (
-            <div>
-              <dt class="font-semibold">{t(lang, 'contact.dt_email')}</dt>
-              <dd><a class="no-underline hover:underline" href={`mailto:${contacts.email}`}>{contacts.email}</a></dd>
+            <div class="flex gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <div><dt class="font-semibold">{t(lang, 'contact.dt_email')}</dt><dd><a class="no-underline hover:underline" href={`mailto:${contacts.email}`}>{contacts.email}</a></dd></div>
             </div>
           )}
         </dl>
@@ -89,12 +90,12 @@ const fil = [{ titre: t(lang, 'contact.home'), url: '/' }, { titre: t(lang, 'con
             class="rounded border border-vert px-4 py-2 text-sm font-semibold text-vert no-underline hover:bg-vert-clair">
             {t(lang, 'contact.map_button')}
           </button>
-          <div data-carte-zone class="mt-3 overflow-hidden rounded border border-filet"></div>
+          <div data-carte-zone class="mt-3 overflow-hidden rounded-2xl border border-filet"></div>
         </div>
       )}
     </section>
 
-    <section aria-labelledby="ecrire" class="rounded border border-filet bg-white p-6">
+    <section aria-labelledby="ecrire" class="rounded-2xl border border-filet bg-white p-6">
       <h2 id="ecrire" class="mt-0 text-vert-nuit">{t(lang, 'contact.write')}</h2>
       <p class="mb-4 text-sm text-encre/80">{t(lang, 'contact.write_lede')}</p>
       <FormContact />

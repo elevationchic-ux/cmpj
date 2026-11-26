@@ -113,8 +113,9 @@ Fichier concerné : `contenu/telechargements.json`.
 - Nom de domaine définitif retenu (souhaité en .cm, par exemple cmpj-littoral.cm).
 - Adresse électronique de la fiche Google Business Profile à créer ou à revendiquer.
 - Adresse d'expédition ou de réception des demandes issues des formulaires (pour brancher l'envoi).
+- Confirmation du rattachement d'un magasin de stockage Blob au projet Vercel et du jeton `ADMIN_TOKEN` à choisir, pour l'archivage et la consultation des demandes.
 
-Fichiers concernés : `.env` (variable `PUBLIC_SITE_URL`), `contenu/organisation.json`.
+Fichiers concernés : `.env` (variables `PUBLIC_SITE_URL`, `FORMS_WEBHOOK_URL`, `BLOB_READ_WRITE_TOKEN`, `ADMIN_TOKEN`), `contenu/organisation.json`.
 
 ## 12. Mentions légales et confidentialité
 

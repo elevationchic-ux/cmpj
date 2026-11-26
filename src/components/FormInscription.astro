@@ -1,7 +1,7 @@
 ---
 // Formulaire de pre-inscription. Les filieres proposees proviennent du contenu du Centre.
 import type { CollectionEntry } from 'astro:content';
-import { getLang, t } from '../lib/i18n';
+import { getLang, localizeUrl, t } from '../lib/i18n';
 import { getFilieresPubliees } from '../lib/contenu';
 
 interface Props {
@@ -12,7 +12,7 @@ const lang = getLang(Astro.url.pathname);
 // Si la page n'a pas passe de filieres, on les sert directement dans la langue courante.
 const filieres = props.filieres && props.filieres.length > 0 ? props.filieres : await getFilieresPubliees(lang);
 const tstamp = Math.floor(Date.now() / 1000);
-const champ = 'mt-1 w-full rounded border border-filet bg-white px-3 py-2 outline-none focus:border-vert';
+const champ = 'mt-1 w-full rounded border border-filet bg-white px-3 py-2.5 outline-none focus:border-vert';
 const erreur = 'mt-1 hidden text-sm text-brique';
 ---
 <form data-form data-action="/api/inscription" method="post" class="space-y-4">
@@ -62,10 +62,21 @@ const erreur = 'mt-1 hidden text-sm text-brique';
     <textarea id="i-commentaire" name="commentaire" rows="3" class={champ}></textarea>
   </div>
 
+  <div>
+    <label class="flex items-start gap-3 text-[0.95rem] leading-snug">
+      <input type="checkbox" name="consentement" value="on" required class="mt-0.5 h-5 w-5 shrink-0 accent-vert" />
+      <span>
+        {t(lang, 'form.consent_before')}<a class="font-semibold underline" href={localizeUrl('/confidentialite/', lang)}>{t(lang, 'form.consent_link')}</a>{t(lang, 'form.consent_after')}
+        <span class="text-brique" aria-hidden="true">*</span>
+      </span>
+    </label>
+    <p class={erreur} data-err="consentement"></p>
+  </div>
+
   <p class="text-sm text-gris">{t(lang, 'form.pre_note')}</p>
 
   <div>
-    <button type="submit" class="rounded bg-vert px-5 py-2.5 font-semibold text-white hover:bg-vert-nuit">{t(lang, 'form.submit_pre')}</button>
+    <button type="submit" class="rounded bg-vert px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-vert-nuit hover:shadow">{t(lang, 'form.submit_pre')}</button>
   </div>
 
   <p role="status" aria-live="polite" tabindex="-1" class="hidden rounded border border-vert bg-vert-clair px-4 py-3 text-vert-nuit" data-ok>

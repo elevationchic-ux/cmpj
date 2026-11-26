@@ -1,7 +1,7 @@
 // Endpoint de contact. Tourne en fonction serverless (prerender = false) sur Vercel.
 import type { APIRoute } from 'astro';
 import { validerContact, controleAntiSpam, assainir } from '../../lib/validation';
-import { pageAccuse, transmettre, lireLangue } from '../../lib/formulaires';
+import { pageAccuse, transmettre, archiver, lireLangue } from '../../lib/formulaires';
 import { t } from '../../lib/i18n';
 
 export const prerender = false;
@@ -38,14 +38,16 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  await transmettre(webhook, {
+  const charge = {
     type: 'contact',
     nom: assainir(donnees.nom),
     email: assainir(donnees.email),
     sujet: assainir(donnees.sujet),
     message: assainir(donnees.message),
     recu_le: new Date().toISOString(),
-  });
+  };
+  await archiver('contact', charge);
+  await transmettre(webhook, charge);
 
   if (veutDuJson(request)) {
     return Response.json({ ok: true });

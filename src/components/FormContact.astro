@@ -1,6 +1,6 @@
 ---
 // Formulaire de contact. Fonctionne sans JavaScript ; ameliore par un envoi en fetch si disponible.
-import { getLang, t } from '../lib/i18n';
+import { getLang, localizeUrl, t } from '../lib/i18n';
 const lang = getLang(Astro.url.pathname);
 const tstamp = Math.floor(Date.now() / 1000);
 ---
@@ -12,37 +12,48 @@ const tstamp = Math.floor(Date.now() / 1000);
   <div>
     <label for="c-nom" class="block font-semibold">{t(lang, 'form.name')} <span class="text-brique" aria-hidden="true">*</span></label>
     <input id="c-nom" name="nom" type="text" required autocomplete="name"
-      class="mt-1 w-full rounded border border-filet bg-white px-3 py-2 outline-none focus:border-vert" />
+      class="mt-1 w-full rounded border border-filet bg-white px-3 py-2.5 outline-none focus:border-vert" />
     <p class="mt-1 hidden text-sm text-brique" data-err="nom"></p>
   </div>
 
   <div>
     <label for="c-email" class="block font-semibold">{t(lang, 'form.email')} <span class="text-brique" aria-hidden="true">*</span></label>
     <input id="c-email" name="email" type="email" required autocomplete="email"
-      class="mt-1 w-full rounded border border-filet bg-white px-3 py-2 outline-none focus:border-vert" />
+      class="mt-1 w-full rounded border border-filet bg-white px-3 py-2.5 outline-none focus:border-vert" />
     <p class="mt-1 hidden text-sm text-brique" data-err="email"></p>
   </div>
 
   <div>
     <label for="c-sujet" class="block font-semibold">{t(lang, 'form.subject')}</label>
     <input id="c-sujet" name="sujet" type="text"
-      class="mt-1 w-full rounded border border-filet bg-white px-3 py-2 outline-none focus:border-vert" />
+      class="mt-1 w-full rounded border border-filet bg-white px-3 py-2.5 outline-none focus:border-vert" />
   </div>
 
   <div>
     <label for="c-message" class="block font-semibold">{t(lang, 'form.message')} <span class="text-brique" aria-hidden="true">*</span></label>
     <textarea id="c-message" name="message" rows="6" required
-      class="mt-1 w-full rounded border border-filet bg-white px-3 py-2 outline-none focus:border-vert"></textarea>
+      class="mt-1 w-full rounded border border-filet bg-white px-3 py-2.5 outline-none focus:border-vert"></textarea>
     <p class="mt-1 hidden text-sm text-brique" data-err="message"></p>
+  </div>
+
+  <div>
+    <label class="flex items-start gap-3 text-[0.95rem] leading-snug">
+      <input type="checkbox" name="consentement" value="on" required class="mt-0.5 h-5 w-5 shrink-0 accent-vert" />
+      <span>
+        {t(lang, 'form.consent_before')}<a class="font-semibold underline" href={localizeUrl('/confidentialite/', lang)}>{t(lang, 'form.consent_link')}</a>{t(lang, 'form.consent_after')}
+        <span class="text-brique" aria-hidden="true">*</span>
+      </span>
+    </label>
+    <p class="mt-1 hidden text-sm text-brique" data-err="consentement"></p>
   </div>
 
   <p class="text-sm text-gris">{t(lang, 'form.required_note')}</p>
 
   <div>
-    <button type="submit" class="rounded bg-vert px-5 py-2.5 font-semibold text-white hover:bg-vert-nuit">{t(lang, 'form.send')}</button>
+    <button type="submit" class="rounded bg-vert px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-vert-nuit hover:shadow">{t(lang, 'form.send')}</button>
   </div>
 
-  <p role="status" aria-live="polite" class="hidden rounded border border-vert bg-vert-clair px-4 py-3 text-vert-nuit" data-ok>
+  <p role="status" aria-live="polite" tabindex="-1" class="hidden rounded border border-vert bg-vert-clair px-4 py-3 text-vert-nuit" data-ok>
     {t(lang, 'form.ok_contact')}
   </p>
   <p role="alert" class="hidden rounded border border-brique px-4 py-3 text-brique" data-fail>

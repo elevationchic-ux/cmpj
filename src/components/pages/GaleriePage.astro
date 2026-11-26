@@ -32,7 +32,7 @@ const fil = [{ titre: t(lang, 'news.home'), url: '/' }, { titre: t(lang, 'galler
                     {m.type === 'video' ? (
                       <video src={m.url} controls preload="none" class="aspect-video w-full"></video>
                     ) : (
-                      <img src={m.url} alt={m.legende || ''} loading="lazy" class="aspect-[4/3] w-full object-cover" />
+                      <img src={m.url} alt={m.legende || ''} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
                     )}
                     {estPresent(m.legende) && (
                       <figcaption class="px-3 py-2 text-sm text-encre/80">{m.legende}{estPresent(m.credits) ? `, ${m.credits}` : ''}</figcaption>

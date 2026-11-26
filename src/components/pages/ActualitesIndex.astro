@@ -77,6 +77,7 @@ const fil = [{ titre: t(lang, 'news.home'), url: '/' }, { titre: t(lang, 'news.c
               </li>
             ))}
           </ul>
+          <p class="sr-only" role="status" aria-live="polite" data-compte data-modele={t(lang, 'news.nb_resultats')}>{t(lang, 'news.nb_resultats').replace('{n}', String(actualites.length))}</p>
         </>
       ) : (
         <p>{t(lang, 'news.empty')}</p>
@@ -88,14 +89,20 @@ const fil = [{ titre: t(lang, 'news.home'), url: '/' }, { titre: t(lang, 'news.c
     const q = document.querySelector<HTMLInputElement>('[data-q]');
     const cat = document.querySelector<HTMLSelectElement>('[data-cat]');
     const items = Array.from(document.querySelectorAll<HTMLElement>('[data-liste] > li'));
+    const compte = document.querySelector<HTMLElement>('[data-compte]');
+    const modele = compte?.dataset.modele || '';
     const appliquer = () => {
       const texte = (q?.value || '').trim().toLowerCase();
       const categorie = (cat?.value || '').toLowerCase();
+      let visibles = 0;
       items.forEach((li) => {
         const okTexte = [li.dataset.titre, li.dataset.resume].some((v) => (v || '').includes(texte));
         const okCat = !categorie || (li.dataset.cat || '') === categorie;
-        li.style.display = okTexte && okCat ? '' : 'none';
+        const ok = okTexte && okCat;
+        li.style.display = ok ? '' : 'none';
+        if (ok) visibles++;
       });
+      if (compte) compte.textContent = modele.replace('{n}', String(visibles));
     };
     q?.addEventListener('input', appliquer);
     cat?.addEventListener('change', appliquer);

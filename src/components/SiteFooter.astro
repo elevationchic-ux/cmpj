@@ -2,6 +2,7 @@
 // Pied de page : identite complete, coordonnees reelles, liens utiles et reseaux.
 import { getNavigation, estPresent } from '../lib/contenu';
 import { getLang, localizeUrl, t, type Lang } from '../lib/i18n';
+import Embleme from './Embleme.astro';
 
 const { org } = Astro.props;
 const lang: Lang = getLang(Astro.url.pathname);
@@ -18,11 +19,17 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
   .join(', ');
 ---
 
-<footer class="mt-16 border-t-2 border-jaune bg-vert-nuit pb-24 text-white/90 lg:pb-12">
+<footer class="mt-16 border-t border-filet bg-vert-nuit pb-24 text-white/90 lg:pb-12">
+  <div class="h-1 bg-[linear-gradient(90deg,var(--color-vert)_0_33.3%,var(--color-brique)_33.3%_66.6%,var(--color-jaune)_66.6%_100%)]" aria-hidden="true"></div>
   <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
     <div>
-      <p class="font-serif text-lg font-bold text-white">{org.denomination_courte ?? 'CMPJ Régional du Littoral'}</p>
-      <p class="mt-1 text-sm leading-relaxed text-white/70">{org.denomination_officielle}</p>
+      <div class="flex items-center gap-3">
+        <Embleme class="h-12 w-12 shrink-0" />
+        <div>
+          <p class="font-serif text-lg font-bold text-white">{org.denomination_courte ?? 'CMPJ Régional du Littoral'}</p>
+          <p class="mt-1 text-sm leading-relaxed text-white/70">{org.denomination_officielle}</p>
+        </div>
+      </div>
       {estPresent(org.categorie) && <p class="mt-2 text-sm text-white/70">{org.categorie}</p>}
     </div>
 

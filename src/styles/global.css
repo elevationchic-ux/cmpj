@@ -75,6 +75,16 @@
     color-scheme: light;
   }
 
+  /* Contraste eleve : demande par le visiteur via le controle de lisibilite.
+     Les variables de la charte sont renforcees ; les boutons gardent leurs couleurs. */
+  html.contraste {
+    --color-fond: #ffffff;
+    --color-encre: #000000;
+    --color-gris: #1f2937;
+    --color-filet: #4b5563;
+    --color-vert-clair: #d3ede0;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
@@ -265,4 +275,11 @@
   .liste-metiers {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* Motif discret inspire du tissage kente : losanges entrelaces en fil blanc
+   a faible opacite. Reserve aux grandes surfaces institutionnelles (accueil). */
+.motif-kente {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.10'%3E%3Cpath d='M28 4l24 24-24 24L4 28z'/%3E%3Cpath d='M28 16l16 12-16 12-16-12z' stroke-opacity='0.05'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
 }

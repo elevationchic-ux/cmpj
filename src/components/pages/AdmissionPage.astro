@@ -29,7 +29,7 @@ const fil = [{ titre: t(lang, 'admission.home'), url: '/' }, { titre: t(lang, 'a
       {Content ? <Content /> : (<p>{t(lang, 'admission.fallback')}</p>)}
     </article>
 
-    <section aria-labelledby="pre-inscription" class="section-titre rounded border border-filet bg-white p-6">
+    <section aria-labelledby="pre-inscription" class="section-titre rounded-2xl border border-filet bg-white p-6">
       <h2 id="pre-inscription">{t(lang, 'admission.pre_h')}</h2>
       <FormInscription filieres={filieres} />
       {whatsapp && (

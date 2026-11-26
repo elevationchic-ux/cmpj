@@ -3,6 +3,8 @@
 import { getNavigation, estPresent } from '../lib/contenu';
 import { getLang, localizeUrl, t, type Lang } from '../lib/i18n';
 import BasculeLangue from './BasculeLangue.astro';
+import Lisibilite from './Lisibilite.astro';
+import Embleme from './Embleme.astro';
 
 const { org } = Astro.props;
 const lang: Lang = getLang(Astro.url.pathname);
@@ -44,10 +46,7 @@ const isActive = (url: string) =>
   <div class="mx-auto max-w-6xl px-4">
     <div class="flex flex-wrap items-center justify-between gap-y-3 py-4">
       <a href={localizeUrl('/', lang)} class="flex items-center gap-3 no-underline text-inherit" aria-label={t(lang, 'a11y.back_home')}>
-        <span
-          class="grid h-11 w-11 place-items-center rounded bg-vert font-serif text-lg font-bold leading-none text-white"
-          aria-hidden="true">CM</span
-        >
+        <Embleme class="h-11 w-11 shrink-0" />
         <span class="block">
           <span class="block font-serif text-lg font-bold leading-tight text-vert-nuit">
             {org.denomination_courte ?? 'CMPJ Régional du Littoral'}
@@ -60,9 +59,10 @@ const isActive = (url: string) =>
         </span>
       </a>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <Lisibilite />
         <BasculeLangue />
-        <a href={localizeUrl('/admission/', lang)} class="rounded bg-brique px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-vert-nuit">{t(lang, 'header.apply')}</a>
+        <a href={localizeUrl('/admission/', lang)} class="rounded bg-brique px-4 py-2 text-sm font-semibold text-white no-underline shadow-sm transition hover:bg-vert-nuit hover:shadow">{t(lang, 'header.apply')}</a>
         <button
           id="menu-btn"
           type="button"
@@ -88,7 +88,7 @@ const isActive = (url: string) =>
                     href={lien.url}
                     aria-current={isActive(lien.url) ? 'page' : undefined}
                     class:list={[
-                      'block rounded px-3 py-2 text-[0.98rem] font-medium no-underline transition-colors',
+                      'block rounded px-3 py-2.5 text-[0.98rem] font-medium no-underline transition-colors',
                       isActive(lien.url)
                         ? 'bg-vert-clair text-vert-nuit'
                         : 'text-encre hover:bg-vert-clair hover:text-vert-nuit',
@@ -109,7 +109,7 @@ const isActive = (url: string) =>
                       href={lien.url}
                       aria-current={isActive(lien.url) ? 'page' : undefined}
                       class:list={[
-                        'block rounded px-3 py-2 text-[0.98rem] font-medium no-underline transition-colors',
+                        'block rounded px-3 py-2.5 text-[0.98rem] font-medium no-underline transition-colors',
                         isActive(lien.url)
                           ? 'bg-vert-clair text-vert-nuit'
                           : 'text-encre hover:bg-vert-clair hover:text-vert-nuit',
@@ -131,7 +131,7 @@ const isActive = (url: string) =>
                   href={lien.url}
                   aria-current={isActive(lien.url) ? 'page' : undefined}
                   class:list={[
-                    'block rounded px-3 py-2 text-[0.98rem] font-medium no-underline transition-colors',
+                    'block rounded px-3 py-2.5 text-[0.98rem] font-medium no-underline transition-colors',
                     isActive(lien.url)
                       ? 'bg-vert-clair text-vert-nuit'
                       : 'text-encre hover:bg-vert-clair hover:text-vert-nuit',
@@ -162,5 +162,13 @@ const isActive = (url: string) =>
         btn.setAttribute('aria-expanded', 'false');
       })
     );
+    // Échap ferme le menu et rend le focus au bouton, comme dans les menus accessibles.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
   }
 </script>

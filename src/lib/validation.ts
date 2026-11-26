@@ -24,6 +24,7 @@ export function validerContact(form: FormData | URLSearchParams, lang: Lang = 'f
   if (!emailRegex.test(email)) erreurs.email = t(lang, 'err.email');
   if (message.length < 10) erreurs.message = t(lang, 'err.message_short');
   if (message.length > 2000) erreurs.message = t(lang, 'err.message_long');
+  if (propre(form, 'consentement') === '') erreurs.consentement = t(lang, 'err.consent');
 
   return { erreurs, donnees: { nom, email, message, sujet: propre(form, 'sujet') } };
 }
@@ -41,6 +42,7 @@ export function validerInscription(form: FormData | URLSearchParams, lang: Lang 
   if (!emailRegex.test(email)) erreurs.email = t(lang, 'err.email');
   if (!telephoneRegex.test(telephone)) erreurs.telephone = t(lang, 'err.phone');
   if (filiere === '') erreurs.filiere = t(lang, 'err.trade');
+  if (propre(form, 'consentement') === '') erreurs.consentement = t(lang, 'err.consent');
 
   return {
     erreurs,

@@ -13,11 +13,6 @@ export function estPresent(valeur: unknown): boolean {
   return true;
 }
 
-// Retourne la valeur uniquement si elle est presente, sinon null.
-export function valeurOuNulle<T>(valeur: T | null | undefined): T | null {
-  return estPresent(valeur) ? (valeur as T) : null;
-}
-
 export async function getOrganisation(lang: Lang = 'fr') {
   const entrees = await getCollection('organisation');
   return entrees.find((e) => langOf(e) === lang)?.data ?? {};
@@ -51,38 +46,10 @@ export function lienWhatsApp(numero: unknown, message: string): string | null {
   return `https://wa.me/${propre}?text=${encodeURIComponent(message)}`;
 }
 
-// Date en francais, sans dependance externe.
-export function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(date);
-}
-
-export function formatDateCourt(date: Date): string {
-  return new Intl.DateTimeFormat('fr-FR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(date);
-}
-
 // Composants filieres : liste publiee, triee, dans la langue demandee.
 export async function getFilieresPubliees(lang: Lang = 'fr') {
   const toutes = await getCollection('filieres', (e) => e.data.publie === true && langOf(e) === lang);
   return toutes.sort((a, b) => (a.data.ordre ?? 999) - (b.data.ordre ?? 999));
-}
-
-// Ecrit un petit nombre en lettres pour l'accroche de l'accueil (0 a 20, au dela : chiffre).
-export function nombreEnLettres(n: number): string {
-  const mots = [
-    'zero', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf',
-    'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf', 'vingt',
-  ];
-  return n >= 0 && n <= 20 ? mots[n] : String(n);
 }
 
 export async function getActualitesPubliees(lang: Lang = 'fr') {

@@ -11,6 +11,21 @@ interface Props {
 }
 const { titre, chapeau, fil = [] } = Astro.props;
 const lang = getLang(Astro.url.pathname);
+
+// Fil d'Ariane structure pour les moteurs : memes elements que le fil visible.
+const filSchema =
+  fil.length > 1
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: fil.map((f, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: f.titre,
+          item: new URL(f.url ? localizeUrl(f.url, lang) : Astro.url.pathname, Astro.site ?? Astro.url).href,
+        })),
+      }
+    : null;
 ---
 
 <div class="border-b border-filet bg-white">
@@ -34,6 +49,8 @@ const lang = getLang(Astro.url.pathname);
       <h1 class="text-vert-nuit">{titre}</h1>
     </div>
     {estPresent(chapeau) && <p class="mt-2 max-w-2xl text-lg text-encre/80">{chapeau}</p>}
-    <div class="mt-4 h-0.5 w-16 bg-jaune" aria-hidden="true"></div>
+    <div class="mt-4 h-1 w-24 rounded-full bg-[linear-gradient(90deg,var(--color-vert)_0_33.3%,var(--color-brique)_33.3%_66.6%,var(--color-jaune)_66.6%_100%)]" aria-hidden="true"></div>
   </div>
 </div>
+
+{filSchema && <script type="application/ld+json" set:html={JSON.stringify(filSchema)} />}

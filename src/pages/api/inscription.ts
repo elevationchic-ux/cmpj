@@ -1,7 +1,7 @@
 // Endpoint de pre-inscription. Les donnees ne sont jamais affichees publiquement.
 import type { APIRoute } from 'astro';
 import { validerInscription, controleAntiSpam, assainir } from '../../lib/validation';
-import { pageAccuse, transmettre, lireLangue } from '../../lib/formulaires';
+import { pageAccuse, transmettre, archiver, lireLangue } from '../../lib/formulaires';
 import { t } from '../../lib/i18n';
 
 export const prerender = false;
@@ -37,7 +37,7 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  await transmettre(webhook, {
+  const charge = {
     type: 'inscription',
     nom: assainir(donnees.nom),
     prenom: assainir(donnees.prenom),
@@ -45,7 +45,9 @@ export const POST: APIRoute = async ({ request }) => {
     telephone: assainir(donnees.telephone),
     filiere: assainir(donnees.filiere),
     recu_le: new Date().toISOString(),
-  });
+  };
+  await archiver('inscription', charge);
+  await transmettre(webhook, charge);
 
   if (veutDuJson(request)) {
     return Response.json({ ok: true });

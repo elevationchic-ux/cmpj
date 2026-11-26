@@ -37,7 +37,7 @@ const description = estPresent(a.data.resume) ? a.data.resume : a.data.titre;
     {
       estPresent(a.data.image) && (
         <figure class="my-6">
-          <img src={a.data.image} alt={a.data.image_legende || a.data.titre} loading="lazy" class="w-full rounded" />
+          <img src={a.data.image} alt={a.data.image_legende || a.data.titre} loading="lazy" decoding="async" class="w-full rounded-2xl" />
           {estPresent(a.data.image_legende) && <figcaption class="mt-1 text-sm text-gris">{a.data.image_legende}</figcaption>}
         </figure>
       )

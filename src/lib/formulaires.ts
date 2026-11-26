@@ -57,3 +57,21 @@ export async function transmettre(
     // L'echec de la transmission ne doit pas exposer de donnee au visiteur.
   }
 }
+
+// Archivage des demandes dans un stockage prive (Vercel Blob). Une copie de chaque
+// soumission valide est conservee : le webhook reste un relais, plus une condition.
+// Actif uniquement si BLOB_READ_WRITE_TOKEN est defini ; sans lui, rien n'est ecrit.
+export async function archiver(type: string, payload: Record<string, unknown>): Promise<void> {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return;
+  try {
+    const { put } = await import('@vercel/blob');
+    const quand = new Date().toISOString().replace(/[:.]/g, '-');
+    await put(`demandes/${type}/${quand}-${crypto.randomUUID()}.json`, JSON.stringify(payload, null, 2), {
+      access: 'private',
+      contentType: 'application/json',
+      addRandomSuffix: false,
+    });
+  } catch {
+    // Meme regle : une panne de stockage ne doit rien reveler au visiteur.
+  }
+}

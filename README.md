@@ -158,12 +158,12 @@ Pour remplacer l'image de partage par une photographie réelle, déposer le fich
 
 ## Formulaires et anti-spam
 
-Deux formulaires sont en service : pré-inscription (page Admission) et contact (page Contact).
+Deux formulaires sont en service : pré-inscription (page Admission) et contact (page Contact), avec consentement explicite à la politique de confidentialité.
 
 - Validation côté navigateur et côté serveur. Les messages d'erreur sont en français.
 - Anti-spam discret, sans CAPTCHA visible ni service tiers : un champ piège invisible et un contrôle de durée. Un envoi trop rapide est rejeté.
 - Le site fonctionne sans JavaScript : l'envoi est traité par la fonction et renvoie une page d'accusé de réception. Avec JavaScript, la confirmation s'affiche sans rechargement.
-- Les demandes sont transmises à l'adresse ou au service défini par `FORMS_WEBHOOK_URL`. Sans configuration, la demande est accusée à l'écran et reste à relever côté régie.
+- Chaque demande valide est archivée dans un stockage privé (Vercel Blob) lorsque `BLOB_READ_WRITE_TOKEN` est configuré, puis transmise à `FORMS_WEBHOOK_URL` si défini. La liste des demandes déposées est consultable par la direction sur `/api/demandes` avec `Authorization: Bearer <ADMIN_TOKEN>` ; sans `ADMIN_TOKEN`, la route n'existe pas.
 
 ## Configuration du nom de domaine
 
@@ -174,7 +174,11 @@ Pour l'ajuster, copier `.env.example` en `.env` et renseigner :
 ```
 PUBLIC_SITE_URL=https://domaine-definitif.cm
 FORMS_WEBHOOK_URL=
+BLOB_READ_WRITE_TOKEN=
+ADMIN_TOKEN=
 ```
+
+`BLOB_READ_WRITE_TOKEN` est fourni par Vercel dès qu'un magasin Blob est rattaché au projet ; il active l'archivage privé des demandes. `ADMIN_TOKEN` protège la consultation de la liste des demandes.
 
 Cette variable alimente les URL canoniques, le sitemap et les métadonnées Open Graph. Le fichier `.env` n'est pas versionné.
 
