@@ -1,0 +1,2 @@
+# Ce site institutionnel ne vend aucun espace publicitaire.
+# Ce fichier declare l'absence de vendeurs autorises (format IAB ads.txt).

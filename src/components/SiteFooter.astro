@@ -41,22 +41,24 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
       <h2 class="mb-1.5 text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'footer.find')}</h2>
       {estPresent(ligneAdresse) && <p class="text-sm text-white/80">{ligneAdresse}</p>}
       {estPresent(org.horaires) && <p class="mt-0.5 text-sm text-white/80">{org.horaires}</p>}
-      {
-        estPresent(contacts.telephones) && (
-          <ul class="mt-0.5 space-y-0.5 text-sm">
-            {contacts.telephones.map((t: string) => (
-              <li>
-                <a class="text-white/80 no-underline hover:underline" href={`tel:${t.replace(/[^+0-9]/g, '')}`}>{t}</a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
-      {estPresent(contacts.email) && (
-        <p class="mt-0.5 text-sm">
-          <a class="text-white/80 no-underline hover:underline" href={`mailto:${contacts.email}`}>{contacts.email}</a>
-        </p>
-      )}
+      <address class="mt-0.5 not-italic">
+        {
+          estPresent(contacts.telephones) && (
+            <ul class="space-y-0.5 text-sm">
+              {contacts.telephones.map((t: string) => (
+                <li>
+                  <a class="text-white/80 no-underline hover:underline" href={`tel:${t.replace(/[^+0-9]/g, '')}`}>{t}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {estPresent(contacts.email) && (
+          <p class="text-sm">
+            <a class="text-white/80 no-underline hover:underline" href={`mailto:${contacts.email}`}>{contacts.email}</a>
+          </p>
+        )}
+      </address>
       {
         !estPresent(ligneAdresse) && !estPresent(contacts.telephones) && !estPresent(contacts.email) && (
           <p class="text-sm text-white/70">{t(lang, 'footer.contact_note')}</p>
@@ -84,10 +86,10 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
       <h2 class="mb-1.5 text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'footer.follow')}</h2>
       <ul class="space-y-0.5 text-sm">
         {estPresent(reseaux.facebook) && (
-          <li><a class="text-white/80 no-underline hover:underline" href={reseaux.facebook} rel="noopener noreferrer" target="_blank">{t(lang, 'footer.facebook')}</a></li>
+          <li><a class="text-white/80 no-underline hover:underline" href={reseaux.facebook} rel="noopener noreferrer" target="_blank">{t(lang, 'footer.facebook')}<span class="sr-only">{t(lang, 'a11y.new_tab')}</span></a></li>
         )}
         {estPresent(reseaux.tiktok) && (
-          <li><a class="text-white/80 no-underline hover:underline" href={reseaux.tiktok} rel="noopener noreferrer" target="_blank">{t(lang, 'footer.tiktok')}</a></li>
+          <li><a class="text-white/80 no-underline hover:underline" href={reseaux.tiktok} rel="noopener noreferrer" target="_blank">{t(lang, 'footer.tiktok')}<span class="sr-only">{t(lang, 'a11y.new_tab')}</span></a></li>
         )}
       </ul>
       {pied.length > 0 && (
@@ -103,7 +105,7 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
   </div>
 
   <div class="border-t border-white/15">
-    <div class="mx-auto flex max-w-6xl flex-col gap-0.5 px-4 py-3 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mx-auto flex max-w-6xl flex-col gap-0.5 px-4 py-3 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
       <p>
         {estPresent(org.tutelle?.ministere)
           ? `${org.tutelle.ministere} ${estPresent(org.tutelle?.sigle) ? `(${org.tutelle.sigle})` : ''}`

@@ -1,0 +1,7 @@
+# Signaler une faille de securite sur le site officiel du CMPJ.
+# Format RFC 9116. Le contact est la page Contact du site :
+# la direction y est joignable par le formulaire et les coordonnees publiees.
+Contact: https://cmpj-littoral.cm/contact/
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: fr, en
+Canonical: https://cmpj-littoral.cm/.well-known/security.txt

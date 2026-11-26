@@ -84,6 +84,7 @@ const UI: Record<string, Entrée> = {
   'a11y.text_size': { fr: 'Taille du texte', en: 'Text size' },
   'a11y.contrast': { fr: 'Contraste élevé', en: 'High contrast' },
   'a11y.print': { fr: 'Imprimer cette page', en: 'Print this page' },
+  'a11y.new_tab': { fr: ' (nouvel onglet)', en: ' (new tab)' },
 
   // En-tête
   'header.menu': { fr: 'Menu', en: 'Menu' },
