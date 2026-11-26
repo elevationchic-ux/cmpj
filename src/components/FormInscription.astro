@@ -23,22 +23,22 @@ const erreur = 'mt-1 hidden text-sm text-brique';
   <div class="grid gap-4 sm:grid-cols-2">
     <div>
       <label for="i-nom" class="block font-semibold">{t(lang, 'form.name')} <span class="text-brique" aria-hidden="true">*</span></label>
-      <input id="i-nom" name="nom" type="text" required autocomplete="family-name" class={champ} />
+      <input id="i-nom" name="nom" type="text" required autocomplete="family-name" enterkeyhint="next" class={champ} />
       <p class={erreur} data-err="nom"></p>
     </div>
     <div>
       <label for="i-prenom" class="block font-semibold">{t(lang, 'form.first_name')} <span class="text-brique" aria-hidden="true">*</span></label>
-      <input id="i-prenom" name="prenom" type="text" required autocomplete="given-name" class={champ} />
+      <input id="i-prenom" name="prenom" type="text" required autocomplete="given-name" enterkeyhint="next" class={champ} />
       <p class={erreur} data-err="prenom"></p>
     </div>
     <div>
       <label for="i-email" class="block font-semibold">{t(lang, 'form.email')} <span class="text-brique" aria-hidden="true">*</span></label>
-      <input id="i-email" name="email" type="email" required autocomplete="email" class={champ} />
+      <input id="i-email" name="email" type="email" required autocomplete="email" enterkeyhint="next" class={champ} />
       <p class={erreur} data-err="email"></p>
     </div>
     <div>
       <label for="i-tel" class="block font-semibold">{t(lang, 'form.phone')} <span class="text-brique" aria-hidden="true">*</span></label>
-      <input id="i-tel" name="telephone" type="tel" required autocomplete="tel" class={champ} />
+      <input id="i-tel" name="telephone" type="tel" required autocomplete="tel" enterkeyhint="next" class={champ} />
       <p class={erreur} data-err="telephone"></p>
     </div>
   </div>
@@ -54,7 +54,7 @@ const erreur = 'mt-1 hidden text-sm text-brique';
 
   <div>
     <label for="i-annee" class="block font-semibold">{t(lang, 'form.birth_year')}</label>
-    <input id="i-annee" name="annee" type="number" min="1960" max="2020" inputmode="numeric" class={champ} />
+    <input id="i-annee" name="annee" type="number" min="1960" max="2020" inputmode="numeric" enterkeyhint="next" class={champ} />
   </div>
 
   <div>

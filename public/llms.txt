@@ -1,0 +1,25 @@
+# CMPJ Régional du Littoral
+
+> Centre Multifonctionnel de Promotion des Jeunes (CMPJ) du Littoral, New-Bell, Douala, Cameroun. Structure d'encadrement de proximité sous tutelle du Ministère de la Jeunesse et de l'Éducation Civique. Site bilingue français / anglais.
+
+## Pages principales
+
+- [Accueil](https://cmpj-littoral.cm/) : mission, filières, actualités récentes
+- [Le Centre](https://cmpj-littoral.cm/le-centre/) : présentation, organisation, contacts
+- [Formations](https://cmpj-littoral.cm/formations/) : catalogue des filières professionnelles (chaudronnerie, électricité, mécanique automobile, menuiserie, maçonnerie, infographie, industrie de l'habillement)
+- [Admission](https://cmpj-littoral.cm/admission/) : conditions, pièces à fournir, pré-inscription en ligne
+- [Actualités](https://cmpj-littoral.cm/actualites/) : fil d'actualité et échéances ; flux [RSS](https://cmpj-littoral.cm/actualites.xml) et [iCal](https://cmpj-littoral.cm/evenements.ics)
+- [Contact](https://cmpj-littoral.cm/contact/) : adresse, horaires, téléphone, formulaire
+- [Galerie](https://cmpj-littoral.cm/galerie/) : photos des ateliers et activités
+- [Plan du site](https://cmpj-littoral.cm/plan-du-site/) : toutes les pages
+- [Confidentialité](https://cmpj-littoral.cm/confidentialite/) et [Mentions légales](https://cmpj-littoral.cm/mentions-legales/)
+
+## Versions anglaises
+
+Toutes les pages existent sous `/en/` (ex. [Formations](https://cmpj-littoral.cm/en/formations/), [News](https://cmpj-littoral.cm/en/actualites/)).
+
+## Informations pratiques
+
+- Adresse : New-Bell, Douala, Cameroun (voir page Contact pour le détail publié)
+- Contact : voir la page Contact ; formulaire de pré-inscription sur la page Admission
+- Accessibilité : contrôle de taille de texte et de contraste dans l'en-tête de chaque page ; site utilisable sans JavaScript pour la navigation et les formulaires

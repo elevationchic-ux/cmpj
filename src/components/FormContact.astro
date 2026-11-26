@@ -11,21 +11,21 @@ const tstamp = Math.floor(Date.now() / 1000);
 
   <div>
     <label for="c-nom" class="block font-semibold">{t(lang, 'form.name')} <span class="text-brique" aria-hidden="true">*</span></label>
-    <input id="c-nom" name="nom" type="text" required autocomplete="name"
+    <input id="c-nom" name="nom" type="text" required autocomplete="name" enterkeyhint="next"
       class="mt-1 w-full rounded border border-filet bg-white px-3 py-2.5 outline-none focus:border-vert" />
     <p class="mt-1 hidden text-sm text-brique" data-err="nom"></p>
   </div>
 
   <div>
     <label for="c-email" class="block font-semibold">{t(lang, 'form.email')} <span class="text-brique" aria-hidden="true">*</span></label>
-    <input id="c-email" name="email" type="email" required autocomplete="email"
+    <input id="c-email" name="email" type="email" required autocomplete="email" enterkeyhint="next"
       class="mt-1 w-full rounded border border-filet bg-white px-3 py-2.5 outline-none focus:border-vert" />
     <p class="mt-1 hidden text-sm text-brique" data-err="email"></p>
   </div>
 
   <div>
     <label for="c-sujet" class="block font-semibold">{t(lang, 'form.subject')}</label>
-    <input id="c-sujet" name="sujet" type="text"
+    <input id="c-sujet" name="sujet" type="text" enterkeyhint="next"
       class="mt-1 w-full rounded border border-filet bg-white px-3 py-2.5 outline-none focus:border-vert" />
   </div>
 

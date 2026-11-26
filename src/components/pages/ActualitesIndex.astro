@@ -4,7 +4,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EnTetePage from '../EnTetePage.astro';
-import { getActualitesPubliees, estPresent, slugActualite } from '../../lib/contenu';
+import { getActualitesPubliees, estPresent, slugActualite, getOrganisation } from '../../lib/contenu';
 import { getLang, localizeUrl, formatDate, t, type Lang } from '../../lib/i18n';
 
 const lang: Lang = getLang(Astro.url.pathname);
@@ -19,6 +19,24 @@ const evenements = (await getCollection('evenements', (e) => e.data.publie === t
 const titre = `${t(lang, 'news.heading')}${t(lang, 'brand.suffix')}`;
 const description = t(lang, 'news.desc');
 const fil = [{ titre: t(lang, 'news.home'), url: '/' }, { titre: t(lang, 'news.crumb') }];
+
+// Donnees structurees Event pour les echeances a venir : Google Agenda et les
+// moteurs comprennent le programme sans dépendre du flux .ics.
+const org = await getOrganisation(lang);
+const ldEvenements = evenements.map(({ e, date }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: e.data.titre,
+  startDate: date.toISOString(),
+  inLanguage: lang,
+  url: new URL(localizeUrl('/actualites/', lang), Astro.site ?? Astro.url).href,
+  organizer: {
+    '@type': 'GovernmentOrganization',
+    name: org.denomination_officielle ?? 'CMPJ Régional du Littoral',
+  },
+  ...(estPresent(e.data.resume) ? { description: e.data.resume } : {}),
+  ...(estPresent(e.data.lieu) ? { location: { '@type': 'Place', name: e.data.lieu } } : {}),
+}));
 ---
 
 <BaseLayout title={titre} description={description}>
@@ -90,6 +108,8 @@ const fil = [{ titre: t(lang, 'news.home'), url: '/' }, { titre: t(lang, 'news.c
       <a class="font-semibold no-underline hover:underline" href={localizeUrl('/evenements.ics', lang)}>{t(lang, 'news.feed_ics')}</a>
     </p>
   </div>
+
+  {ldEvenements.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(ldEvenements)} />}
 
   <script>
     const q = document.querySelector<HTMLInputElement>('[data-q]');
