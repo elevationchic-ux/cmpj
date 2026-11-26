@@ -43,6 +43,11 @@ const resumeCourt = (r: string | null | undefined): string => {
   {accroche && (
     <section class="motif-kente relative overflow-hidden bg-vert text-white">
       <Embleme filigrane class="pointer-events-none absolute -right-20 top-1/2 hidden h-[440px] w-[440px] -translate-y-1/2 opacity-60 lg:block" />
+      {/* Outils des metiers en filigrane flottant, purement decoratifs. */}
+      <span class="hero-icone pointer-events-none absolute left-[4%] top-[18%] hidden text-white/15 md:block" style="animation-delay: 0s"><IconFiliere nom="metal" classe="h-14 w-14" /></span>
+      <span class="hero-icone pointer-events-none absolute right-[6%] top-[14%] hidden text-white/15 lg:block" style="animation-delay: 1.2s"><IconFiliere nom="electricite" classe="h-12 w-12" /></span>
+      <span class="hero-icone pointer-events-none absolute bottom-[12%] left-[10%] hidden text-white/15 lg:block" style="animation-delay: 2.1s"><IconFiliere nom="automobile" classe="h-12 w-12" /></span>
+      <span class="hero-icone pointer-events-none absolute bottom-[16%] right-[12%] hidden text-white/15 md:block" style="animation-delay: 0.8s"><IconFiliere nom="maconnerie" classe="h-14 w-14" /></span>
       <div class="relative mx-auto max-w-6xl px-4 py-14 lg:py-20">
         <p class="text-sm font-semibold uppercase tracking-[0.14em] text-white/70">
           {estPresent(org.categorie) ? org.categorie : t(lang, 'home.centre_default')}
@@ -54,6 +59,31 @@ const resumeCourt = (r: string | null | undefined): string => {
       </div>
     </section>
   )}
+
+  {
+    // Rangee d'outils : acces direct aux filieres depuis l'accueil.
+    filieres.length > 0 && (
+      <nav aria-label={t(lang, 'home.trades_strip')} class="border-b border-filet bg-white">
+        <div class="mx-auto max-w-6xl px-4 py-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-gris">{t(lang, 'home.trades_strip')}</p>
+          <ul class="mt-3 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible">
+            {filieres.map((f) => (
+              <li class="shrink-0">
+                <a
+                  href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)}
+                  class="flex items-center gap-2 rounded-full border border-filet bg-fond py-1.5 pl-1.5 pr-4 text-sm font-semibold text-vert-nuit no-underline transition hover:border-vert/50 hover:bg-vert-clair">
+                  <span class="grid h-7 w-7 place-items-center rounded-full bg-white text-vert shadow-sm">
+                    <IconFiliere nom={String(f.data.icone ?? '')} classe="h-4 w-4" />
+                  </span>
+                  {f.data.titre}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    )
+  }
 
   <section class="border-b border-filet bg-white">
     <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-[1.4fr_1fr] lg:py-16">
@@ -71,7 +101,7 @@ const resumeCourt = (r: string | null | undefined): string => {
         </div>
       </div>
 
-      <aside class="rounded-2xl border border-filet bg-white p-6 shadow-sm">
+      <aside data-revele class="rounded-2xl border border-filet bg-white p-6 shadow-sm">
         <h2 class="font-serif text-base font-semibold text-vert-nuit">{t(lang, 'home.practical')}</h2>
         <dl class="mt-4 space-y-4 text-sm">
           {estPresent(adr.quartier) && (
@@ -137,8 +167,8 @@ const resumeCourt = (r: string | null | undefined): string => {
             <a class="text-sm font-semibold no-underline hover:underline" href={localizeUrl('/formations/', lang)}>{t(lang, 'home.all_trades')}</a>
           </div>
           <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filieres.map((f) => (
-              <li class="group overflow-hidden rounded-2xl border border-filet bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-vert/40 hover:shadow-lg">
+            {filieres.map((f, i) => (
+              <li data-revele style={`transition-delay: ${(i % 3) * 90}ms`} class="group overflow-hidden rounded-2xl border border-filet bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-vert/40 hover:shadow-lg">
                 <a href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)} class="block no-underline">
                   <div class="aspect-[16/10] w-full overflow-hidden border-b border-filet bg-vert-clair">
                     {estPresent(f.data.photo) ? (
@@ -170,17 +200,17 @@ const resumeCourt = (r: string | null | undefined): string => {
     <div class="mx-auto max-w-6xl px-4 py-10">
       <h2>{t(lang, 'home.steps_title')}</h2>
       <ol class="mt-5 grid gap-6 sm:grid-cols-3">
-        <li>
+        <li data-revele style="transition-delay: 0ms">
           <span class="grid h-8 w-8 place-items-center rounded-full bg-vert font-serif text-sm font-bold text-white" aria-hidden="true">1</span>
           <h3 class="mt-2 font-serif text-base font-semibold text-vert-nuit">{t(lang, 'home.step1_h')}</h3>
           <p class="mt-1 text-sm text-encre/80"><a class="font-semibold no-underline hover:underline" href={localizeUrl('/formations/', lang)}>{t(lang, 'home.step1_1')}</a>{t(lang, 'home.step1_2')}</p>
         </li>
-        <li>
+        <li data-revele style="transition-delay: 120ms">
           <span class="grid h-8 w-8 place-items-center rounded-full bg-vert font-serif text-sm font-bold text-white" aria-hidden="true">2</span>
           <h3 class="mt-2 font-serif text-base font-semibold text-vert-nuit">{t(lang, 'home.step2_h')}</h3>
           <p class="mt-1 text-sm text-encre/80"><a class="font-semibold no-underline hover:underline" href={localizeUrl('/admission/', lang)}>{t(lang, 'home.step2_1')}</a>{t(lang, 'home.step2_2')}</p>
         </li>
-        <li>
+        <li data-revele style="transition-delay: 240ms">
           <span class="grid h-8 w-8 place-items-center rounded-full bg-vert font-serif text-sm font-bold text-white" aria-hidden="true">3</span>
           <h3 class="mt-2 font-serif text-base font-semibold text-vert-nuit">{t(lang, 'home.step3_h')}</h3>
           <p class="mt-1 text-sm text-encre/80">{t(lang, 'home.step3_1')}<a class="font-semibold no-underline hover:underline" href={localizeUrl('/contact/', lang)}>{t(lang, 'home.step3_link')}</a>{t(lang, 'home.step3_2')}</p>
@@ -199,7 +229,7 @@ const resumeCourt = (r: string | null | undefined): string => {
           </div>
           <ul class="mt-4 divide-y divide-filet">
             {actualites.map((a) => (
-              <li class="py-4">
+              <li data-revele class="py-4">
                 <a href={localizeUrl(`/actualites/${a.id}/`, lang)} class="group block rounded-lg px-2 py-1 no-underline transition-colors hover:bg-vert-clair/60">
                   <time class="text-sm text-gris">{formatDate(a.data.date, lang)}</time>
                   <h3 class="mt-0.5 text-lg font-serif text-vert-nuit group-hover:underline">{a.data.titre}</h3>
@@ -213,7 +243,7 @@ const resumeCourt = (r: string | null | undefined): string => {
     )
   }
 
-  <section class="motif-kente bg-vert-nuit text-white">
+  <section data-revele class="motif-kente bg-vert-nuit text-white">
     <div class="mx-auto max-w-6xl px-4 py-12 text-center lg:py-14">
       <h2 class="text-white">{t(lang, 'home.band_h')}</h2>
       <p class="mx-auto mt-2 max-w-xl text-white/85">{t(lang, 'home.band_p')}</p>

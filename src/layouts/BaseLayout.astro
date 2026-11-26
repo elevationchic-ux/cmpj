@@ -172,5 +172,27 @@ const meme = sansVides({
         if (m && m[1] === 'en' && location.pathname === '/') location.replace('/en/');
       </script>
     )}
+    <script>
+      // Revele au defilement : le class « js » n'existe qu'avec JavaScript, donc
+      // sans lui les elements data-revele restent pleinement visibles.
+      document.documentElement.classList.add('js');
+      const cibles = document.querySelectorAll('[data-revele]');
+      if (cibles.length > 0 && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entrees) => {
+            entrees.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('est-revele');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+        );
+        cibles.forEach((el) => io.observe(el));
+      } else {
+        cibles.forEach((el) => el.classList.add('est-revele'));
+      }
+    </script>
   </body>
 </html>

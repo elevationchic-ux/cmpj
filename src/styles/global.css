@@ -277,6 +277,22 @@
     margin: 1.5rem 0;
   }
 
+  /* Revele au defilement : les elements marques data-revele apparaissent en
+     douceur quand ils entrent dans le champ. Desactive sans JavaScript
+     (html.js n'est pose que par le script) et sous prefers-reduced-motion
+     (regle globale plus bas). */
+  html.js [data-revele] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.55s ease,
+      transform 0.55s ease;
+  }
+  html.js [data-revele].est-revele {
+    opacity: 1;
+    transform: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * {
       animation-duration: 0.001ms !important;
@@ -357,6 +373,20 @@
   .rounded-2xl {
     break-inside: avoid;
   }
+}
+
+/* Pictogrammes flottants du hero : derive lente et alternee, comme des
+   outils poses sur un etablissement. Purement decoratif. */
+@keyframes hero-flottant {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-12px);
+  }
+}
+.hero-icone {
+  animation: hero-flottant 6s ease-in-out infinite alternate;
 }
 
 /* Motif discret inspire du tissage kente : losanges entrelaces en fil blanc

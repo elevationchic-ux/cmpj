@@ -134,6 +134,7 @@ const UI: Record<string, Entrée> = {
   'home.choose_title': { fr: 'Choisissez votre métier', en: 'Choose your trade' },
   'home.all_trades': { fr: 'Toutes les filières', en: 'All trades' },
   'home.discover_trade': { fr: 'Découvrir le métier', en: 'Discover the trade' },
+  'home.trades_strip': { fr: 'Les métiers du Centre', en: "The Centre's trades" },
   'home.steps_title': { fr: "S'inscrire en trois étapes", en: 'Register in three steps' },
   'home.step1_h': { fr: 'Choisir une filière', en: 'Choose a trade' },
   'home.step1_1': { fr: 'Comparer les métiers proposés', en: 'Compare the trades offered' },
