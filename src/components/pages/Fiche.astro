@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EnTetePage from '../EnTetePage.astro';
 import IconFiliere from '../IconFiliere.astro';
 import IllustrationFiliere from '../IllustrationFiliere.astro';
+import BoutonImpression from '../BoutonImpression.astro';
 import { estPresent, getFilieresPubliees, lienWhatsApp, getOrganisation } from '../../lib/contenu';
 import { getLang, localizeUrl, t, type Lang } from '../../lib/i18n';
 
@@ -137,6 +138,7 @@ const course = {
     <div class="mt-10 flex flex-wrap gap-2 border-t border-filet pt-6">
       <a href={localizeUrl('/admission/', lang)} class="rounded bg-brique px-4 py-2.5 font-semibold text-white no-underline shadow-sm transition hover:bg-vert-nuit hover:shadow">{t(lang, 'fiche.apply')}</a>
       <a href={localizeUrl('/contact/', lang)} class="rounded border border-filet px-4 py-2.5 font-semibold text-encre no-underline transition hover:border-vert/50 hover:bg-vert-clair">{t(lang, 'fiche.contact')}</a>
+      <BoutonImpression />
     </div>
     {whatsapp && (
       <p class="mt-4 text-sm">

@@ -10,7 +10,7 @@ const telephone = org?.contacts?.telephones?.[0];
 const telHref = estPresent(telephone) ? `tel:${String(telephone).replace(/[^+0-9]/g, '')}` : null;
 ---
 
-<div class="fixed inset-x-0 bottom-0 z-40 border-t border-filet bg-white/95 p-2 backdrop-blur lg:hidden">
+<div class="impression-fixe fixed inset-x-0 bottom-0 z-40 border-t border-filet bg-white/95 p-2 backdrop-blur lg:hidden">
   <div class="flex gap-2">
     <a
       href={localizeUrl('/formations/', lang)}

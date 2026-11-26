@@ -1,0 +1,21 @@
+---
+// Bouton d'impression : utile pour conserver une fiche filiere ou un article.
+// Masque par defaut et revele par le script : sans JavaScript, aucun bouton
+// inerte n'est affiche (impression possible via le menu du navigateur).
+import { getLang, t, type Lang } from '../lib/i18n';
+
+interface Props {
+  class?: string;
+}
+const lang: Lang = getLang(Astro.url.pathname);
+const classe = Astro.props.class ?? 'rounded border border-filet px-4 py-2.5 font-semibold text-encre no-underline transition hover:border-vert/50 hover:bg-vert-clair';
+---
+
+<button type="button" data-impression hidden class:list={['print:hidden', classe]}>{t(lang, 'a11y.print')}</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-impression]').forEach((b) => {
+    b.addEventListener('click', () => window.print());
+    b.hidden = false;
+  });
+</script>

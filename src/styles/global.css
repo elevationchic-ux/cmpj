@@ -296,6 +296,32 @@
   }
 }
 
+/* Impression : on ne garde que le contenu. L'en-tete, le pied de page et les
+   elements fixes (barre d'action mobile, bouton WhatsApp) disparaissent ;
+   le fond redevient blanc et les liens perdent leur couleur pour l'encre. */
+@media print {
+  header,
+  footer,
+  .impression-fixe {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+  .prose table {
+    font-size: 0.9rem;
+  }
+  figure,
+  .rounded-2xl {
+    break-inside: avoid;
+  }
+}
+
 /* Motif discret inspire du tissage kente : losanges entrelaces en fil blanc
    a faible opacite. Reserve aux grandes surfaces institutionnelles (accueil). */
 .motif-kente {

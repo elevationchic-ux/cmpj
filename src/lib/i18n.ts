@@ -83,6 +83,7 @@ const UI: Record<string, Entrée> = {
   'a11y.news_nav': { fr: 'Navigation entre les actualités', en: 'News navigation' },
   'a11y.text_size': { fr: 'Taille du texte', en: 'Text size' },
   'a11y.contrast': { fr: 'Contraste élevé', en: 'High contrast' },
+  'a11y.print': { fr: 'Imprimer cette page', en: 'Print this page' },
 
   // En-tête
   'header.menu': { fr: 'Menu', en: 'Menu' },

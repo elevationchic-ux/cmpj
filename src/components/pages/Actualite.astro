@@ -2,6 +2,7 @@
 // Article d'actualite. Composant partage FR/EN : recoit l'entree, lit la langue sur l'URL.
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BoutonImpression from '../BoutonImpression.astro';
 import { getActualitesPubliees, estPresent, slugActualite } from '../../lib/contenu';
 import { getLang, localizeUrl, formatDate, t, type Lang } from '../../lib/i18n';
 
@@ -32,6 +33,7 @@ const description = estPresent(a.data.resume) ? a.data.resume : a.data.titre;
         {estPresent(a.data.categorie) && <span class="font-semibold uppercase tracking-wide text-vert">{a.data.categorie}</span>}
       </div>
       <h1 class="mt-2 text-vert-nuit">{a.data.titre}</h1>
+      <BoutonImpression class="mt-4 inline-block rounded border border-filet px-3 py-1.5 text-sm font-semibold text-encre transition hover:border-vert/50 hover:bg-vert-clair" />
     </header>
 
     {
