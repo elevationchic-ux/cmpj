@@ -5,7 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Embleme from '../Embleme.astro';
 import IconFiliere from '../IconFiliere.astro';
 import IllustrationFiliere from '../IllustrationFiliere.astro';
-import { getOrganisation, getSite, estPresent, getActualitesPubliees, getFilieresPubliees } from '../../lib/contenu';
+import { getOrganisation, getSite, estPresent, getActualitesPubliees, getFilieresPubliees, getPartenaires } from '../../lib/contenu';
 import { getLang, localizeUrl, t, formatDate, nombreEnLettres, type Lang } from '../../lib/i18n';
 
 const lang: Lang = getLang(Astro.url.pathname);
@@ -13,6 +13,7 @@ const org = await getOrganisation(lang);
 const site = await getSite(lang);
 const actualites = (await getActualitesPubliees(lang)).slice(0, 3);
 const filieres = await getFilieresPubliees(lang);
+const partenaires = await getPartenaires(lang);
 
 const adr = org.adresse ?? {};
 const contacts = org.contacts ?? {};
@@ -61,27 +62,27 @@ const resumeCourt = (r: string | null | undefined): string => {
   )}
 
   {
-    // Rangee d'outils : acces direct aux filieres depuis l'accueil.
-    filieres.length > 0 && (
-      <nav aria-label={t(lang, 'home.trades_strip')} class="border-b border-filet bg-white">
-        <div class="mx-auto max-w-6xl px-4 py-4">
-          <p class="text-xs font-bold uppercase tracking-wider text-gris">{t(lang, 'home.trades_strip')}</p>
-          <ul class="mt-3 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible">
-            {filieres.map((f) => (
-              <li class="shrink-0">
-                <a
-                  href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)}
-                  class="flex items-center gap-2 rounded-full border border-filet bg-fond py-1.5 pl-1.5 pr-4 text-sm font-semibold text-vert-nuit no-underline transition hover:border-vert/50 hover:bg-vert-clair">
-                  <span class="grid h-7 w-7 place-items-center rounded-full bg-white text-vert shadow-sm">
-                    <IconFiliere nom={String(f.data.icone ?? '')} classe="h-4 w-4" />
-                  </span>
-                  {f.data.titre}
-                </a>
-              </li>
-            ))}
-          </ul>
+    // Bandeau partenaires : defilement continu, masque si aucun partenaire.
+    partenaires.length > 0 && (
+      <div class="defilement border-b border-filet bg-fond py-4" aria-label={t(lang, 'home.partners_label')}>
+        <p class="sr-only">{t(lang, 'home.partners_label')}</p>
+        <div class="defilement-piste">
+          {[0, 1].map((copie) => (
+            <ul class:list={['flex shrink-0 items-center gap-10 pr-10', copie === 1 && 'aria-hidden']} aria-hidden={copie === 1 ? 'true' : undefined}>
+              {partenaires.map((p) => (
+                <li class="flex items-center gap-2.5 text-gris">
+                  <span class="h-1.5 w-1.5 rounded-full bg-jaune" aria-hidden="true"></span>
+                  {estPresent(p.url) ? (
+                    <a href={String(p.url)} rel="noopener noreferrer" target="_blank" class="font-serif text-lg font-semibold text-vert-nuit/70 no-underline transition hover:text-vert">{p.nom}</a>
+                  ) : (
+                    <span class="font-serif text-lg font-semibold text-vert-nuit/70">{p.nom}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
-      </nav>
+      </div>
     )
   }
 

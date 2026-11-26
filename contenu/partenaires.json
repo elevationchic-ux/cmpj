@@ -1,0 +1,8 @@
+[
+  { "id": "orange-fablab", "lang": "fr", "nom": "Orange FabLab", "url": null, "ordre": 1 },
+  { "id": "unesco", "lang": "fr", "nom": "UNESCO", "url": null, "ordre": 2 },
+  { "id": "unicef", "lang": "fr", "nom": "UNICEF", "url": null, "ordre": 3 },
+  { "id": "orange-fablab-en", "lang": "en", "nom": "Orange FabLab", "url": null, "ordre": 1 },
+  { "id": "unesco-en", "lang": "en", "nom": "UNESCO", "url": null, "ordre": 2 },
+  { "id": "unicef-en", "lang": "en", "nom": "UNICEF", "url": null, "ordre": 3 }
+]

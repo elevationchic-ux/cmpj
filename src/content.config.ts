@@ -209,6 +209,18 @@ const faq = defineCollection({
   }),
 });
 
+// Partenaires du Centre, affiches en bandeau defilant sur l'accueil.
+// Une entree sans url s'affiche en texte seul ; tableau vide = bandeau masque.
+const partenaires = defineCollection({
+  loader: file('contenu/partenaires.json'),
+  schema: z.object({
+    lang: langue,
+    nom: z.string(),
+    url: texteLibre,
+    ordre: z.number().optional(),
+  }),
+});
+
 const galerie = defineCollection({
   loader: file('contenu/galerie.json'),
   schema: z.object({
@@ -240,4 +252,5 @@ export const collections = {
   faq,
   galerie,
   chronologie,
+  partenaires,
 };
