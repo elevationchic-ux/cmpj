@@ -1,7 +1,7 @@
 ---
 // Pied de page : identite complete, coordonnees reelles, liens utiles et reseaux.
 import { getNavigation, estPresent } from '../lib/contenu';
-import { getLang, localizeUrl, t, type Lang } from '../lib/i18n';
+import { getLang, localizeUrl, t, formatDate, type Lang } from '../lib/i18n';
 import Embleme from './Embleme.astro';
 
 const { org } = Astro.props;
@@ -17,6 +17,7 @@ const adr = org.adresse ?? {};
 const contacts = org.contacts ?? {};
 const reseaux = org.reseaux ?? {};
 const annee = new Date().getFullYear();
+const maj = formatDate(new Date(), lang);
 
 const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, adr.pays]
   .filter((p) => estPresent(p))
@@ -112,7 +113,10 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
           : ''}
         {' · '}{t(lang, 'footer.credit')}
       </p>
-      <p>© {annee} {org.denomination_courte ?? 'CMPJ Régional du Littoral'}.</p>
+      <p>
+        © {annee} {org.denomination_courte ?? 'CMPJ Régional du Littoral'}.
+        {' · '}{t(lang, 'footer.updated')} : {maj}
+      </p>
     </div>
   </div>
 </footer>

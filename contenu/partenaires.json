@@ -1,10 +1,58 @@
 [
-  { "id": "orange-fablab", "lang": "fr", "nom": "Orange FabLab", "url": null, "ordre": 1 },
-  { "id": "unesco", "lang": "fr", "nom": "UNESCO", "url": null, "ordre": 2 },
-  { "id": "unicef", "lang": "fr", "nom": "UNICEF", "url": null, "ordre": 3 },
-  { "id": "cadc", "lang": "fr", "nom": "CADC", "url": null, "ordre": 4 },
-  { "id": "orange-fablab-en", "lang": "en", "nom": "Orange FabLab", "url": null, "ordre": 1 },
-  { "id": "unesco-en", "lang": "en", "nom": "UNESCO", "url": null, "ordre": 2 },
-  { "id": "unicef-en", "lang": "en", "nom": "UNICEF", "url": null, "ordre": 3 },
-  { "id": "cadc-en", "lang": "en", "nom": "CADC", "url": null, "ordre": 4 }
+  {
+    "id": "orange-fablab",
+    "lang": "fr",
+    "nom": "Orange FabLab",
+    "url": "https://www.orange.cm",
+    "ordre": 1
+  },
+  {
+    "id": "unesco",
+    "lang": "fr",
+    "nom": "UNESCO",
+    "url": "https://www.unesco.org",
+    "ordre": 2
+  },
+  {
+    "id": "unicef",
+    "lang": "fr",
+    "nom": "UNICEF",
+    "url": "https://www.unicef.org",
+    "ordre": 3
+  },
+  {
+    "id": "cadc",
+    "lang": "fr",
+    "nom": "CADC",
+    "url": null,
+    "ordre": 4
+  },
+  {
+    "id": "orange-fablab-en",
+    "lang": "en",
+    "nom": "Orange FabLab",
+    "url": "https://www.orange.cm",
+    "ordre": 1
+  },
+  {
+    "id": "unesco-en",
+    "lang": "en",
+    "nom": "UNESCO",
+    "url": "https://www.unesco.org",
+    "ordre": 2
+  },
+  {
+    "id": "unicef-en",
+    "lang": "en",
+    "nom": "UNICEF",
+    "url": "https://www.unicef.org",
+    "ordre": 3
+  },
+  {
+    "id": "cadc-en",
+    "lang": "en",
+    "nom": "CADC",
+    "url": null,
+    "ordre": 4
+  }
 ]

@@ -1,6 +1,6 @@
 # CMPJ Régional du Littoral
 
-> Centre Multifonctionnel de Promotion des Jeunes (CMPJ) du Littoral, New-Bell, Douala, Cameroun. Structure d'encadrement de proximité sous tutelle du Ministère de la Jeunesse et de l'Éducation Civique. Site bilingue français / anglais.
+> Centre Multifonctionnel de Promotion des Jeunes (CMPJ) du Littoral, New-Bell, Douala, Cameroun. Structure d'encadrement de proximité sous tutelle du Ministère de la Jeunesse et de l'Éducation Civique. Nom anglais : Regional Multipurpose Youth Empowerment Centre Littoral (CMPJR). Site bilingue français / anglais.
 
 ## Pages principales
 
@@ -13,6 +13,8 @@
 - [Galerie](https://cmpj-littoral.cm/galerie/) : photos des ateliers et activités
 - [Plan du site](https://cmpj-littoral.cm/plan-du-site/) : toutes les pages
 - [Confidentialité](https://cmpj-littoral.cm/confidentialite/) et [Mentions légales](https://cmpj-littoral.cm/mentions-legales/)
+- [Textes officiels](https://cmpj-littoral.cm/textes-officiels/) : cadre juridique (décrets 2005/151 et 2010/1099/PM)
+- [Accessibilité](https://cmpj-littoral.cm/accessibilite/) : engagements et mesures du site
 
 ## Versions anglaises
 

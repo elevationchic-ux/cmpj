@@ -12,6 +12,8 @@
       { "titre": "Contact", "url": "/contact/", "ordre": 7, "groupe": "agir" }
     ],
     "liens_pied": [
+      { "titre": "Textes officiels", "url": "/textes-officiels/" },
+      { "titre": "Accessibilité", "url": "/accessibilite/" },
       { "titre": "Mentions légales", "url": "/mentions-legales/" },
       { "titre": "Confidentialité", "url": "/confidentialite/" },
       { "titre": "Plan du site", "url": "/plan-du-site/" }
@@ -30,6 +32,8 @@
       { "titre": "Contact", "url": "/contact/", "ordre": 7, "groupe": "agir" }
     ],
     "liens_pied": [
+      { "titre": "Official texts", "url": "/textes-officiels/" },
+      { "titre": "Accessibility", "url": "/accessibilite/" },
       { "titre": "Legal notice", "url": "/mentions-legales/" },
       { "titre": "Privacy", "url": "/confidentialite/" },
       { "titre": "Site map", "url": "/plan-du-site/" }

@@ -103,6 +103,11 @@ const UI: Record<string, Entrée> = {
   'footer.site': { fr: 'Le site', en: 'This site' },
   'footer.facebook': { fr: 'Page Facebook', en: 'Facebook page' },
   'footer.tiktok': { fr: 'Compte TikTok', en: 'TikTok account' },
+  'footer.updated': { fr: 'Dernière mise à jour', en: 'Last updated' },
+
+  // Événements à venir (accueil)
+  'home.events_title': { fr: 'Prochains événements', en: 'Upcoming events' },
+  'home.events_link': { fr: 'Tout l’agenda', en: 'Full calendar' },
 
   // Barre d'action mobile
   'mob.choose': { fr: 'Choisir une filière', en: 'Choose a trade' },

@@ -1,0 +1,15 @@
+/* TEAM */
+Site conçu et développé par CADC
+Contenu éditorial : Centre Multifonctionnel de Promotion des Jeunes (CMPJ) Régional du Littoral, sous tutelle du Ministère de la Jeunesse et de l'Éducation Civique (MINJEC)
+
+/* SITE */
+Last update: 2026-12
+Language: French, English
+Doctype: HTML5
+Standards: HTML5, CSS3, Schema.org JSON-LD
+Software: Astro, Tailwind CSS
+
+/* NOTES */
+Site institutionnel bilingue (français / anglais).
+Flux RSS : /actualites.xml — Agenda iCalendar : /evenements.ics
+Données structurées schema.org GovernmentOrganization dans l'en-tête de chaque page.
