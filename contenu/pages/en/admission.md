@@ -1,13 +1,13 @@
 ---
 titre: Admission and enrolment
-description: How to enrol at the CMPJ Littoral Region, the step-by-step procedure and collecting the file.
+description: How to enrol at the CMPJR Littoral, the step-by-step procedure and collecting the file.
 slug: admission
 ordre: 2
 publie: true
 lang: en
 ---
 
-Admission to the CMPJ Littoral Region is by submitting a complete file at the Centre's secretariat. An online pre-registration is offered below to prepare the submission of your file.
+Admission to the CMPJR Littoral is by submitting a complete file at the Centre's secretariat. An online pre-registration is offered below to prepare the submission of your file.
 
 ## Steps to follow
 

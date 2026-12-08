@@ -1,6 +1,6 @@
 ---
 titre: Legal notice
-description: Site publisher, hosting, terms of use and responsibility of the CMPJ Littoral Region.
+description: Site publisher, hosting, terms of use and responsibility of the CMPJR Littoral.
 slug: mentions-legales
 ordre: 10
 publie: true
@@ -9,7 +9,7 @@ lang: en
 
 ## Publisher
 
-This website is published by the Multi-purpose Youth Promotion Centre (CMPJ), Littoral Region, New-Bell, Douala, a facility under the supervision of the Ministry of Youth and Civic Education (MINJEC). The Centre's management is responsible for publication. Contact details are given on the Contact page.
+This website is published by the Regional Multipurpose Youth Empowerment Centre Littoral (CMPJR), New-Bell, Douala, a facility under the supervision of the Ministry of Youth and Civic Education (MINJEC). The Centre's management is responsible for publication. Contact details are given on the Contact page.
 
 ## Hosting
 

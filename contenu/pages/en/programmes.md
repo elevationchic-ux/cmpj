@@ -1,13 +1,13 @@
 ---
 titre: Programmes and partnerships
-description: The place of the CMPJ Littoral Region in national youth programmes and its relations with partners.
+description: The place of the CMPJR Littoral in national youth programmes and its relations with partners.
 slug: programmes
 ordre: 3
 publie: true
 lang: en
 ---
 
-The CMPJ Littoral Region takes part in the national youth programmes led by the Ministry of Youth and Civic Education.
+The CMPJR Littoral takes part in the national youth programmes led by the Ministry of Youth and Civic Education.
 
 ## National Youth Observatory
 

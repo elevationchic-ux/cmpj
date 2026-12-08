@@ -1,6 +1,6 @@
 ---
 titre: The Centre
-description: Presentation of the CMPJ Littoral Region, its mission, its supervising ministry and the official texts that govern it.
+description: Presentation of the CMPJR Littoral, its mission, its supervising ministry and the official texts that govern it.
 slug: le-centre
 ordre: 1
 publie: true
@@ -8,7 +8,7 @@ chronologie: true
 lang: en
 ---
 
-The Multi-purpose Youth Promotion Centre (CMPJ), Littoral Region, is a public community support facility located in New-Bell, Douala. It operates under the supervision of the Ministry of Youth and Civic Education (MINJEC).
+The Regional Multipurpose Youth Empowerment Centre Littoral (CMPJR), is a public community support facility located in New-Bell, Douala. It operates under the supervision of the Ministry of Youth and Civic Education (MINJEC).
 
 ## Mission
 

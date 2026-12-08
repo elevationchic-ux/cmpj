@@ -1,13 +1,13 @@
 ---
 titre: Privacy and personal data
-description: Processing of personal data collected on the CMPJ Littoral Region website and the rights of individuals.
+description: Processing of personal data collected on the CMPJR Littoral website and the rights of individuals.
 slug: confidentialite
 ordre: 11
 publie: true
 lang: en
 ---
 
-The CMPJ Littoral Region processes the personal data collected on this site solely to answer information requests and to prepare admission files. The processing complies with the applicable Cameroon legislation, in particular the regulations on cybersecurity and the protection of personal data.
+The CMPJR Littoral processes the personal data collected on this site solely to answer information requests and to prepare admission files. The processing complies with the applicable Cameroon legislation, in particular the regulations on cybersecurity and the protection of personal data.
 
 ## Data collected
 
