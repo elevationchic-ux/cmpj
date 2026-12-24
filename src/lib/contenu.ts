@@ -46,6 +46,14 @@ export async function getGalerie(lang: Lang = 'fr') {
   return entrees.filter((e) => langOf(e) === lang).map((e) => e.data);
 }
 
+export async function getTemoignages(lang: Lang = 'fr') {
+  const entrees = await getCollection('temoignages');
+  return entrees
+    .filter((e) => langOf(e) === lang && estPresent(e.data.texte))
+    .map((e) => e.data)
+    .sort((a, b) => (a.ordre ?? 999) - (b.ordre ?? 999));
+}
+
 export async function getPartenaires(lang: Lang = 'fr') {
   const entrees = await getCollection('partenaires');
   return entrees

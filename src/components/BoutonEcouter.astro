@@ -1,0 +1,113 @@
+---
+// Bouton « Écouter » : lit un texte a voix haute via la synthese vocale du
+// navigateur (Web Speech API). Aucun fichier audio a telecharger : ideal pour
+// les reseaux 2G/3G et les visiteurs peu lphabetises.
+// Deux modes : `texte` (chaine lue telle quelle) ou `cible` (selecteur CSS
+// dont le textContent est lu, boutons exclus). Sans Web Speech API, le
+// composant reste masque : jamais de bouton inerte.
+import { getLang, t } from '../lib/i18n';
+
+interface Props {
+  texte?: string;
+  cible?: string;
+}
+const { texte, cible } = Astro.props;
+const lang = getLang(Astro.url.pathname);
+const voix = lang === 'en' ? 'en-US' : 'fr-FR';
+---
+
+<button
+  type="button"
+  data-ecouter
+  data-voix={voix}
+  data-texte={texte}
+  data-cible={cible}
+  data-stop={t(lang, 'listen.stop')}
+  class="hidden ecouter-bt inline-flex min-h-[44px] items-center gap-2 rounded-full border border-vert/40 bg-white px-4 py-2 text-sm font-semibold text-vert no-underline transition hover:bg-vert-clair"
+  aria-label={t(lang, 'listen.aria')}
+  aria-pressed="false">
+  <svg class="ecouter-icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" />
+  </svg>
+  <svg class="ecouter-stop hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="6" y="6" width="12" height="12" rx="2" />
+  </svg>
+  <span data-ecouter-label>{t(lang, 'listen.label')}</span>
+</button>
+
+<script>
+  // Delegation unique : un seul ecouteur pour tous les boutons [data-ecouter].
+  // Le texte est relu au clic (jamais fige au chargement) pour coller au
+  // contenu affiche. Les boutons et elements interactifs sont exclus.
+  if ('speechSynthesis' in window) {
+    document.querySelectorAll<HTMLElement>('[data-ecouter]').forEach((b) => b.classList.remove('hidden'));
+
+    let enCours: HTMLButtonElement | null = null;
+    const phrase = new SpeechSynthesisUtterance('');
+    let texteEnCours = '';
+
+    const nettoyer = (source: HTMLElement): string => {
+      const clone = source.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll('button, script, style, svg, nav, .ecouter-bt, [data-ecouter]').forEach((el) => el.remove());
+      return (clone.textContent ?? '').replace(/\s+/g, ' ').trim();
+    };
+
+    const arreter = (bouton?: HTMLButtonElement | null) => {
+      window.speechSynthesis.cancel();
+      document.querySelectorAll<HTMLElement>('[data-ecouter]').forEach((b) => {
+        const label = b.querySelector<HTMLElement>('[data-ecouter-label]');
+        if (label) label.textContent = label.dataset.labelInitial ?? label.textContent;
+        b.querySelector('.ecouter-icone')?.classList.remove('hidden');
+        b.querySelector('.ecouter-stop')?.classList.add('hidden');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      enCours = null;
+    };
+
+    document.addEventListener('click', (e) => {
+      const bouton = (e.target as HTMLElement).closest<HTMLElement>('[data-ecouter]');
+      if (!bouton) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      // Si ce bouton est deja en cours, on arrete.
+      if (enCours === bouton) {
+        arreter(bouton);
+        return;
+      }
+      arreter();
+
+      let source = bouton.dataset.texte;
+      if (!source && bouton.dataset.cible) {
+        const el = document.querySelector<HTMLElement>(bouton.dataset.cible);
+        if (el) source = nettoyer(el);
+      }
+      if (!source) return;
+
+      const voixChoisie = window.speechSynthesis
+        .getVoices()
+        .find((v) => v.lang.toLowerCase().startsWith((bouton.dataset.voix ?? 'fr-FR').slice(0, 2).toLowerCase()));
+
+      window.speechSynthesis.cancel();
+      texteEnCours = source;
+      phrase.text = source;
+      phrase.lang = bouton.dataset.voix ?? 'fr-FR';
+      if (voixChoisie) phrase.voice = voixChoisie;
+      phrase.rate = 0.95;
+
+      const label = bouton.querySelector<HTMLElement>('[data-ecouter-label]');
+      if (label) {
+        if (!label.dataset.labelInitial) label.dataset.labelInitial = label.textContent ?? '';
+        label.textContent = bouton.dataset.stop ?? label.textContent;
+      }
+      window.speechSynthesis.speak(phrase);
+      enCours = bouton;
+      bouton.querySelector('.ecouter-icone')?.classList.add('hidden');
+      bouton.querySelector('.ecouter-stop')?.classList.remove('hidden');
+      bouton.setAttribute('aria-pressed', 'true');
+    });
+
+    window.speechSynthesis.onend = () => arreter(enCours);
+    window.speechSynthesis.onerror = () => arreter(enCours);
+  }
+</script>

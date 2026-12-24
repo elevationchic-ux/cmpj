@@ -240,7 +240,22 @@ const galerie = defineCollection({
   }),
 });
 
+// Temoignages de réussite : un temoignage par objet, masque tant que le
+// tableau est vide ou qu'un champ obligatoire manque.
+const temoignages = defineCollection({
+  loader: file('contenu/temoignages.json'),
+  schema: z.object({
+    lang: langue,
+    nom: texteLibre,
+    metier: texteLibre,
+    texte: z.string(),
+    photo: texteLibre,
+    ordre: z.number().optional(),
+  }),
+});
+
 export const collections = {
+  temoignages,
   organisation,
   site,
   navigation,

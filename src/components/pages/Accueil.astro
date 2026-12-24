@@ -6,7 +6,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Embleme from '../Embleme.astro';
 import IconFiliere from '../IconFiliere.astro';
 import IllustrationFiliere from '../IllustrationFiliere.astro';
-import { getOrganisation, getSite, estPresent, getActualitesPubliees, getFilieresPubliees, getPartenaires } from '../../lib/contenu';
+import BoutonEcouter from '../BoutonEcouter.astro';
+import { getOrganisation, getSite, estPresent, getActualitesPubliees, getFilieresPubliees, getPartenaires, getGalerie, getTemoignages } from '../../lib/contenu';
 import { getLang, localizeUrl, t, formatDate, nombreEnLettres, type Lang } from '../../lib/i18n';
 
 const lang: Lang = getLang(Astro.url.pathname);
@@ -20,6 +21,14 @@ const evenements = (await getCollection('evenements', (e) => e.data.publie === t
   .filter((x) => x.date.getTime() >= Date.now())
   .sort((a, b) => a.date.getTime() - b.date.getTime())
   .slice(0, 3);
+
+const temoignages = (await getTemoignages(lang)).slice(0, 3);
+
+// Apercu galerie : 4 premieres photos de tous les albums, masque si vide.
+const photos = (await getGalerie(lang))
+  .flatMap((album) => album.media ?? [])
+  .filter((m) => estPresent(m?.url))
+  .slice(0, 4);
 
 const adr = org.adresse ?? {};
 const contacts = org.contacts ?? {};
@@ -44,6 +53,22 @@ const resumeCourt = (r: string | null | undefined): string => {
   const s = String(r);
   return s.length > 112 ? `${s.slice(0, 112).replace(/\s+\S*$/, '')}…` : s;
 };
+
+// Badges courts (duree, niveau, debauche) affiches seulement si confirmes.
+const debaucheCourt = (f: (typeof filieres)[number]): string | null => {
+  const d = f.data.debouches?.[0];
+  if (!estPresent(d)) return null;
+  const s = String(d);
+  return s.length > 56 ? `${s.slice(0, 56).replace(/\s+\S*$/, '')}…` : s;
+};
+const badges = (f: (typeof filieres)[number]) =>
+  [
+    { label: t(lang, 'meta.duration'), valeur: f.data.duree },
+    { label: t(lang, 'meta.level'), valeur: f.data.niveau_acces },
+    { label: t(lang, 'meta.outcome'), valeur: debaucheCourt(f) },
+  ].filter((m) => estPresent(m.valeur));
+const texteLu = (f: (typeof filieres)[number]): string =>
+  [f.data.titre, f.data.resume, f.data.debouches?.[0]].filter((v) => estPresent(v)).join('. ') + '.';
 ---
 
 <BaseLayout title={titre} description={description}>
@@ -98,13 +123,14 @@ const resumeCourt = (r: string | null | undefined): string => {
         {!accroche && <p class="text-sm font-semibold uppercase tracking-wide text-vert">{estPresent(org.categorie) ? org.categorie : t(lang, 'home.centre_default')}</p>}
         <h1 class="mt-2 text-vert-nuit">{org.denomination_officielle}</h1>
         {estPresent(site.mission) && (
-          <p class="mt-4 max-w-xl text-lg leading-relaxed text-encre/85">{site.mission}</p>
+          <p id="accueil-mission" class="mt-4 max-w-xl text-lg leading-relaxed text-encre/85">{site.mission}</p>
         )}
 
-        <div class="mt-6 flex flex-wrap gap-2">
+        <div class="mt-6 flex flex-wrap items-center gap-2">
           <a href={localizeUrl('/formations/', lang)} class="rounded bg-brique px-4 py-2.5 font-semibold text-white no-underline shadow-sm transition hover:bg-vert-nuit hover:shadow">{t(lang, 'home.cta_trades')}</a>
           <a href={localizeUrl('/admission/', lang)} class="rounded border border-vert px-4 py-2.5 font-semibold text-vert no-underline transition hover:bg-vert-clair">{t(lang, 'home.cta_apply')}</a>
           <a href={localizeUrl('/contact/', lang)} class="rounded border border-filet px-4 py-2.5 font-semibold text-encre no-underline transition hover:border-vert/50 hover:bg-vert-clair">{t(lang, 'home.cta_contact')}</a>
+          {estPresent(site.mission) && <BoutonEcouter cible="#accueil-mission" texte={`${org.denomination_officielle ?? ''}. ${site.mission}`} />}
         </div>
       </div>
 
@@ -175,7 +201,7 @@ const resumeCourt = (r: string | null | undefined): string => {
           </div>
           <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filieres.map((f, i) => (
-              <li data-revele style={`transition-delay: ${(i % 3) * 90}ms`} class="group overflow-hidden rounded-2xl border border-filet bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-vert/40 hover:shadow-lg">
+              <li data-revele style={`transition-delay: ${(i % 3) * 90}ms`} class="group flex flex-col overflow-hidden rounded-2xl border border-filet bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-vert/40 hover:shadow-lg">
                 <a href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)} class="block no-underline">
                   <div class="aspect-[16/10] w-full overflow-hidden border-b border-filet bg-vert-clair">
                     {estPresent(f.data.photo) ? (
@@ -186,15 +212,27 @@ const resumeCourt = (r: string | null | undefined): string => {
                       <div class="grid h-full place-items-center text-vert"><IconFiliere nom="" classe="h-10 w-10" /></div>
                     )}
                   </div>
-                  <div class="p-4">
+                  <div class="p-4 pb-2">
                     <h3 class="font-serif text-lg font-semibold text-vert-nuit group-hover:underline">{f.data.titre}</h3>
                     {estPresent(f.data.resume) && <p class="mt-1 text-sm leading-relaxed text-encre/75">{resumeCourt(f.data.resume)}</p>}
-                    <span class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brique">
-                      {t(lang, 'home.discover_trade')}
-                      <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
-                    </span>
+                    {badges(f).length > 0 && (
+                      <ul class="mt-3 flex flex-wrap gap-1.5">
+                        {badges(f).map((m) => (
+                          <li class="rounded-full bg-vert-clair px-2.5 py-0.5 text-xs font-medium text-vert-nuit">
+                            <span class="text-gris">{m.label} :</span> {String(m.valeur)}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </a>
+                <div class="mt-auto flex items-center justify-between gap-2 px-4 pb-4 pt-2">
+                  <a href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)} class="inline-flex items-center gap-1 text-sm font-semibold text-brique no-underline hover:underline">
+                    {t(lang, 'home.discover_trade')}
+                    <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
+                  </a>
+                  <BoutonEcouter texte={texteLu(f)} />
+                </div>
               </li>
             ))}
           </ul>
@@ -205,8 +243,11 @@ const resumeCourt = (r: string | null | undefined): string => {
 
   <section class="section-titre border-t border-filet bg-fond">
     <div class="mx-auto max-w-6xl px-4 py-10">
-      <h2>{t(lang, 'home.steps_title')}</h2>
-      <ol class="mt-5 grid gap-6 sm:grid-cols-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2>{t(lang, 'home.steps_title')}</h2>
+        <BoutonEcouter cible="#etapes-inscription" />
+      </div>
+      <ol id="etapes-inscription" class="mt-5 grid gap-6 sm:grid-cols-3">
         <li data-revele style="transition-delay: 0ms">
           <span class="grid h-8 w-8 place-items-center rounded-full bg-vert font-serif text-sm font-bold text-white" aria-hidden="true">1</span>
           <h3 class="mt-2 font-serif text-base font-semibold text-vert-nuit">{t(lang, 'home.step1_h')}</h3>
@@ -266,6 +307,50 @@ const resumeCourt = (r: string | null | undefined): string => {
                   <h3 class="mt-0.5 text-lg font-serif text-vert-nuit group-hover:underline">{a.data.titre}</h3>
                   {estPresent(a.data.resume) && <p class="mt-1 text-encre/80">{a.data.resume}</p>}
                 </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    photos.length > 0 && (
+      <section class="section-titre border-t border-filet bg-white">
+        <div class="mx-auto max-w-6xl px-4 py-10">
+          <div class="flex items-baseline justify-between gap-4">
+            <h2>{t(lang, 'home.gallery_title')}</h2>
+            <a class="text-sm font-semibold no-underline hover:underline" href={localizeUrl('/galerie/', lang)}>{t(lang, 'home.gallery_link')}</a>
+          </div>
+          <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {photos.map((m) => (
+              <li class="overflow-hidden rounded-xl border border-filet bg-fond">
+                <img src={String(m.url)} alt={estPresent(m.legende) ? String(m.legende) : ''} class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    temoignages.length > 0 && (
+      <section class="section-titre border-t border-filet bg-fond">
+        <div class="mx-auto max-w-6xl px-4 py-10">
+          <h2>{t(lang, 'home.testimonials_title')}</h2>
+          <ul class="mt-6 grid gap-5 sm:grid-cols-3">
+            {temoignages.map((tem) => (
+              <li data-revele class="rounded-2xl border border-filet bg-white p-5 shadow-sm">
+                {estPresent(tem.photo) && (
+                  <img src={String(tem.photo)} alt={tem.nom ?? ''} class="mb-3 h-14 w-14 rounded-full object-cover" loading="lazy" decoding="async" />
+                )}
+                <blockquote class="text-encre/85">« {tem.texte} »</blockquote>
+                <footer class="mt-3 text-sm">
+                  <p class="font-semibold text-vert-nuit">{tem.nom}</p>
+                  {estPresent(tem.metier) && <p class="text-gris">{tem.metier}</p>}
+                </footer>
               </li>
             ))}
           </ul>

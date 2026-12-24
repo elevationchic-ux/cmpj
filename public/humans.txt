@@ -11,5 +11,5 @@ Software: Astro, Tailwind CSS
 
 /* NOTES */
 Site institutionnel bilingue (français / anglais).
-Flux RSS : /actualites.xml — Agenda iCalendar : /evenements.ics
+Flux RSS : /actualites.xml - Agenda iCalendar : /evenements.ics
 Données structurées schema.org GovernmentOrganization dans l'en-tête de chaque page.

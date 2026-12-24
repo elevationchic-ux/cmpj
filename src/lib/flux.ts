@@ -109,7 +109,7 @@ export async function fluxIcs(lang: Lang, origine: string, domaine: string): Pro
         estPresent(e.data.heure) ? `${t(lang, 'ev.time')} : ${e.data.heure}` : null,
         estPresent(e.data.lieu) ? `${t(lang, 'ev.place')} : ${e.data.lieu}` : null,
       ].filter(estPresent);
-      const description = [e.data.resume, ...details].filter(estPresent).join(' — ');
+      const description = [e.data.resume, ...details].filter(estPresent).join(' - ');
       const uid = `${e.id.replace(/[^A-Za-z0-9_-]/g, '-')}-${dateIcs(d)}@${domaine}`;
       return [
         'BEGIN:VEVENT',

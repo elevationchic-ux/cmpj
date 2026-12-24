@@ -5,7 +5,7 @@ import '../styles/global.css';
 // Les faces sont declarees dans global.css (font-display: optional).
 // Les deux polices vues au premier rendu sont prechargees pour la visite suivante.
 import policeSans400 from '@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2';
-import policeSerif600 from '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2';
+import policeSans700 from '@fontsource/source-sans-3/files/source-sans-3-latin-700-normal.woff2';
 
 import { getOrganisation, getSite, estPresent } from '../lib/contenu';
 import { getLang, localizeUrl, t, LOCALES, type Lang } from '../lib/i18n';
@@ -13,7 +13,6 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import BarreActionMobile from '../components/BarreActionMobile.astro';
-import Splash from '../components/Splash.astro';
 
 interface Props {
   title: string;
@@ -99,10 +98,15 @@ const meme = sansVides({
         if (localStorage.getItem('cmpj-contraste') === '1') {
           document.documentElement.classList.add('contraste');
         }
+        // Mode economies de donnees : les animations decoratives sont coupees.
+        const connexion = navigator.connection;
+        if (connexion && (connexion as any).saveData) {
+          document.documentElement.classList.add('sd');
+        }
       } catch (e) {}
     </script>
     <link rel="preload" href={policeSans400} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={policeSerif600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={policeSans700} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
@@ -116,7 +120,7 @@ const meme = sansVides({
     <link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#0F5B3A" />
+    <meta name="theme-color" content="#003E24" />
 
     <meta property="og:type" content={props.ogType ?? 'website'} />
     <meta property="og:site_name" content={org.denomination_courte ?? 'CMPJ Régional du Littoral'} />
@@ -163,7 +167,6 @@ const meme = sansVides({
 
     <BarreActionMobile org={org} />
     <WhatsAppButton org={org} />
-    <Splash />
     {lang === 'fr' && !props.noindex && (
       <script>
         // Memoire de langue : sur la page d'accueil seulement, si un choix anglais a ete

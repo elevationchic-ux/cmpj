@@ -85,11 +85,40 @@ const UI: Record<string, Entrée> = {
   'a11y.contrast': { fr: 'Contraste élevé', en: 'High contrast' },
   'a11y.print': { fr: 'Imprimer cette page', en: 'Print this page' },
   'a11y.new_tab': { fr: ' (nouvel onglet)', en: ' (new tab)' },
-  'footer.credit': { fr: 'Site conçu par CADC', en: 'Website designed by CADC' },
+  'footer.credit': { fr: 'Site conçu par Code Axis Digital Cameroun (CADC)', en: 'Website designed by Code Axis Digital Cameroun (CADC)' },
 
   // En-tête
   'header.menu': { fr: 'Menu', en: 'Menu' },
-  'header.apply': { fr: 'Candidater', en: 'Apply' },
+  'header.apply': { fr: 'S’inscrire', en: 'Enrol' },
+
+  // Bouton « Écouter » (synthèse vocale, aucune donnée audio à télécharger)
+  'listen.label': { fr: 'Écouter', en: 'Listen' },
+  'listen.stop': { fr: 'Arrêter', en: 'Stop' },
+  'listen.aria': {
+    fr: 'Écouter ce texte à voix haute',
+    en: 'Listen to this text aloud',
+  },
+  'listen.hero': { fr: 'Écouter la présentation', en: 'Listen to the presentation' },
+  'listen.steps': { fr: 'Écouter les étapes', en: 'Listen to the steps' },
+
+  // Métadonnées filières
+  'meta.outcome': { fr: 'Débouché', en: 'Outcome' },
+
+  // Admission : pictogrammes des pièces
+  'admission.pieces_title': { fr: 'Exemples de pièces à fournir', en: 'Examples of required documents' },
+  'admission.pieces_note': {
+    fr: 'La liste exacte des pièces est communiquée par le secrétariat pour chaque session.',
+    en: 'The exact list of documents is provided by the secretariat for each session.',
+  },
+  'admission.doc_photo': { fr: 'Photo d’identité', en: 'ID photo' },
+  'admission.doc_acte': { fr: 'Acte de naissance ou CNI', en: 'Birth certificate or ID card' },
+  'admission.doc_dossier': { fr: 'Dossier de candidature rempli', en: 'Completed application file' },
+  'admission.doc_frais': { fr: 'Frais de scolarité', en: 'Tuition fees' },
+
+  // Accueil : galerie et témoignages
+  'home.gallery_title': { fr: 'En images', en: 'In pictures' },
+  'home.gallery_link': { fr: 'Toute la galerie', en: 'All photos' },
+  'home.testimonials_title': { fr: 'Ils ont réussi', en: 'They succeeded' },
   'header.discover': { fr: 'Découvrir', en: 'Explore' },
   'header.act': { fr: 'Agir', en: 'Get involved' },
 
