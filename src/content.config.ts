@@ -86,6 +86,11 @@ const site = defineCollection({
     chiffres_cles: z
       .array(z.object({ valeur: texteLibre, label: texteLibre }))
       .optional(),
+    // Champs de donnees non confirmes : a remplir par la direction du Centre.
+    // Tant qu'ils sont vides, aucune section publique ne les affiche.
+    places_disponibles: texteLibre,
+    pieces_a_fournir: liste,
+    horaires_secretariat: texteLibre,
   }),
 });
 

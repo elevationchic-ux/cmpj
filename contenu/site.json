@@ -7,7 +7,10 @@
     "mission": "Le Centre contribue à l'insertion sociale des jeunes et à la promotion économique des jeunes et de leurs groupements.",
     "langue_active": "fr",
     "langues_disponibles": ["fr", "en"],
-    "chiffres_cles": []
+    "chiffres_cles": [],
+    "places_disponibles": null,
+    "pieces_a_fournir": [],
+    "horaires_secretariat": null
   },
   {
     "id": "general-en",
@@ -17,6 +20,9 @@
     "mission": "The Centre contributes to the social integration of young people and to the economic promotion of youth and their groups.",
     "langue_active": "en",
     "langues_disponibles": ["fr", "en"],
-    "chiffres_cles": []
+    "chiffres_cles": [],
+    "places_disponibles": null,
+    "pieces_a_fournir": [],
+    "horaires_secretariat": null
   }
 ]

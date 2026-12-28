@@ -1,54 +1,65 @@
 ---
-// Controle de lisibilite : taille du texte et contraste eleve.
-// Les reglages sont appliques sur <html> et conserves dans le navigateur du visiteur.
+// Reglages d'affichage : taille du texte (3 paliers) et contraste eleve.
+// Regroupes dans un tiroir compact « Aa » dans l'en-tete, a cote de FR/EN.
+// Les reglages sont appliques sur <html> et conserves dans le navigateur.
 // Le bloc reste masque sans JavaScript : aucun bouton inerte n'est affiche.
 import { getLang, t } from '../lib/i18n';
 const lang = getLang(Astro.url.pathname);
 ---
 
-<div
+<details
   id="lisibilite"
-  class="hidden items-center gap-0.5"
-  role="group"
-  aria-label={t(lang, 'a11y.text_size')}>
-  <button
-    type="button"
-    data-tail="0"
-    aria-pressed="true"
-    title={t(lang, 'a11y.text_size')}
-    class="lisibilite-bt grid h-8 w-8 place-items-center rounded border border-filet bg-white text-xs font-bold text-vert hover:bg-vert-clair"
-    >A</button
-  >
-  <button
-    type="button"
-    data-tail="1"
-    aria-pressed="false"
-    title={t(lang, 'a11y.text_size')}
-    class="lisibilite-bt grid h-8 w-8 place-items-center rounded border border-filet bg-white text-sm font-bold text-vert hover:bg-vert-clair"
-    >A</button
-  >
-  <button
-    type="button"
-    data-tail="2"
-    aria-pressed="false"
-    title={t(lang, 'a11y.text_size')}
-    class="lisibilite-bt grid h-8 w-8 place-items-center rounded border border-filet bg-white text-base font-bold text-vert hover:bg-vert-clair"
-    >A</button
-  >
-  <button
-    type="button"
-    data-contraste
-    aria-pressed="false"
-    title={t(lang, 'a11y.contrast')}
-    aria-label={t(lang, 'a11y.contrast')}
-    class="lisibilite-bt grid h-8 w-8 place-items-center rounded border border-filet bg-white text-vert hover:bg-vert-clair"
-  >
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
-    </svg>
-  </button>
-</div>
+  class="group relative hidden"
+  aria-label={t(lang, 'a11y.display_options')}>
+  <summary
+    class="flex h-9 cursor-pointer list-none items-center gap-1 rounded-lg border border-filet bg-white px-2.5 text-sm font-bold text-vert transition hover:bg-vert-clair [&::-webkit-details-marker]:hidden"
+    title={t(lang, 'a11y.display_options')}>
+    <span aria-hidden="true" class="text-xs leading-none">A</span>
+    <span aria-hidden="true" class="text-sm leading-none">A</span>
+    <svg class="h-3.5 w-3.5 text-gris transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+  </summary>
+
+  <div class="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-filet bg-white p-2 shadow-lg">
+    <p class="px-1 pb-1 pt-1 text-[0.65rem] font-bold uppercase tracking-wider text-gris">{t(lang, 'a11y.text_size')}</p>
+    <div class="grid grid-cols-3 gap-1" role="group" aria-label={t(lang, 'a11y.text_size')}>
+      <button
+        type="button"
+        data-tail="0"
+        aria-pressed="true"
+        class="lisibilite-bt grid h-10 place-items-center rounded-lg border border-filet bg-white text-xs font-bold text-vert hover:bg-vert-clair"
+        >A</button
+      >
+      <button
+        type="button"
+        data-tail="1"
+        aria-pressed="false"
+        class="lisibilite-bt grid h-10 place-items-center rounded-lg border border-filet bg-white text-sm font-bold text-vert hover:bg-vert-clair"
+        >A</button
+      >
+      <button
+        type="button"
+        data-tail="2"
+        aria-pressed="false"
+        class="lisibilite-bt grid h-10 place-items-center rounded-lg border border-filet bg-white text-base font-bold text-vert hover:bg-vert-clair"
+        >A</button
+      >
+    </div>
+    <div class="mt-2 border-t border-filet pt-2">
+      <button
+        type="button"
+        data-contraste
+        aria-pressed="false"
+        class="lisibilite-bt flex h-10 w-full items-center gap-2 rounded-lg border border-filet bg-white px-3 text-sm font-semibold text-vert hover:bg-vert-clair"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+        </svg>
+        {t(lang, 'a11y.contrast')}
+      </button>
+    </div>
+  </div>
+</details>
 
 <script>
   // Trois paliers de taille (100 %, 112,5 %, 125 %) appliques a la racine :
@@ -57,7 +68,7 @@ const lang = getLang(Astro.url.pathname);
   const CLE_TAILLE = 'cmpj-tail';
   const CLE_CONTRASTE = 'cmpj-contraste';
   const racine = document.documentElement;
-  const bloc = document.getElementById('lisibilite');
+  const bloc = document.getElementById('lisibilite') as HTMLDetailsElement | null;
 
   const lire = (cle: string): string | null => {
     try {
@@ -103,6 +114,17 @@ const lang = getLang(Astro.url.pathname);
     contraste = !contraste;
     ecrire(CLE_CONTRASTE, contraste ? '1' : '0');
     appliquer();
+  });
+
+  // Le tiroir se ferme au clic en dehors et avec Echap, focus rendu au sommaire.
+  document.addEventListener('click', (e) => {
+    if (bloc?.open && !bloc.contains(e.target as Node)) bloc.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && bloc?.open) {
+      bloc.open = false;
+      bloc.querySelector('summary')?.focus();
+    }
   });
 
   appliquer();
