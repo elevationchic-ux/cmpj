@@ -7,6 +7,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Embleme from '../Embleme.astro';
 import IconFiliere from '../IconFiliere.astro';
 import IllustrationFiliere from '../IllustrationFiliere.astro';
+import QuizOrientation from '../QuizOrientation.astro';
 import { getOrganisation, getSite, estPresent, getActualitesPubliees, getFilieresPubliees, getPartenaires } from '../../lib/contenu';
 import { getLang, localizeUrl, t, formatDate, nombreEnLettres, type Lang } from '../../lib/i18n';
 
@@ -255,7 +256,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
 
       {/* Conteneur pleine largeur sur mobile pour un vrai carrousel bord-à-bord */}
       <div class="scene-3d mx-auto mt-7 max-w-6xl sm:px-4">
-        <ul class="rail-mobile">
+        <ul class="rail-mobile" data-rail>
           {filieres.map((f, i) => (
             <li data-revele style={`transition-delay: ${(i % 3) * 70}ms`}>
               <a
@@ -311,9 +312,17 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
             </li>
           ))}
         </ul>
+        {/* Indicateurs de pagination tactiles (mobile uniquement) */}
+        <div class="mt-2 flex items-center justify-center gap-1.5 sm:hidden" data-rail-dots aria-hidden="true">
+          {filieres.map((_, i) => (
+            <span class:list={['h-1.5 rounded-full transition-all duration-300', i === 0 ? 'w-6 bg-vert' : 'w-1.5 bg-vert/25']}></span>
+          ))}
+        </div>
       </div>
     </section>
   )}
+
+  <QuizOrientation />
 
   {/* ========================================================================
       PARCOURS EN 3 ÉTAPES — Cartes tactiles avec numéros 3D extrudés
@@ -527,4 +536,34 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
       </div>
     </div>
   </section>
+
+  <script>
+    // Synchronise les points de pagination avec le carrousel tactile mobile
+    const rail = document.querySelector<HTMLElement>('[data-rail]');
+    const dotsWrap = document.querySelector<HTMLElement>('[data-rail-dots]');
+    if (rail && dotsWrap) {
+      const dots = Array.from(dotsWrap.querySelectorAll('span'));
+      const cartes = Array.from(rail.children) as HTMLElement[];
+      if (dots.length === cartes.length && cartes.length > 1) {
+        let timer = 0;
+        const majDots = () => {
+          const centre = rail.scrollLeft + rail.clientWidth * 0.35;
+          let actif = 0;
+          cartes.forEach((c, i) => {
+            if (c.offsetLeft <= centre) actif = i;
+          });
+          dots.forEach((d, i) => {
+            d.classList.toggle('w-6', i === actif);
+            d.classList.toggle('bg-vert', i === actif);
+            d.classList.toggle('w-1.5', i !== actif);
+            d.classList.toggle('bg-vert/25', i !== actif);
+          });
+        };
+        rail.addEventListener('scroll', () => {
+          clearTimeout(timer);
+          timer = window.setTimeout(majDots, 60);
+        }, { passive: true });
+      }
+    }
+  </script>
 </BaseLayout>

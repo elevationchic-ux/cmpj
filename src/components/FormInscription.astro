@@ -87,3 +87,18 @@ const erreur = 'mt-1 hidden text-sm text-brique';
     {t(lang, 'form.fail')}
   </p>
 </form>
+
+<script>
+  // Pre-selectionne la filiere si l'utilisateur vient d'une fiche ou de l'orientation express (?filiere=...).
+  const params = new URLSearchParams(window.location.search);
+  const f = params.get('filiere');
+  const sel = document.getElementById('i-filiere') as HTMLSelectElement | null;
+  if (f && sel) {
+    for (const opt of sel.options) {
+      if (opt.value.toLowerCase() === f.toLowerCase()) {
+        sel.value = opt.value;
+        break;
+      }
+    }
+  }
+</script>

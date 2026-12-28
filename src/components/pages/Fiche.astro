@@ -128,8 +128,21 @@ const course = {
     )}
 
     <div class="mt-10 flex flex-col gap-3 rounded-2xl border border-filet bg-white p-5 shadow-[var(--ombre-papier)] sm:flex-row sm:flex-wrap sm:items-center">
-      <a href={localizeUrl('/admission/', lang)} class="btn-3d-brique w-full sm:w-auto">{t(lang, 'fiche.apply')}</a>
+      <a href={localizeUrl(`/admission/?filiere=${encodeURIComponent(d.titre)}`, lang)} class="btn-3d-brique w-full sm:w-auto">{t(lang, 'fiche.apply')}</a>
       <a href={localizeUrl('/contact/', lang)} class="btn-3d-vert w-full sm:w-auto">{t(lang, 'fiche.contact')}</a>
+      <button
+        type="button"
+        data-partager
+        data-titre={d.titre}
+        data-ok={lang === 'en' ? 'Link copied!' : 'Lien copié !'}
+        class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-filet bg-fond px-4 py-2.5 text-sm font-extrabold text-encre shadow-[0_2px_0_rgb(3,41,25,0.06)] transition hover:border-vert/50 hover:bg-vert-clair sm:w-auto"
+      >
+        <svg class="h-4 w-4 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+          <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+        </svg>
+        <span data-partager-label>{lang === 'en' ? 'Share' : 'Partager'}</span>
+      </button>
       <div class="sm:ml-auto"><BoutonImpression /></div>
     </div>
 
@@ -159,4 +172,31 @@ const course = {
     )}
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(course)} />
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('[data-partager]');
+    if (btn) {
+      const label = btn.querySelector<HTMLElement>('[data-partager-label]');
+      const orig = label?.textContent || '';
+      const okTxt = btn.dataset.ok || 'Copié !';
+      btn.addEventListener('click', async () => {
+        const url = window.location.href;
+        const title = btn.dataset.titre || document.title;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title, url });
+            return;
+          } catch {
+            /* annule ou non supporte : fallback copie */
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          if (label) label.textContent = okTxt;
+          setTimeout(() => { if (label) label.textContent = orig; }, 2200);
+        } catch {
+          /* presse-papier indisponible */
+        }
+      });
+    }
+  </script>
 </BaseLayout>
