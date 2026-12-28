@@ -26,20 +26,20 @@ const fil = [{ titre: t(lang, 'news.home'), url: '/' }, { titre: t(lang, 'sitema
   <EnTetePage titre={t(lang, 'sitemap.heading')} chapeau={description} fil={fil} />
 
   <div class="section-titre mx-auto max-w-4xl space-y-8 px-4 py-10">
-    <section>
-      <h2>{t(lang, 'sitemap.sections')}</h2>
-      <ul class="mt-2 grid gap-1 sm:grid-cols-2">
-        {liensNav.map((l) => <li><a class="no-underline hover:underline" href={localizeUrl(l.url, lang)}>{l.titre}</a></li>)}
-        {pagesSpeciales.map((l) => <li><a class="no-underline hover:underline" href={localizeUrl(l.url, lang)}>{l.titre}</a></li>)}
+    <section class="carte-vive p-6 sm:p-8">
+      <h2 class="section-kicker">{t(lang, 'sitemap.sections')}</h2>
+      <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+        {liensNav.map((l) => <li><a class="block rounded-xl border border-filet bg-fond px-4 py-2.5 font-bold text-vert-nuit no-underline transition hover:border-vert hover:bg-vert-clair" href={localizeUrl(l.url, lang)}>{l.titre}</a></li>)}
+        {pagesSpeciales.map((l) => <li><a class="block rounded-xl border border-filet bg-fond px-4 py-2.5 font-bold text-vert-nuit no-underline transition hover:border-vert hover:bg-vert-clair" href={localizeUrl(l.url, lang)}>{l.titre}</a></li>)}
       </ul>
     </section>
 
     {
       filieres.length > 0 && (
-        <section>
-          <h2>{t(lang, 'sitemap.trades')}</h2>
-          <ul class="mt-2 grid gap-1 sm:grid-cols-2">
-            {filieres.map((f) => <li><a class="no-underline hover:underline" href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)}>{f.data.titre}</a></li>)}
+        <section class="carte-vive p-6 sm:p-8">
+          <h2 class="section-kicker">{t(lang, 'sitemap.trades')}</h2>
+          <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+            {filieres.map((f) => <li><a class="block rounded-xl border border-filet bg-fond px-4 py-2.5 font-bold text-vert-nuit no-underline transition hover:border-vert hover:bg-vert-clair" href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)}>{f.data.titre}</a></li>)}
           </ul>
         </section>
       )
@@ -47,10 +47,10 @@ const fil = [{ titre: t(lang, 'news.home'), url: '/' }, { titre: t(lang, 'sitema
 
     {
       actualites.length > 0 && (
-        <section>
-          <h2 class="text-vert-nuit">{t(lang, 'sitemap.news')}</h2>
-          <ul class="mt-2 grid gap-1 sm:grid-cols-2">
-            {actualites.map((a) => <li><a class="no-underline hover:underline" href={localizeUrl(`/actualites/${slugActualite(a.id)}/`, lang)}>{a.data.titre}</a></li>)}
+        <section class="carte-vive p-6 sm:p-8">
+          <h2 class="section-kicker">{t(lang, 'sitemap.news')}</h2>
+          <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+            {actualites.map((a) => <li><a class="block rounded-xl border border-filet bg-fond px-4 py-2.5 font-bold text-vert-nuit no-underline transition hover:border-vert hover:bg-vert-clair" href={localizeUrl(`/actualites/${slugActualite(a.id)}/`, lang)}>{a.data.titre}</a></li>)}
           </ul>
         </section>
       )

@@ -1,17 +1,24 @@
 ---
-// Bouton d'impression : utile pour conserver une fiche filiere ou un article.
-// Masque par defaut et revele par le script : sans JavaScript, aucun bouton
-// inerte n'est affiche (impression possible via le menu du navigateur).
+// Bouton d'impression tactile : affiché uniquement avec JavaScript actif.
 import { getLang, t, type Lang } from '../lib/i18n';
 
 interface Props {
   class?: string;
 }
 const lang: Lang = getLang(Astro.url.pathname);
-const classe = Astro.props.class ?? 'rounded border border-filet px-4 py-2.5 font-semibold text-encre no-underline transition hover:border-vert/50 hover:bg-vert-clair';
+const classe =
+  Astro.props.class ??
+  'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-filet bg-fond px-4 py-2.5 text-sm font-extrabold text-encre no-underline shadow-[0_2px_0_rgb(3,41,25,0.06)] transition hover:border-vert/50 hover:bg-vert-clair';
 ---
 
-<button type="button" data-impression hidden class:list={['print:hidden', classe]}>{t(lang, 'a11y.print')}</button>
+<button type="button" data-impression hidden class:list={['print:hidden', classe]}>
+  <svg class="h-4 w-4 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M6 9V2h12v7" />
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+    <rect x="6" y="14" width="12" height="8" rx="1" />
+  </svg>
+  <span>{t(lang, 'a11y.print')}</span>
+</button>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-impression]').forEach((b) => {

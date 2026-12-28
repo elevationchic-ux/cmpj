@@ -1,130 +1,42 @@
 ---
-// Ecran d'ouverture : monogramme CMPJR, impulsions ondulées, pictogrammes des
-// filieres qui jaillissent puis disparaissent, barre de progression.
-// Affiche une seule fois par session, jamais sans JavaScript ni pour les
-// visiteurs qui ont demande moins d'animations. Purement decoratif.
-import IconFiliere from './IconFiliere.astro';
-
-// Les 7 metiers formes au Centre, leur direction de sortie et leur couleur
-// (vert, brique, jaune : les trois couleurs du Centre, en alternance).
-const icones = [
-  { nom: 'metal', dx: '-190px', dy: '-150px', delai: '0.10s', couleur: 'var(--color-vert)' },
-  { nom: 'electricite', dx: '185px', dy: '-160px', delai: '0.35s', couleur: 'var(--color-brique)' },
-  { nom: 'textile', dx: '-205px', dy: '20px', delai: '0.60s', couleur: 'var(--color-jaune)' },
-  { nom: 'automobile', dx: '195px', dy: '30px', delai: '0.85s', couleur: 'var(--color-vert)' },
-  { nom: 'menuiserie', dx: '-150px', dy: '165px', delai: '1.10s', couleur: 'var(--color-brique)' },
-  { nom: 'graphique', dx: '150px', dy: '170px', delai: '1.35s', couleur: 'var(--color-jaune)' },
-  { nom: 'maconnerie', dx: '0px', dy: '-195px', delai: '0.5s', couleur: 'var(--color-brique)' },
-];
+// Écran d'ouverture express (1.1s max, une fois par session) :
+// blason 3D CMPJR sur fond vert nuit, anneau or solaire et barre tricolore fluide.
+import Embleme from './Embleme.astro';
 ---
 
 <div
   id="splash"
-  class="invisible fixed inset-0 z-[100] flex flex-col items-center justify-center bg-fond opacity-0 transition-opacity duration-500 impression-fixe"
+  class="surface-atelier invisible fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 opacity-0 transition-opacity duration-400 impression-fixe"
   aria-hidden="true"
 >
   <div class="relative flex items-center justify-center">
-    {/* Impulsions ondulées : deux anneaux tricolores qui se propagent. */}
-    <span class="splash-onde absolute h-44 w-44 rounded-full opacity-0"></span>
-    <span class="splash-onde absolute h-44 w-44 rounded-full opacity-0" style="animation-delay: 1.2s"></span>
-
-    {/* Pictogrammes des filieres : sortent du centre et s'effacent. */}
-    {
-      icones.map((i) => (
-        <span
-          class="splash-icone absolute left-1/2 top-1/2 text-vert"
-          style={`--dx: ${i.dx}; --dy: ${i.dy}; animation-delay: ${i.delai}; color: ${i.couleur}`}
-        >
-          <IconFiliere nom={i.nom} classe="h-9 w-9 sm:h-11 sm:w-11" />
-        </span>
-      ))
-    }
-
-    <p class="relative font-serif text-6xl font-bold tracking-[0.18em] text-vert-nuit sm:text-7xl">CMPJR</p>
+    <span class="splash-anneau absolute h-32 w-32 rounded-full border-2 border-jaune/35"></span>
+    <span class="splash-anneau-2 absolute h-44 w-44 rounded-full border border-white/12"></span>
+    <Embleme class="relative h-24 w-24 drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)]" />
   </div>
-
-  {/* Barre de progression : remplie par le script selon le chargement reel. */}
-  <div class="absolute bottom-16 h-1 w-56 overflow-hidden rounded-full bg-filet sm:w-72" role="presentation">
-    <div class="splash-barre h-full w-0 rounded-full bg-vert transition-[width] duration-300 ease-out"></div>
+  <div class="text-center">
+    <p class="font-display text-2xl font-black tracking-[0.18em] text-white sm:text-3xl">CMPJR</p>
+    <p class="mt-1 text-xs font-bold uppercase tracking-[0.22em] text-jaune">New-Bell · Douala</p>
+  </div>
+  <div class="mt-2 h-1.5 w-44 overflow-hidden rounded-full bg-white/15">
+    <div class="splash-barre ruban-cmr h-full w-0 rounded-full transition-[width] ease-out"></div>
   </div>
 </div>
 
 <style>
-  /* Respiration du monogramme : une impulsion douce, jamais agressive. */
-  #splash p {
-    animation: splash-respire 2.4s ease-in-out infinite;
+  .splash-anneau {
+    animation: splash-pulse 1.8s ease-out infinite;
   }
-  @keyframes splash-respire {
-    0%,
-    100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.025);
-    }
+  .splash-anneau-2 {
+    animation: splash-pulse 1.8s ease-out 0.45s infinite;
   }
-
-  /* Ondes d'impulsion : anneaux en degrade conique vert/brique/jaune qui
-     partent du centre, s'etendent et s'effacent. Le masque radial ne garde
-     que l'anneau, pour un rendu de vague et non de disque plein. */
-  .splash-onde {
-    background: conic-gradient(
-      from 0deg,
-      var(--color-vert) 0deg,
-      var(--color-brique) 130deg,
-      var(--color-jaune) 250deg,
-      var(--color-vert) 360deg
-    );
-    -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - 16px), #000 calc(100% - 15px));
-    mask-image: radial-gradient(farthest-side, transparent calc(100% - 16px), #000 calc(100% - 15px));
-    animation: splash-onde 2.8s ease-out infinite;
-  }
-  @keyframes splash-onde {
-    0% {
-      transform: scale(0.45);
-      opacity: 0.7;
-    }
-    100% {
-      transform: scale(2.4);
-      opacity: 0;
-    }
-  }
-
-  /* Pictogramme : apparait au centre, deriv, disparait. */
-  .splash-icone {
-    --portee: 1;
-    color: var(--color-vert);
-    animation: splash-icone 2.4s ease-in-out infinite;
-    opacity: 0;
-  }
-  @media (max-width: 640px) {
-    .splash-icone {
-      --portee: 0.5;
-    }
-  }
-  @keyframes splash-icone {
-    0% {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.5);
-    }
-    12% {
-      opacity: 1;
-    }
-    55% {
-      opacity: 1;
-      transform: translate(calc(-50% + var(--dx) * 0.55 * var(--portee)), calc(-50% + var(--dy) * 0.55 * var(--portee))) scale(1);
-    }
-    100% {
-      opacity: 0;
-      transform: translate(calc(-50% + var(--dx) * var(--portee)), calc(-50% + var(--dy) * var(--portee))) scale(0.85);
-    }
+  @keyframes splash-pulse {
+    0% { transform: scale(0.8); opacity: 0.9; }
+    100% { transform: scale(1.45); opacity: 0; }
   }
 </style>
 
 <script>
-  // Ecran d'ouverture : une fois par session, uniquement si le visiteur n'a
-  // pas demande moins d'animations. La barre suit le chargement reel de la
-  // page, avec un minimum lisible et un plafond pour ne jamais piéger.
   const splash = document.getElementById('splash');
   const barre = splash?.querySelector<HTMLElement>('.splash-barre');
   const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -135,44 +47,26 @@ const icones = [
       deja = sessionStorage.getItem('cmpj-splash') === '1';
       sessionStorage.setItem('cmpj-splash', '1');
     } catch {
-      /* stockage indisponible : on affiche quand meme une fois */
+      /* stockage indisponible */
     }
-
     if (!deja) {
       splash.classList.remove('invisible', 'opacity-0');
-      // Remplissage lent et progressif : la barre doit etre suivie des yeux,
-      // pas traverser l'ecran en un clin d'oeil.
-      barre.style.transitionDuration = '1600ms';
+      barre.style.transitionDuration = '850ms';
       requestAnimationFrame(() => {
-        barre.style.width = '70%';
+        barre.style.width = '78%';
       });
-
-      let termine = false;
-      const finir = () => {
-        if (termine) return;
-        termine = true;
-        barre.style.transitionDuration = '350ms';
+      let fini = false;
+      const fermer = () => {
+        if (fini) return;
+        fini = true;
+        barre.style.transitionDuration = '220ms';
         barre.style.width = '100%';
-        // La page est prete : on laisse la barre se remplir puis on leve le voile.
         setTimeout(() => {
           splash.classList.add('opacity-0');
-          // visibility ne transitionne pas : on la coupe apres le fondu.
-          setTimeout(() => splash.classList.add('invisible'), 520);
-        }, 400);
+          setTimeout(() => splash.classList.add('invisible'), 420);
+        }, 200);
       };
-
-      const debut = performance.now();
-      const attendre = () => {
-        if (termine) return;
-        if (document.readyState === 'complete' && performance.now() - debut > 1800) {
-          finir();
-        } else {
-          setTimeout(attendre, 80);
-        }
-      };
-      attendre();
-      // Plafond : au-dela de 5 s on leve le voile quoi qu'il arrive.
-      setTimeout(finir, 5000);
+      setTimeout(fermer, 950);
     }
   }
 </script>

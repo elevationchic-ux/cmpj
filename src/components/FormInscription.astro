@@ -12,7 +12,7 @@ const lang = getLang(Astro.url.pathname);
 // Si la page n'a pas passe de filieres, on les sert directement dans la langue courante.
 const filieres = props.filieres && props.filieres.length > 0 ? props.filieres : await getFilieresPubliees(lang);
 const tstamp = Math.floor(Date.now() / 1000);
-const champ = 'mt-1 w-full rounded border border-filet bg-white px-3 py-2.5 outline-none focus:border-vert';
+const champ = 'mt-1.5 w-full rounded-xl border border-filet bg-fond-clair px-3.5 py-3 text-sm font-medium outline-none transition focus:border-vert focus:bg-white focus:ring-4 focus:ring-vert/10';
 const erreur = 'mt-1 hidden text-sm text-brique';
 ---
 <form data-form data-action="/api/inscription" method="post" class="space-y-4">
@@ -77,7 +77,7 @@ const erreur = 'mt-1 hidden text-sm text-brique';
   <p class="text-sm text-gris">{t(lang, 'form.pre_note')}</p>
 
   <div>
-    <button type="submit" class="rounded bg-vert px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-vert-nuit hover:shadow">{t(lang, 'form.submit_pre')}</button>
+    <button type="submit" class="btn-3d-vert w-full sm:w-auto">{t(lang, 'form.submit_pre')}</button>
   </div>
 
   <p role="status" aria-live="polite" tabindex="-1" class="hidden rounded border border-vert bg-vert-clair px-4 py-3 text-vert-nuit" data-ok>

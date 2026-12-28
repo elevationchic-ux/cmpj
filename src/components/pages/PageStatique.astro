@@ -19,10 +19,12 @@ const fil = [{ titre: t(lang, 'contact.home'), url: '/' }, { titre: page.data.ti
 
 <BaseLayout title={titre} description={page.data.description}>
   <EnTetePage titre={page.data.titre} chapeau={page.data.description} fil={fil} />
-  <article class="mx-auto max-w-3xl px-4 py-10">
-    <div class="prose">
-      <Content />
+  <article class="mx-auto max-w-4xl px-4 py-10">
+    <div class="carte-vive p-6 sm:p-10">
+      <div class="prose max-w-none">
+        <Content />
+      </div>
+      {page.data.chronologie === true && <Chronologie />}
     </div>
-    {page.data.chronologie === true && <Chronologie />}
   </article>
 </BaseLayout>

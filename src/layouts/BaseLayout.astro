@@ -198,6 +198,34 @@ const meme = sansVides({
       } else {
         cibles.forEach((el) => el.classList.add('est-revele'));
       }
+
+      // Micro-interaction 3D tactile (tilt + reflet speculaire) sur les ecrans avec pointeur fin.
+      // Sur mobile tactile, les cartes restent nettes et ultra-reactives au tap/swipe.
+      const peutTilt =
+        window.matchMedia('(pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (peutTilt) {
+        document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((carte) => {
+          const max = Number(carte.dataset.tilt) || 7;
+          carte.addEventListener('pointerenter', () => carte.classList.add('en-mouvement'));
+          carte.addEventListener('pointermove', (e) => {
+            const r = carte.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            const rx = (0.5 - py) * max * 2;
+            const ry = (px - 0.5) * max * 2;
+            carte.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+            carte.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+            carte.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+            carte.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+          });
+          carte.addEventListener('pointerleave', () => {
+            carte.classList.remove('en-mouvement');
+            carte.style.setProperty('--rx', '0deg');
+            carte.style.setProperty('--ry', '0deg');
+          });
+        });
+      }
     </script>
   </body>
 </html>

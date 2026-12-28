@@ -1,135 +1,266 @@
 ---
-// Illustration de filiere : SVG inline, style plat et geometrique, palette du Centre.
-// Decoratif (aria-hidden), aucun fichier image, aucun poids reseau.
-// Cadre commun (fond, halos) puis un motif propre a chaque metier.
+// Illustrations 3D isométriques sur mesure pour les 7 ateliers du CMPJR.
+// Socle extrudé, éclairage de studio, ombres portées douces et reflets métalliques.
+// Remplacées automatiquement dès qu'une photographie réelle est fournie dans contenu/filieres/*.md.
 interface Props {
   nom: string;
   classe?: string;
 }
 const { nom, classe = 'h-full w-full' } = Astro.props;
-const uid = String(nom).replace(/[^a-z0-9]/gi, '');
+const uid = String(nom).replace(/[^a-z0-9]/gi, '') + '-' + Math.random().toString(36).slice(2, 6);
+
+const palettes: Record<string, { bg1: string; bg2: string; halo: string; top: string; left: string; right: string; rim: string }> = {
+  metal:       { bg1: '#0a2a1e', bg2: '#051711', halo: '#f4b400', top: '#264f3f', left: '#123024', right: '#0b1e16', rim: '#f4b400' },
+  electricite: { bg1: '#072433', bg2: '#04141d', halo: '#ffd13b', top: '#1c485f', left: '#102d3d', right: '#0a1e29', rim: '#ffd13b' },
+  textile:     { bg1: '#3b1120', bg2: '#1f0710', halo: '#f4b400', top: '#6d243b', left: '#471525', right: '#2f0c18', rim: '#ff8a9b' },
+  automobile:  { bg1: '#0b2f21', bg2: '#041811', halo: '#0b9459', top: '#215441', left: '#133528', right: '#0a2017', rim: '#f4b400' },
+  menuiserie:  { bg1: '#322014', bg2: '#1a0f08', halo: '#f4b400', top: '#5a3a22', left: '#3c2514', right: '#26170b', rim: '#ffd13b' },
+  graphique:   { bg1: '#152238', bg2: '#0a1220', halo: '#e63946', top: '#2b3f63', left: '#1b2942', right: '#111a2c', rim: '#ffd13b' },
+  maconnerie:  { bg1: '#2f1916', bg2: '#180b09', halo: '#e63946', top: '#593029', left: '#3b1e19', right: '#26120e', rim: '#f4b400' },
+};
+const p = palettes[nom] ?? palettes.metal;
 ---
-<svg viewBox="0 0 320 200" class={classe} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+
+<svg viewBox="0 0 360 225" class={classe} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id={`fond-${uid}`} x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#eef5ef" />
-      <stop offset="1" stop-color="#ffffff" />
+    <linearGradient id={`bg-${uid}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color={p.bg1} />
+      <stop offset="1" stop-color={p.bg2} />
     </linearGradient>
-    <linearGradient id={`acier-${uid}`} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#d6ddd9" />
-      <stop offset="1" stop-color="#9aa6a0" />
+    <radialGradient id={`glow-${uid}`} cx="50%" cy="46%" r="52%">
+      <stop offset="0" stop-color={p.halo} stop-opacity="0.34" />
+      <stop offset="0.55" stop-color={p.halo} stop-opacity="0.08" />
+      <stop offset="1" stop-color={p.halo} stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id={`plat-top-${uid}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color={p.top} />
+      <stop offset="1" stop-color={p.left} />
     </linearGradient>
+    <linearGradient id={`steel-${uid}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f6f4" />
+      <stop offset="0.45" stop-color="#aab9b2" />
+      <stop offset="1" stop-color="#5a6b63" />
+    </linearGradient>
+    <linearGradient id={`gold-${uid}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe785" />
+      <stop offset="0.5" stop-color="#f4b400" />
+      <stop offset="1" stop-color="#a86d00" />
+    </linearGradient>
+    <linearGradient id={`red-${uid}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ef3d50" />
+      <stop offset="1" stop-color="#9e1424" />
+    </linearGradient>
+    <linearGradient id={`wood-t-${uid}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e5a967" />
+      <stop offset="1" stop-color="#bc7a38" />
+    </linearGradient>
+    <linearGradient id={`wood-s-${uid}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9c5e27" />
+      <stop offset="1" stop-color="#693b14" />
+    </linearGradient>
+    <filter id={`shadow-${uid}`} x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" />
+      <feOffset dx="0" dy="8" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.48" /></feComponentTransfer>
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
   </defs>
 
-  <rect width="320" height="200" fill={`url(#fond-${uid})`} />
-  <circle cx="286" cy="18" r="96" fill="#0f5b3a" opacity="0.07" />
-  <circle cx="24" cy="192" r="70" fill="#e4b300" opacity="0.14" />
-  <circle cx="44" cy="22" r="26" fill="#b3202a" opacity="0.08" />
-  <rect x="0" y="176" width="320" height="4" fill="#0f5b3a" opacity="0.06" />
+  {/* Fond studio avec halo lumineux et grille isométrique discrète */}
+  <rect width="360" height="225" fill={`url(#bg-${uid})`} />
+  <rect width="360" height="225" fill={`url(#glow-${uid})`} />
+  <g stroke="#ffffff" stroke-opacity="0.045" stroke-width="1">
+    <path d="M0 165 L180 75 L360 165" fill="none" />
+    <path d="M0 195 L180 105 L360 195" fill="none" />
+    <path d="M60 225 L240 135 M120 225 L300 135" fill="none" />
+    <path d="M300 225 L120 135 M240 225 L60 135" fill="none" />
+  </g>
 
+  {/* Ombre portée sous le socle isométrique */}
+  <ellipse cx="180" cy="186" rx="108" ry="26" fill="#000000" opacity="0.45" />
+
+  {/* Socle 3D isométrique extrudé */}
+  <g>
+    <polygon points="180,104 282,146 180,188 78,146" fill={`url(#plat-top-${uid})`} stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+    <polygon points="78,146 180,188 180,202 78,160" fill={p.left} />
+    <polygon points="282,146 180,188 180,202 282,160" fill={p.right} />
+    {/* Filet lumineux du socle */}
+    <polyline points="78,146 180,188 282,146" fill="none" stroke={p.rim} stroke-width="1.8" stroke-opacity="0.72" />
+  </g>
+
+  {/* === CHAUDRONNERIE / MÉTAL === */}
   {nom === 'metal' && (
-    <g>
-      <path d="M96 168 V120 a64 60 0 0 1 128 0 V168" fill="none" stroke="#0f5b3a" stroke-width="22" stroke-linecap="round" />
-      <path d="M96 168 V120 a64 60 0 0 1 128 0 V168" fill="none" stroke="#4b8f6b" stroke-width="9" stroke-linecap="round" />
-      <rect x="84" y="164" width="32" height="10" rx="4" fill="#0a3f28" />
-      <rect x="204" y="164" width="32" height="10" rx="4" fill="#0a3f28" />
-      <circle cx="128" cy="120" r="4" fill={`url(#acier-${uid})`} />
-      <circle cx="160" cy="104" r="4" fill={`url(#acier-${uid})`} />
-      <circle cx="192" cy="120" r="4" fill={`url(#acier-${uid})`} />
-      <g stroke="#e4b300" stroke-width="4" stroke-linecap="round">
-        <path d="M160 52 v-14" /><path d="M178 58 l10-10" /><path d="M142 58 l-10-10" />
+    <g filter={`url(#shadow-${uid})`}>
+      {/* Arche acier 3D */}
+      <path d="M126 150 V102 C126 68 234 68 234 102 V150" fill="none" stroke="#0d261b" stroke-width="26" stroke-linecap="round" transform="translate(4 4)" />
+      <path d="M126 150 V102 C126 68 234 68 234 102 V150" fill="none" stroke={`url(#steel-${uid})`} stroke-width="22" stroke-linecap="round" />
+      <path d="M132 146 V103 C132 76 228 76 228 103 V146" fill="none" stroke="#30453c" stroke-width="6" stroke-linecap="round" opacity="0.55" />
+      {/* Platines d'ancrage */}
+      <polygon points="110,148 128,140 144,147 126,156" fill={`url(#gold-${uid})`} />
+      <polygon points="216,147 234,140 250,148 232,156" fill={`url(#gold-${uid})`} />
+      {/* Rivets */}
+      <circle cx="140" cy="100" r="3.5" fill="#032919" /><circle cx="139" cy="99" r="1.4" fill="#fff" />
+      <circle cx="180" cy="79" r="3.5" fill="#032919" /><circle cx="179" cy="78" r="1.4" fill="#fff" />
+      <circle cx="220" cy="100" r="3.5" fill="#032919" /><circle cx="219" cy="99" r="1.4" fill="#fff" />
+      {/* Étincelles de soudure */}
+      <circle cx="180" cy="118" r="16" fill="#ffd13b" opacity="0.28" />
+      <circle cx="180" cy="118" r="7" fill="#fff8d6" />
+      <g stroke="#ffd13b" stroke-width="2.5" stroke-linecap="round">
+        <path d="M180 96 v-12" /><path d="M196 104 l10-9" /><path d="M164 104 l-10-9" />
+        <path d="M200 120 l14 2" /><path d="M160 120 l-14 2" /><path d="M192 134 l8 10" /><path d="M168 134 l-8 10" />
       </g>
-      <circle cx="160" cy="66" r="7" fill="#b3202a" />
+      <circle cx="214" cy="90" r="2.2" fill="#ffd13b" /><circle cx="145" cy="86" r="2.2" fill="#ef3d50" />
     </g>
   )}
 
+  {/* === ÉLECTRICITÉ === */}
   {nom === 'electricite' && (
-    <g>
-      <rect x="112" y="58" width="96" height="96" rx="16" fill="#0f5b3a" opacity="0.1" />
-      <g stroke="#4b8f6b" stroke-width="3" opacity="0.7" fill="none">
-        <path d="M128 58 v-14 h20" /><path d="M192 58 v-14 h-14" /><path d="M128 154 v12 h24" /><path d="M192 154 v12 h-16" />
-      </g>
-      <circle cx="150" cy="42" r="4" fill="#b3202a" /><circle cx="178" cy="42" r="4" fill="#e4b300" />
-      <circle cx="154" cy="168" r="4" fill="#e4b300" /><circle cx="174" cy="168" r="4" fill="#b3202a" />
-      <path d="M172 66 l-40 52 h24 l-10 44 44-58 h-26 l8-38z" fill="#e4b300" stroke="#0a3f28" stroke-width="3" stroke-linejoin="round" />
+    <g filter={`url(#shadow-${uid})`}>
+      {/* Coffret électrique 3D isométrique */}
+      <polygon points="180,68 238,94 180,120 122,94" fill="#2c6c8c" stroke="#7ec8e3" stroke-width="1" />
+      <polygon points="122,94 180,120 180,168 122,142" fill="#1b4961" />
+      <polygon points="238,94 180,120 180,168 238,142" fill="#0f2c3b" />
+      {/* Voyants LED */}
+      <circle cx="140" cy="120" r="4" fill="#2ee59d" /><circle cx="154" cy="126" r="4" fill="#ffd13b" /><circle cx="168" cy="132" r="4" fill="#ef3d50" />
+      {/* Éclair 3D extrudé */}
+      <path d="M192 34 L152 92 H178 L164 146 L216 80 H188 Z" fill="#8f5d00" transform="translate(4 4)" />
+      <path d="M192 34 L152 92 H178 L164 146 L216 80 H188 Z" fill={`url(#gold-${uid})`} stroke="#fff3b0" stroke-width="1.4" stroke-linejoin="round" />
+      {/* Conducteurs */}
+      <path d="M122 132 C98 134 94 150 112 158" fill="none" stroke="#ef3d50" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M238 132 C262 134 266 150 248 158" fill="none" stroke="#2ee59d" stroke-width="3.5" stroke-linecap="round" />
     </g>
   )}
 
+  {/* === TEXTILE / HABILLEMENT === */}
   {nom === 'textile' && (
-    <g>
-      <rect x="92" y="64" width="52" height="92" rx="8" fill="#0f5b3a" />
-      <g fill="#4b8f6b">
-        <rect x="100" y="64" width="8" height="92" opacity="0.8" /><rect x="116" y="64" width="8" height="92" opacity="0.5" /><rect x="132" y="64" width="8" height="92" opacity="0.8" />
-      </g>
-      <ellipse cx="118" cy="64" rx="26" ry="8" fill="#e7efe9" />
-      <path d="M150 148 q46 -6 70 -66" fill="none" stroke="#b3202a" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" />
-      <path d="M214 74 l30 -22" stroke={`url(#acier-${uid})`} stroke-width="5" stroke-linecap="round" />
-      <circle cx="248" cy="50" r="7" fill="none" stroke="#0a3f28" stroke-width="4" />
-      <path d="M196 150 q26 18 52 -2" fill="none" stroke="#e4b300" stroke-width="4" stroke-linecap="round" />
+    <g filter={`url(#shadow-${uid})`}>
+      {/* Bobine de fil émeraude 3D */}
+      <ellipse cx="144" cy="148" rx="30" ry="12" fill="#032919" />
+      <rect x="114" y="88" width="60" height="60" fill="#00683c" />
+      <rect x="122" y="88" width="12" height="60" fill="#0b9459" opacity="0.6" />
+      <rect x="150" y="88" width="10" height="60" fill="#033d24" opacity="0.55" />
+      <ellipse cx="144" cy="88" rx="30" ry="12" fill={`url(#gold-${uid})`} />
+      <ellipse cx="144" cy="88" rx="10" ry="4" fill="#3b1120" />
+      {/* Bobine or secondaire */}
+      <ellipse cx="222" cy="154" rx="22" ry="9" fill="#6b1020" />
+      <rect x="200" y="114" width="44" height="40" fill={`url(#red-${uid})`} />
+      <ellipse cx="222" cy="114" rx="22" ry="9" fill="#ff7585" />
+      {/* Fil cousu dansant */}
+      <path d="M174 134 C205 124 195 72 246 66" fill="none" stroke="#ffd13b" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round" />
+      {/* Aiguille chromée */}
+      <line x1="210" y1="88" x2="262" y2="48" stroke={`url(#steel-${uid})`} stroke-width="5" stroke-linecap="round" />
+      <ellipse cx="256" cy="52.5" rx="3" ry="5" transform="rotate(-38 256 52.5)" fill="#3b1120" />
     </g>
   )}
 
+  {/* === MÉCANIQUE AUTOMOBILE === */}
   {nom === 'automobile' && (
-    <g>
-      <path d="M118 112 l18 -30 h70 l22 30z" fill="#4b8f6b" />
-      <rect x="74" y="110" width="176" height="34" rx="14" fill="#0f5b3a" />
-      <path d="M126 110 l14 -22 h34 l18 22z" fill="#e7efe9" opacity="0.85" />
-      <path d="M74 128 h176" stroke="#0a3f28" stroke-width="3" opacity="0.5" />
-      <circle cx="250" cy="120" r="8" fill="#e4b300" />
+    <g filter={`url(#shadow-${uid})`}>
+      {/* Carrosserie stylisée 3D */}
+      <path d="M88 142 L94 112 L134 102 L162 72 H222 L248 102 L272 114 V142 Z" fill="#00683c" />
+      <path d="M134 102 L162 72 H222 L248 102 Z" fill="#0b9459" />
+      <path d="M148 98 L168 78 H214 L232 98 Z" fill="#d9f3e7" opacity="0.88" />
+      {/* Bande latérale & phare */}
+      <rect x="88" y="122" width="184" height="6" fill={`url(#gold-${uid})`} opacity="0.92" />
+      <circle cx="264" cy="126" r="6" fill="#fff7c2" />
+      <rect x="88" y="118" width="10" height="8" rx="2" fill="#ef3d50" />
+      {/* Roues 3D avec jantes acier */}
       <g>
-        <circle cx="116" cy="150" r="20" fill="#0a3f28" /><circle cx="116" cy="150" r="8" fill={`url(#acier-${uid})`} />
-        <circle cx="204" cy="150" r="20" fill="#0a3f28" /><circle cx="204" cy="150" r="8" fill={`url(#acier-${uid})`} />
+        <circle cx="134" cy="148" r="22" fill="#0d1713" />
+        <circle cx="134" cy="148" r="12" fill={`url(#steel-${uid})`} />
+        <circle cx="134" cy="148" r="4" fill="#032919" />
+        <circle cx="226" cy="148" r="22" fill="#0d1713" />
+        <circle cx="226" cy="148" r="12" fill={`url(#steel-${uid})`} />
+        <circle cx="226" cy="148" r="4" fill="#032919" />
       </g>
-      <rect x="150" y="46" width="20" height="20" rx="4" fill="none" stroke="#b3202a" stroke-width="4" />
+      {/* Clé plate flottante au-dessus */}
+      <g transform="translate(178 44) rotate(-18)">
+        <rect x="-24" y="-4" width="48" height="8" rx="4" fill={`url(#steel-${uid})`} />
+        <circle cx="-24" cy="0" r="8" fill={`url(#gold-${uid})`} />
+        <circle cx="24" cy="0" r="8" fill={`url(#steel-${uid})`} />
+      </g>
     </g>
   )}
 
+  {/* === MENUISERIE === */}
   {nom === 'menuiserie' && (
-    <g>
-      <path d="M122 172 v-64 a38 34 0 0 1 76 0 v64z" fill="#c98a4b" />
-      <path d="M134 168 v-56 a26 22 0 0 1 52 0 v56z" fill="#a9673a" />
-      <g stroke="#8a4f28" stroke-width="3" opacity="0.6" fill="none">
-        <path d="M146 120 v44" /><path d="M160 112 v52" /><path d="M174 120 v44" />
-      </g>
-      <circle cx="184" cy="140" r="6" fill="#e4b300" />
-      <rect x="208" y="150" width="70" height="16" rx="8" fill="#0f5b3a" />
-      <rect x="214" y="140" width="16" height="12" rx="3" fill="#4b8f6b" />
-      <path d="M96 60 h96" stroke="#b3202a" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14" />
+    <g filter={`url(#shadow-${uid})`}>
+      {/* Établi / bloc bois isométrique */}
+      <polygon points="180,68 248,98 180,128 112,98" fill={`url(#wood-t-${uid})`} />
+      <polygon points="112,98 180,128 180,164 112,134" fill={`url(#wood-s-${uid})`} />
+      <polygon points="248,98 180,128 180,164 248,134" fill="#522c0d" />
+      {/* Veines du bois */}
+      <path d="M132 104 L198 76 M148 114 L220 84 M162 120 L234 92" stroke="#8f5420" stroke-width="1.6" opacity="0.55" />
+      {/* Rabot de menuisier 3D */}
+      <polygon points="180,58 220,76 180,94 140,76" fill="#00683c" />
+      <polygon points="140,76 180,94 180,104 140,86" fill="#033b22" />
+      <polygon points="220,76 180,94 180,104 220,86" fill="#022415" />
+      <rect x="172" y="48" width="16" height="22" rx="3" transform="rotate(-18 180 58)" fill={`url(#gold-${uid})`} />
+      {/* Équerre or */}
+      <path d="M104 136 L142 152 L142 162 L96 142 L96 112 L106 116 Z" fill={`url(#gold-${uid})`} />
+      {/* Copeaux */}
+      <path d="M236 146 q14 -12 22 4 q-6 10 -16 6" fill="none" stroke="#ffd18a" stroke-width="3.2" stroke-linecap="round" />
     </g>
   )}
 
+  {/* === INFOGRAPHIE / DESIGN === */}
   {nom === 'graphique' && (
-    <g>
-      <rect x="92" y="58" width="136" height="96" rx="12" fill="#e7efe9" stroke="#0f5b3a" stroke-width="4" />
-      <path d="M108 132 C138 132 132 84 168 84 C204 84 196 128 216 108" fill="none" stroke="#b3202a" stroke-width="4" />
-      <rect x="100" y="124" width="14" height="14" rx="3" fill="#e4b300" />
-      <rect x="208" y="100" width="14" height="14" rx="3" fill="#e4b300" />
-      <circle cx="168" cy="84" r="6" fill="#0f5b3a" />
-      <path d="M214 40 l44 24 -18 8 -6 18z" fill="#0a3f28" />
-      <g><circle cx="118" cy="170" r="8" fill="#0f5b3a" /><circle cx="146" cy="170" r="8" fill="#b3202a" /><circle cx="174" cy="170" r="8" fill="#e4b300" /></g>
+    <g filter={`url(#shadow-${uid})`}>
+      {/* Écran/tablette graphique en perspective */}
+      <polygon points="104,64 242,46 256,142 118,160" fill="#0d1626" stroke="#7ea0d6" stroke-width="2" />
+      <polygon points="114,72 232,57 244,132 126,147" fill="#1b2d4d" />
+      {/* Courbe de Bézier lumineuse */}
+      <path d="M132 126 C158 76 196 132 228 74" fill="none" stroke="#ffd13b" stroke-width="4" stroke-linecap="round" />
+      <line x1="158" y1="76" x2="184" y2="66" stroke="#ef3d50" stroke-width="1.8" />
+      <rect x="128" y="122" width="9" height="9" rx="2" fill="#ef3d50" />
+      <rect x="223" y="69" width="9" height="9" rx="2" fill="#2ee59d" />
+      <circle cx="184" cy="66" r="4.5" fill="#ffd13b" />
+      {/* Nuancier flottant */}
+      <g transform="translate(88 124)">
+        <circle cx="0" cy="0" r="10" fill="#00683c" stroke="#fff" stroke-width="2" />
+        <circle cx="18" cy="4" r="10" fill="#c81f32" stroke="#fff" stroke-width="2" />
+        <circle cx="36" cy="8" r="10" fill="#f4b400" stroke="#fff" stroke-width="2" />
+      </g>
+      {/* Plume vectorielle 3D */}
+      <path d="M236 106 L278 52 L286 64 L250 118 Z" fill={`url(#gold-${uid})`} stroke="#fff3b0" stroke-width="1" />
+      <circle cx="242" cy="112" r="4" fill="#0d1626" />
     </g>
   )}
 
+  {/* === MAÇONNERIE === */}
   {nom === 'maconnerie' && (
-    <g>
-      <g fill="#b3202a">
-        <rect x="90" y="118" width="40" height="18" rx="3" /><rect x="134" y="118" width="40" height="18" rx="3" /><rect x="178" y="118" width="40" height="18" rx="3" />
-        <rect x="90" y="140" width="18" height="18" rx="3" /><rect x="112" y="140" width="40" height="18" rx="3" /><rect x="156" y="140" width="40" height="18" rx="3" /><rect x="200" y="140" width="18" height="18" rx="3" />
+    <g filter={`url(#shadow-${uid})`}>
+      {/* Mur de briques isométriques 3D */}
+      <g>
+        {/* Rangée base */}
+        <polygon points="180,104 216,120 180,136 144,120" fill="#ef4e5c" />
+        <polygon points="144,120 180,136 180,156 144,140" fill="#b81d2c" />
+        <polygon points="216,120 180,136 180,156 216,140" fill="#7c101b" />
+
+        <polygon points="140,122 176,138 140,154 104,138" fill="#e53e4e" />
+        <polygon points="104,138 140,154 140,174 104,158" fill="#a81827" />
+        <polygon points="176,138 140,154 140,174 176,158" fill="#720f19" />
+
+        <polygon points="220,122 256,138 220,154 184,138" fill="#e53e4e" />
+        <polygon points="184,138 220,154 220,174 184,158" fill="#a81827" />
+        <polygon points="256,138 220,154 220,174 256,158" fill="#720f19" />
+
+        {/* Brique d'or au sommet (signature) */}
+        <polygon points="180,76 214,91 180,106 146,91" fill="#ffe173" />
+        <polygon points="146,91 180,106 180,124 146,109" fill="#d99a00" />
+        <polygon points="214,91 180,106 180,124 214,109" fill="#9c6b00" />
       </g>
-      <g fill="#d9646b">
-        <rect x="90" y="118" width="40" height="5" rx="2" /><rect x="134" y="118" width="40" height="5" rx="2" /><rect x="178" y="118" width="40" height="5" rx="2" />
-        <rect x="112" y="140" width="40" height="5" rx="2" /><rect x="156" y="140" width="40" height="5" rx="2" />
-      </g>
-      <rect x="134" y="96" width="40" height="18" rx="3" fill="#e4b300" />
-      <path d="M178 108 h40 a6 6 0 0 1 6 6 v0 a4 4 0 0 1 -4 4 h-42z" fill="#dfe6e2" />
-      <path d="M224 96 l34 -26" stroke="#a9673a" stroke-width="10" stroke-linecap="round" />
-      <path d="M240 62 a10 10 0 0 1 18 8 l-16 8z" fill="#c98a4b" />
-      <g stroke="#4b8f6b" stroke-width="4" stroke-linecap="round"><path d="M120 172 v-6" /><path d="M160 172 v-6" /><path d="M200 172 v-6" /></g>
+      {/* Truelle 3D */}
+      <polygon points="220,96 266,76 250,112" fill={`url(#steel-${uid})`} stroke="#fff" stroke-width="0.8" />
+      <line x1="252" y1="84" x2="282" y2="62" stroke={`url(#wood-t-${uid})`} stroke-width="8" stroke-linecap="round" />
     </g>
   )}
 
-  {/* Repli discret si le metier n'a pas de motif dedie */}
-  {![ 'metal', 'electricite', 'textile', 'automobile', 'menuiserie', 'graphique', 'maconnerie'].includes(nom) && (
-    <circle cx="160" cy="106" r="40" fill="none" stroke="#0f5b3a" stroke-width="6" opacity="0.3" />
+  {!['metal', 'electricite', 'textile', 'automobile', 'menuiserie', 'graphique', 'maconnerie'].includes(nom) && (
+    <g filter={`url(#shadow-${uid})`}>
+      <polygon points="180,68 224,90 180,112 136,90" fill={`url(#gold-${uid})`} />
+      <polygon points="136,90 180,112 180,156 136,134" fill="#00683c" />
+      <polygon points="224,90 180,112 180,156 224,134" fill="#03311d" />
+    </g>
   )}
 </svg>

@@ -25,9 +25,9 @@ const fil = [{ titre: t(lang, 'news.home'), url: '/' }, { titre: t(lang, 'galler
           <section class="mb-10">
             {estPresent(album.titre) && <h2>{album.titre}</h2>}
             {estPresent(album.date) && <p class="text-sm text-gris">{album.date}</p>}
-            <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {album.media!.map((m) => (
-                <li class="overflow-hidden rounded border border-filet bg-white">
+                <li class="carte-vive overflow-hidden">
                   <figure>
                     {m.type === 'video' ? (
                       <video src={m.url} controls playsinline preload="none" class="aspect-video w-full"></video>

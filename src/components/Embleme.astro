@@ -1,50 +1,101 @@
 ---
-// Embleme institutionnel : bouclier aux couleurs du Centre, monogramme CMPJR,
-// filet tricolore dans la base. Remplace le simple cartouche « CM » de l'en-tete.
-// filigrane = version filigrane pour les grandes surfaces sombres (accueil).
+// Emblème officiel 3D : bouclier émaillé aux couleurs du Cameroun, biseau laiton/or,
+// reflet spéculaire et filet tricolore en base. Version filigrane pour surfaces sombres.
 interface Props {
   class?: string;
   filigrane?: boolean;
 }
 const { class: classe = 'h-11 w-11', filigrane = false } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 9);
-const clipId = `em-${uid}`;
-const clipRef = `url(#${clipId})`;
+const clipId = `em-clip-${uid}`;
+const gradOr = `em-or-${uid}`;
+const gradFace = `em-face-${uid}`;
+const gradVert = `em-vert-${uid}`;
+const gradReflet = `em-reflet-${uid}`;
 const bouclier =
-  'M24 4 L38.5 9.8 V21.2 C38.5 31.2 32.6 38.6 24 43.6 C15.4 38.6 9.5 31.2 9.5 21.2 V9.8 Z';
+  'M24 3.5 L39.2 9.4 V21.5 C39.2 31.8 33.1 39.4 24 44.5 C14.9 39.4 8.8 31.8 8.8 21.5 V9.4 Z';
+const bouclierInterne =
+  'M24 6.2 L36.5 11.1 V21.3 C36.5 30.1 31.3 36.7 24 41.2 C16.7 36.7 11.5 30.1 11.5 21.3 V11.1 Z';
 ---
 
 <svg class={classe} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
   <defs>
     <clipPath id={clipId}>
-      <path d={bouclier} />
+      <path d={bouclierInterne} />
     </clipPath>
+    <linearGradient id={gradOr} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe173" />
+      <stop offset="0.45" stop-color="#f4b400" />
+      <stop offset="1" stop-color="#a87000" />
+    </linearGradient>
+    <linearGradient id={gradFace} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#ebf2ed" />
+    </linearGradient>
+    <linearGradient id={gradVert} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b8c54" />
+      <stop offset="1" stop-color="#03311d" />
+    </linearGradient>
+    <linearGradient id={gradReflet} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.65" />
+      <stop offset="0.48" stop-color="#ffffff" stop-opacity="0.06" />
+      <stop offset="1" stop-color="#000000" stop-opacity="0.06" />
+    </linearGradient>
   </defs>
+
+  {/* Ombre portée douce du blason */}
+  {!filigrane && (
+    <path
+      d={bouclier}
+      fill="#032919"
+      opacity="0.22"
+      transform="translate(0 1.4)"
+    />
+  )}
+
+  {/* Biseau extérieur en laiton/or ou contour filigrane */}
   <path
     d={bouclier}
-    fill={filigrane ? 'rgba(255,255,255,0.07)' : '#ffffff'}
-    stroke={filigrane ? 'rgba(255,255,255,0.25)' : 'var(--color-vert)'}
-    stroke-width="2"
-    stroke-linejoin="round" />
-  <g clip-path={clipRef}>
-    {
-      filigrane ? (
-        <rect x="10" y="33" width="28" height="10" fill="rgba(255,255,255,0.10)" />
-      ) : (
-        <>
-          <rect x="10" y="33" width="28" height="3.4" fill="var(--color-vert)" />
-          <rect x="10" y="36.4" width="28" height="3.4" fill="var(--color-brique)" />
-          <rect x="10" y="39.8" width="28" height="3.4" fill="var(--color-jaune)" />
-        </>
-      )
-    }
+    fill={filigrane ? 'rgba(255,255,255,0.06)' : `url(#${gradOr})`}
+    stroke={filigrane ? 'rgba(255,255,255,0.28)' : '#8c5e00'}
+    stroke-width="0.9"
+    stroke-linejoin="round"
+  />
+
+  {/* Face intérieure émaillée */}
+  <path
+    d={bouclierInterne}
+    fill={filigrane ? 'rgba(255,255,255,0.04)' : `url(#${gradFace})`}
+  />
+
+  {/* Bandeau supérieur émeraude avec étoile d'or */}
+  <g clip-path={`url(#${clipId})`}>
+    {filigrane ? (
+      <>
+        <rect x="8" y="32.5" width="32" height="11" fill="rgba(255,255,255,0.10)" />
+        <polygon points="24,10.5 25.1,13.6 28.4,13.6 25.7,15.5 26.7,18.6 24,16.7 21.3,18.6 22.3,15.5 19.6,13.6 22.9,13.6" fill="rgba(255,255,255,0.22)" />
+      </>
+    ) : (
+      <>
+        <rect x="8" y="5" width="32" height="12.5" fill={`url(#${gradVert})`} />
+        <polygon
+          points="24,8.6 24.95,11.3 27.8,11.3 25.5,12.95 26.35,15.65 24,13.98 21.65,15.65 22.5,12.95 20.2,11.3 23.05,11.3"
+          fill="#ffd13b"
+        />
+        <rect x="8" y="31.5" width="32" height="3.6" fill="#00683c" />
+        <rect x="8" y="35.1" width="32" height="3.6" fill="#c81f32" />
+        <rect x="8" y="38.7" width="32" height="3.8" fill="#f4b400" />
+        <path d="M8 5 L28 5 L18 42 L8 42 Z" fill={`url(#${gradReflet})`} />
+      </>
+    )}
   </g>
+
+  {/* Monogramme central */}
   <text
     x="24"
-    y="26.5"
+    y="27.2"
     text-anchor="middle"
-    style="font-family: var(--font-serif), Georgia, serif; font-size: 8.5px; font-weight: 700; letter-spacing: 0.3px;"
-    fill={filigrane ? 'rgba(255,255,255,0.35)' : 'var(--color-vert-nuit)'}
-    >CMPJR</text
-  >
+    style="font-family: var(--font-display), sans-serif; font-size: 7.9px; font-weight: 900; letter-spacing: 0.4px;"
+    fill={filigrane ? 'rgba(255,255,255,0.45)' : '#032919'}
+  >CMPJR</text>
 </svg>

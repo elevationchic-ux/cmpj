@@ -1,5 +1,6 @@
 ---
-// En-tete : bandeau Republique/Ministere, identite du Centre, navigation principale, bascule de langue.
+// En-tête mobile-first : bandeau officiel compact, navigation fluide sur verre dépoli,
+// tiroir mobile tactile bien structuré et bouton d'action 3D.
 import { getNavigation, estPresent } from '../lib/contenu';
 import { getLang, localizeUrl, t, type Lang } from '../lib/i18n';
 import BasculeLangue from './BasculeLangue.astro';
@@ -16,153 +17,186 @@ const liens = (nav.liens ?? [])
 const decouvrir = liens.filter((l) => (l.groupe ?? 'decouvrir') === 'decouvrir');
 const agir = liens.filter((l) => l.groupe === 'agir');
 
-const republicque = org.tutelle?.republique;
+const republique = org.tutelle?.republique;
 const ministere = org.tutelle?.ministere;
+const sigle = org.tutelle?.sigle;
 const courante = Astro.url.pathname;
 const isActive = (url: string) =>
-  url === '/' ? courante === '/' : courante === url || courante.startsWith(url.replace(/\/$/, ''));
+  url === '/' || url === '/en/'
+    ? courante === url
+    : courante === url || courante.startsWith(url.replace(/\/$/, ''));
 ---
 
-<header class="border-b border-filet bg-white">
-  {/* Bandeau tricolore, marque de l'Etat. */}
-  <div class="h-[3px] bg-[linear-gradient(90deg,var(--color-vert)_0_33.3%,var(--color-brique)_33.3%_66.6%,var(--color-jaune)_66.6%_100%)]" aria-hidden="true"></div>
+<header class="sticky top-0 z-50 border-b border-filet/90 bg-[#fbf9f4]/92 backdrop-blur-xl shadow-[0_6px_24px_-16px_rgb(3,41,25,0.28)]">
+  {/* Liseré tricolore national */}
+  <div class="ruban-cmr h-[4px]" aria-hidden="true"></div>
 
-  {
-    estPresent(republicque) && (
-      <div class="bg-vert text-white">
-        <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-1.5 text-sm">
-          <span class="font-semibold tracking-wide">{republicque}</span>
+  {/* Bandeau République & Ministère */}
+  {estPresent(republique) && (
+    <div class="bg-vert-nuit text-white">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-1.5 text-[11px] sm:text-xs">
+        <div class="flex min-w-0 items-center gap-2.5 truncate">
+          <span class="inline-block h-2 w-2 shrink-0 rounded-full bg-jaune shadow-[0_0_0_2px_rgb(244,180,0,0.3)]" aria-hidden="true"></span>
+          <span class="font-extrabold uppercase tracking-[0.11em]">{republique}</span>
           {estPresent(ministere) && (
-            <span class="opacity-90 hidden sm:inline">
-              <span aria-hidden="true">|</span>
-              <span class="ml-3">{ministere}</span>
+            <span class="hidden truncate text-white/75 md:inline">
+              <span class="mx-1.5 text-white/35" aria-hidden="true">•</span>
+              {ministere}{estPresent(sigle) ? ` (${sigle})` : ''}
             </span>
           )}
         </div>
+        <div class="flex shrink-0 items-center gap-2">
+          <div class="hidden sm:block">
+            <Lisibilite />
+          </div>
+          <BasculeLangue />
+        </div>
       </div>
-    )
-  }
+    </div>
+  )}
 
+  {/* Barre de navigation principale */}
   <div class="mx-auto max-w-6xl px-4">
-    <div class="flex flex-wrap items-center justify-between gap-y-3 py-4">
-      <a href={localizeUrl('/', lang)} class="flex items-center gap-3 no-underline text-inherit" aria-label={t(lang, 'a11y.back_home')}>
-        <Embleme class="h-11 w-11 shrink-0" />
-        <span class="block">
-          <span class="block font-serif text-lg font-bold leading-tight text-vert-nuit">
+    <div class="flex items-center justify-between gap-3 py-2.5 lg:py-3">
+      <a
+        href={localizeUrl('/', lang)}
+        class="group flex min-w-0 items-center gap-2.5 no-underline text-inherit sm:gap-3"
+        aria-label={t(lang, 'a11y.back_home')}
+      >
+        <Embleme class="h-10 w-10 shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3 sm:h-11 sm:w-11" />
+        <span class="min-w-0">
+          <span class="block truncate font-display text-[15px] font-black leading-tight tracking-tight text-vert-nuit sm:text-[17px]">
             {org.denomination_courte ?? 'CMPJ Régional du Littoral'}
           </span>
           {estPresent(org.adresse?.quartier) && (
-            <span class="block text-sm text-gris">
+            <span class="block truncate text-[11px] font-semibold uppercase tracking-[0.09em] text-gris sm:text-xs">
               {org.adresse.quartier}, {org.adresse.ville}
             </span>
           )}
         </span>
       </a>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <Lisibilite />
-        <BasculeLangue />
-        <a href={localizeUrl('/admission/', lang)} class="rounded bg-brique px-4 py-2 text-sm font-semibold text-white no-underline shadow-sm transition hover:bg-vert-nuit hover:shadow">{t(lang, 'header.apply')}</a>
+      {/* Navigation Desktop */}
+      <nav class="hidden lg:block" aria-label={t(lang, 'a11y.main_nav')}>
+        <ul class="flex items-center gap-1 rounded-2xl border border-filet/90 bg-white/85 p-1 shadow-[0_2px_0_rgb(3,41,25,0.05)]">
+          {liens.filter((l) => l.url !== localizeUrl('/admission/', lang)).map((lien) => (
+            <li>
+              <a
+                href={lien.url}
+                aria-current={isActive(lien.url) ? 'page' : undefined}
+                class:list={[
+                  'block whitespace-nowrap rounded-xl px-3.5 py-2 text-[0.9rem] font-bold no-underline transition-all',
+                  isActive(lien.url)
+                    ? 'bg-vert-nuit text-white shadow-[0_2px_0_#021c11]'
+                    : 'text-encre hover:bg-vert-clair hover:text-vert-nuit',
+                ]}
+              >
+                {lien.titre}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Actions droite */}
+      <div class="flex shrink-0 items-center gap-2">
+        <a
+          href={localizeUrl('/admission/', lang)}
+          class="hidden sm:inline-flex btn-3d-brique !min-h-[42px] !rounded-xl !px-4 !py-2 !text-sm"
+        >
+          <span>{t(lang, 'header.apply')}</span>
+          <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10h11M11 5l5 5-5 5" />
+          </svg>
+        </a>
+
         <button
           id="menu-btn"
           type="button"
-          class="inline-flex items-center gap-2 rounded border border-filet px-3 py-2 text-sm font-semibold text-vert lg:hidden"
-          aria-controls="menu-principal"
-          aria-expanded="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+          class="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-filet bg-white px-3 py-2 text-sm font-extrabold text-vert-nuit shadow-[0_2px_0_rgb(3,41,25,0.08)] active:translate-y-[1px] lg:hidden"
+          aria-controls="menu-mobile"
+          aria-expanded="false"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="16" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
           </svg>
-          {t(lang, 'header.menu')}
+          <span>{t(lang, 'header.menu')}</span>
         </button>
       </div>
+    </div>
 
-      <nav id="menu-principal" class="hidden w-full lg:block lg:w-auto" aria-label={t(lang, 'a11y.main_nav')}>
-        {/* Mobile : deux groupes, decouvrir puis agir. */}
-        <div class="flex flex-col gap-1 border-t border-filet py-2 lg:hidden">
-          <p class="px-3 pb-1 pt-2 text-xs font-bold uppercase tracking-wider text-gris">{t(lang, 'header.discover')}</p>
-          <ul class="flex flex-col gap-1">
-            {
-              decouvrir.map((lien) => (
-                <li>
-                  <a
-                    href={lien.url}
-                    aria-current={isActive(lien.url) ? 'page' : undefined}
-                    class:list={[
-                      'block rounded px-3 py-2.5 text-[0.98rem] font-medium no-underline transition-colors',
-                      isActive(lien.url)
-                        ? 'bg-vert-clair text-vert-nuit'
-                        : 'text-encre hover:bg-vert-clair hover:text-vert-nuit',
-                    ]}>
-                    {lien.titre}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-          {agir.length > 0 && (
-            <>
-              <p class="px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wider text-gris">{t(lang, 'header.act')}</p>
-              <ul class="flex flex-col gap-1">
-                {agir.map((lien) => (
-                  <li>
-                    <a
-                      href={lien.url}
-                      aria-current={isActive(lien.url) ? 'page' : undefined}
-                      class:list={[
-                        'block rounded px-3 py-2.5 text-[0.98rem] font-medium no-underline transition-colors',
-                        isActive(lien.url)
-                          ? 'bg-vert-clair text-vert-nuit'
-                          : 'text-encre hover:bg-vert-clair hover:text-vert-nuit',
-                      ]}>
-                      {lien.titre}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
-        {/* Desktop : une ligne. */}
-        <ul class="hidden flex-row gap-1 lg:flex">
-          {
-            liens.map((lien) => (
+    {/* Tiroir Mobile tactile */}
+    <nav id="menu-mobile" class="hidden border-t border-filet pb-5 pt-4 lg:hidden" aria-label={t(lang, 'a11y.main_nav')}>
+      <div class="grid gap-4">
+        <div>
+          <p class="mb-2 px-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gris">
+            {t(lang, 'header.discover')}
+          </p>
+          <ul class="grid grid-cols-2 gap-2">
+            {decouvrir.map((lien) => (
               <li>
                 <a
                   href={lien.url}
                   aria-current={isActive(lien.url) ? 'page' : undefined}
                   class:list={[
-                    'block rounded px-3 py-2.5 text-[0.98rem] font-medium no-underline transition-colors',
+                    'flex min-h-[46px] items-center rounded-xl border px-3.5 py-2.5 text-sm font-bold no-underline transition',
                     isActive(lien.url)
-                      ? 'bg-vert-clair text-vert-nuit'
-                      : 'text-encre hover:bg-vert-clair hover:text-vert-nuit',
-                  ]}>
+                      ? 'border-vert-nuit bg-vert-nuit text-white shadow-[0_3px_0_#021c11]'
+                      : 'border-filet bg-white text-encre shadow-[0_2px_0_rgb(3,41,25,0.05)] hover:border-vert/40 hover:bg-vert-clair',
+                  ]}
+                >
                   {lien.titre}
                 </a>
               </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </div>
+            ))}
+          </ul>
+        </div>
+
+        {agir.length > 0 && (
+          <div>
+            <p class="mb-2 px-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gris">
+              {t(lang, 'header.act')}
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              {agir.map((lien, idx) => (
+                <a
+                  href={lien.url}
+                  class:list={[
+                    idx === 0 ? 'btn-3d-brique !min-h-[48px] !w-full !text-sm' : 'btn-3d-vert !min-h-[48px] !w-full !text-sm',
+                  ]}
+                >
+                  {lien.titre}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="flex items-center justify-between rounded-xl border border-filet bg-fond px-3 py-2 sm:hidden">
+          <span class="text-xs font-bold text-gris">{t(lang, 'a11y.text_size')}</span>
+          <Lisibilite />
+        </div>
+      </div>
+    </nav>
   </div>
 </header>
 
 <script>
   const btn = document.getElementById('menu-btn');
-  const menu = document.getElementById('menu-principal');
+  const menu = document.getElementById('menu-mobile');
   if (btn && menu) {
     btn.addEventListener('click', () => {
       const open = menu.classList.toggle('hidden') === false;
       btn.setAttribute('aria-expanded', String(open));
     });
-    // Ferme le menu au clic sur un lien, utile sur mobile.
     menu.querySelectorAll('a').forEach((a) =>
       a.addEventListener('click', () => {
         menu.classList.add('hidden');
         btn.setAttribute('aria-expanded', 'false');
       })
     );
-    // Échap ferme le menu et rend le focus au bouton, comme dans les menus accessibles.
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
         menu.classList.add('hidden');

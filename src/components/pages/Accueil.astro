@@ -1,13 +1,13 @@
 ---
-// Accueil : identite du Centre, mission, acces rapides, coordonnees si confirmees, dernieres actualites.
-// Composant partage entre les routes / (francais) et /en/ (anglais) : la langue est lue sur l'URL.
+// Accueil : direction artistique « Atelier de Douala & République ».
+// Hero 3D en perspective, carrousel tactile mobile des 7 filières, profondeur physique
+// et identité institutionnelle camerounaise vivante (données réelles FR/EN).
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Embleme from '../Embleme.astro';
 import IconFiliere from '../IconFiliere.astro';
 import IllustrationFiliere from '../IllustrationFiliere.astro';
-import BoutonEcouter from '../BoutonEcouter.astro';
-import { getOrganisation, getSite, estPresent, getActualitesPubliees, getFilieresPubliees, getPartenaires, getGalerie, getTemoignages } from '../../lib/contenu';
+import { getOrganisation, getSite, estPresent, getActualitesPubliees, getFilieresPubliees, getPartenaires } from '../../lib/contenu';
 import { getLang, localizeUrl, t, formatDate, nombreEnLettres, type Lang } from '../../lib/i18n';
 
 const lang: Lang = getLang(Astro.url.pathname);
@@ -22,400 +22,508 @@ const evenements = (await getCollection('evenements', (e) => e.data.publie === t
   .sort((a, b) => a.date.getTime() - b.date.getTime())
   .slice(0, 3);
 
-const temoignages = (await getTemoignages(lang)).slice(0, 3);
-const ministere = org.tutelle?.ministere;
-const aDesPartenaires = partenaires.length > 0;
-
-// Apercu galerie : 4 premieres photos de tous les albums, masque si vide.
-const photos = (await getGalerie(lang))
-  .flatMap((album) => album.media ?? [])
-  .filter((m) => estPresent(m?.url))
-  .slice(0, 4);
-
 const adr = org.adresse ?? {};
 const contacts = org.contacts ?? {};
 const titre = `${org.denomination_courte ?? 'CMPJR Littoral'}, ${adr.ville ?? 'Douala'}`;
 const description = site.description_site;
 
-// Ligne de repere discrete sous le titre hero : nombre de filieres et lieu.
 const lieu = [adr.quartier, adr.ville].filter((p) => estPresent(p)).join(', ');
 const nb = filieres.length;
-const heroMeta =
+const accroche =
   nb > 0
-    ? `${nombreEnLettres(lang, nb)} ${nb > 1 ? t(lang, 'home.acc_plural') : t(lang, 'home.acc_one')}${estPresent(lieu) ? ` · ${lieu}` : ''}`
+    ? `${nombreEnLettres(lang, nb)} ${nb > 1 ? t(lang, 'home.acc_plural') : t(lang, 'home.acc_one')}, ${t(lang, 'home.acc_centre')}${
+        estPresent(lieu) ? `${t(lang, 'home.acc_at')}${lieu}` : ''
+      }.`
     : null;
 
 const chiffres = (site.chiffres_cles ?? []).filter((c) => estPresent(c?.valeur) && estPresent(c?.label));
 
-// Accroche courte sous chaque carte filiere, tiree du resume.
-const resumeCourt = (r: string | null | undefined): string => {
+// Deux métiers mis en vedette dans la pile 3D du hero (depuis les vraies filières publiées)
+const vedette1 = filieres[1] ?? filieres[0] ?? null;
+const vedette2 = filieres[5] ?? filieres[2] ?? null;
+
+const resumeCourt = (r: string | null | undefined, max = 104): string => {
   if (!estPresent(r)) return '';
   const s = String(r);
-  return s.length > 112 ? `${s.slice(0, 112).replace(/\s+\S*$/, '')}…` : s;
+  return s.length > max ? `${s.slice(0, max).replace(/\s+\S*$/, '')}…` : s;
 };
-
-// Badges courts (duree, niveau, nombre de debouches) affiches seulement si confirmes.
-const nbDebouches = (f: (typeof filieres)[number]): string | null => {
-  const n = f.data.debouches?.length ?? 0;
-  return n > 0 ? String(n) : null;
-};
-const badges = (f: (typeof filieres)[number]) =>
-  [
-    { label: t(lang, 'meta.duration'), valeur: f.data.duree },
-    { label: t(lang, 'meta.level'), valeur: f.data.niveau_acces },
-    { label: t(lang, 'meta.outcome'), valeur: nbDebouches(f) },
-  ].filter((m) => estPresent(m.valeur));
-const texteLu = (f: (typeof filieres)[number]): string =>
-  [f.data.titre, f.data.resume, f.data.debouches?.[0]].filter((v) => estPresent(v)).join('. ') + '.';
 ---
 
 <BaseLayout title={titre} description={description}>
-  <section class="motif-kente relative overflow-hidden bg-vert text-white">
-    <Embleme filigrane class="pointer-events-none absolute -right-20 top-1/2 hidden h-[440px] w-[440px] -translate-y-1/2 opacity-60 lg:block" />
-    {/* Outils des metiers en filigrane flottant, purement decoratifs. */}
-    <span class="hero-icone pointer-events-none absolute left-[4%] top-[18%] hidden text-white/15 md:block" style="animation-delay: 0s"><IconFiliere nom="metal" classe="h-14 w-14" /></span>
-    <span class="hero-icone pointer-events-none absolute right-[6%] top-[14%] hidden text-white/15 lg:block" style="animation-delay: 1.2s"><IconFiliere nom="electricite" classe="h-12 w-12" /></span>
-    <span class="hero-icone pointer-events-none absolute bottom-[12%] left-[10%] hidden text-white/15 lg:block" style="animation-delay: 2.1s"><IconFiliere nom="automobile" classe="h-12 w-12" /></span>
-    <span class="hero-icone pointer-events-none absolute bottom-[16%] right-[12%] hidden text-white/15 md:block" style="animation-delay: 0.8s"><IconFiliere nom="maconnerie" classe="h-14 w-14" /></span>
-    <div class="relative mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:py-20">
-      <div>
-        <p class="text-sm font-semibold uppercase tracking-[0.14em] text-white/70">
-          {estPresent(org.categorie) ? org.categorie : t(lang, 'home.centre_default')}
-        </p>
-        <p class="mt-3 max-w-3xl font-serif text-3xl leading-tight font-semibold text-balance sm:text-4xl lg:text-5xl">
-          {t(lang, 'home.hero_title')}
-        </p>
-        {heroMeta && <p class="mt-4 max-w-xl text-base text-white/80">{heroMeta}</p>}
-        <div class="mt-6 h-1 w-24 rounded-full bg-[linear-gradient(90deg,var(--color-brique)_0_50%,var(--color-jaune)_50%_100%)]" aria-hidden="true"></div>
-      </div>
-
-      {
-        /* Encart « En bref » : reperes concrets, pas de slogan. */
-        <aside class="rounded-2xl border border-white/25 bg-white/10 p-5 backdrop-blur-sm" aria-label={t(lang, 'home.brief_title')}>
-          <h2 class="font-serif text-base font-semibold text-white">{t(lang, 'home.brief_title')}</h2>
-          <dl class="mt-3 space-y-3 text-sm">
-            {estPresent(lieu) && (
-              <div>
-                <dt class="font-semibold uppercase tracking-wide text-white/60">{t(lang, 'home.brief_place')}</dt>
-                <dd class="mt-0.5 text-white/90">{lieu}</dd>
-              </div>
-            )}
-            {estPresent(org.tutelle?.ministere) && (
-              <div>
-                <dt class="font-semibold uppercase tracking-wide text-white/60">{t(lang, 'home.tutelle')}</dt>
-                <dd class="mt-0.5 text-white/90">{org.tutelle.ministere}{estPresent(org.tutelle?.sigle) ? ` (${org.tutelle.sigle})` : ''}</dd>
-              </div>
-            )}
-            <div>
-              <dt class="font-semibold uppercase tracking-wide text-white/60">{t(lang, 'home.brief_admissions')}</dt>
-              <dd class="mt-0.5 text-white/90">
-                <a href={localizeUrl('/admission/', lang)} class="font-semibold text-white underline decoration-white/50 underline-offset-2 hover:decoration-white">{t(lang, 'home.brief_admissions_open')}</a>
-              </dd>
-            </div>
-            <div>
-              <dt class="font-semibold uppercase tracking-wide text-white/60">{t(lang, 'home.brief_secretariat')}</dt>
-              <dd class="mt-0.5 text-white/90">
-                <a href={localizeUrl('/contact/', lang)} class="font-semibold text-white underline decoration-white/50 underline-offset-2 hover:decoration-white">{t(lang, 'home.brief_contact_link')}</a>
-              </dd>
-            </div>
-          </dl>
-        </aside>
-      }
+  {/* ========================================================================
+      HERO 3D ATELIER — Immersif, lumineux et immédiatement lisible sur mobile
+      ======================================================================== */}
+  <section class="surface-atelier grain-surface motif-kente relative overflow-hidden text-white">
+    {/* Grille perspective 3D au sol */}
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-56 overflow-hidden opacity-60" aria-hidden="true">
+      <div class="grille-3d mx-auto h-full w-[140%] -ml-[20%]"></div>
     </div>
-  </section>
 
-  {
-    // Partenaires : grille statique sobre, deux niveaux (tutelle puis appuis).
-    // Chaque partenaire affiche son domaine d'appui (champ « role » des donnees).
-    (estPresent(ministere) || aDesPartenaires) && (
-      <section class="border-b border-filet bg-fond" aria-label={t(lang, 'home.partners_label')}>
-        <div class="mx-auto max-w-6xl px-4 py-6">
-          {estPresent(ministere) && (
-            <div class="mb-4">
-              <h2 class="text-xs font-bold uppercase tracking-wider text-gris">{t(lang, 'home.partners_tutelle')}</h2>
-              <ul class="mt-2">
-                <li class="inline-flex items-center gap-2 rounded-full border border-filet bg-white px-4 py-2">
-                  <span class="h-2 w-2 rounded-full bg-vert" aria-hidden="true"></span>
-                  {estPresent(org.tutelle?.sigle) ? (
-                    <span class="font-serif font-semibold text-vert-nuit">{org.tutelle?.sigle} — {ministere}</span>
-                  ) : (
-                    <span class="font-serif font-semibold text-vert-nuit">{ministere}</span>
-                  )}
-                </li>
-              </ul>
-            </div>
-          )}
-          {aDesPartenaires && (
-            <div>
-              <h2 class="text-xs font-bold uppercase tracking-wider text-gris">{t(lang, 'home.partners_support')}</h2>
-              <ul class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                {partenaires.map((p) => (
-                  <li class="rounded-xl border border-filet bg-white px-4 py-3">
-                    {estPresent(p.url) ? (
-                      <a href={String(p.url)} rel="noopener noreferrer" target="_blank" class="font-serif font-semibold text-vert-nuit no-underline transition hover:text-vert hover:underline">{p.nom}<span class="sr-only">{t(lang, 'a11y.new_tab')}</span></a>
-                    ) : (
-                      <span class="font-serif font-semibold text-vert-nuit">{p.nom}</span>
-                    )}
-                    {estPresent(p.role) && <p class="mt-0.5 text-xs text-gris">{p.role}</p>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      </section>
-    )
-  }
+    {/* Anneau orbital discret */}
+    <div class="pointer-events-none absolute -right-40 -top-40 hidden h-[520px] w-[520px] rounded-full border border-jaune/12 lg:block anim-orbite" aria-hidden="true">
+      <span class="absolute left-12 top-16 h-3 w-3 rounded-full bg-jaune shadow-[0_0_20px_#f4b400]"></span>
+    </div>
 
-  <section class="border-b border-filet bg-white">
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-[1.4fr_1fr] lg:py-16">
+    <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.18fr_0.95fr] lg:gap-12 lg:pb-20 lg:pt-16">
+      {/* Colonne texte + CTA */}
       <div>
-        {!heroMeta && <p class="text-sm font-semibold uppercase tracking-wide text-vert">{estPresent(org.categorie) ? org.categorie : t(lang, 'home.centre_default')}</p>}
-        <h1 class="mt-2 text-vert-nuit">{org.denomination_officielle}</h1>
-        {estPresent(site.mission) && (
-          <p id="accueil-mission" class="mt-4 max-w-xl text-lg leading-relaxed text-encre/85">{site.mission}</p>
-        )}
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-jaune-vif backdrop-blur-md sm:text-xs">
+          <span class="h-2 w-2 rounded-full bg-jaune shadow-[0_0_10px_#ffd13b]" aria-hidden="true"></span>
+          <span>{estPresent(org.categorie) ? org.categorie : t(lang, 'home.centre_default')}</span>
+        </div>
 
-        <div class="mt-6 flex flex-wrap items-center gap-2">
-          <a href={localizeUrl('/formations/', lang)} class="rounded bg-brique px-4 py-2.5 font-semibold text-white no-underline shadow-sm transition hover:bg-vert-nuit hover:shadow">{t(lang, 'home.cta_trades')}</a>
-          <a href={localizeUrl('/admission/', lang)} class="rounded border border-vert px-4 py-2.5 font-semibold text-vert no-underline transition hover:bg-vert-clair">{t(lang, 'home.cta_apply')}</a>
-          <a href={localizeUrl('/contact/', lang)} class="rounded border border-filet px-4 py-2.5 font-semibold text-encre no-underline transition hover:border-vert/50 hover:bg-vert-clair">{t(lang, 'home.cta_contact')}</a>
-          {estPresent(site.mission) && <BoutonEcouter cible="#accueil-mission" texte={`${org.denomination_officielle ?? ''}. ${site.mission}`} />}
+        <h1 class="mt-5 font-display text-[clamp(2.15rem,1.4rem+3.4vw,3.65rem)] font-black leading-[1.06] tracking-[-0.03em] text-white">
+          {accroche ?? org.denomination_officielle}
+        </h1>
+
+        <p class="mt-3 max-w-xl font-serif text-base font-medium leading-relaxed text-white/85 sm:text-lg">
+          {estPresent(site.mission) ? site.mission : org.denomination_officielle}
+        </p>
+
+        {/* Boutons 3D tactiles (pleine largeur agréable sur petit mobile) */}
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={localizeUrl('/formations/', lang)} class="btn-3d-or w-full sm:w-auto">
+            <span>{t(lang, 'home.cta_trades')}</span>
+            <svg viewBox="0 0 20 20" class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10h11M11 5l5 5-5 5" />
+            </svg>
+          </a>
+          <a href={localizeUrl('/admission/', lang)} class="btn-3d-brique w-full sm:w-auto">
+            <span>{t(lang, 'home.cta_apply')}</span>
+          </a>
+          <a href={localizeUrl('/contact/', lang)} class="btn-3d-verre hidden sm:inline-flex">
+            {t(lang, 'home.cta_contact')}
+          </a>
+        </div>
+
+        {/* Repères rapides compacts (lieu + tutelle) */}
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-5 text-xs font-bold text-white/80 sm:text-sm">
+          {estPresent(lieu) && (
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-jaune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" />
+                <circle cx="12" cy="10" r="2.6" />
+              </svg>
+              {lieu}
+            </span>
+          )}
+          {estPresent(org.tutelle?.sigle) && (
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-jaune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18M5 21V10m14 11V10M3 10l9-6.5L21 10" />
+              </svg>
+              {org.tutelle?.sigle}
+            </span>
+          )}
+          {nb > 0 && (
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-2 w-2 rounded-full bg-brique" aria-hidden="true"></span>
+              {nb} {nb > 1 ? t(lang, 'home.acc_plural') : t(lang, 'home.acc_one')}
+            </span>
+          )}
         </div>
       </div>
 
-      <aside data-revele class="rounded-2xl border border-filet bg-white p-6 shadow-sm">
-        <h2 class="font-serif text-base font-semibold text-vert-nuit">{t(lang, 'home.practical')}</h2>
-        <dl class="mt-4 space-y-4 text-sm">
-          {estPresent(adr.quartier) && (
-            <div class="flex gap-3">
-              <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-              <div><dt class="font-semibold text-encre">{t(lang, 'home.address')}</dt>
-              <dd class="text-encre/80">{[adr.rue, adr.repere, adr.quartier, adr.ville].filter((p) => estPresent(p)).join(', ')}</dd></div>
-            </div>
-          )}
-          {estPresent(org.horaires) && (
-            <div class="flex gap-3">
-              <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
-              <div><dt class="font-semibold text-encre">{t(lang, 'home.hours')}</dt><dd class="text-encre/80">{org.horaires}</dd></div>
-            </div>
-          )}
-          {estPresent(contacts.telephones) && (
-            <div class="flex gap-3">
-              <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5-2.5 1.5a12.5 12.5 0 0 0 5.5 5.5l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg>
-              <div><dt class="font-semibold text-encre">{t(lang, 'home.phone')}</dt>
-              <dd class="text-encre/80">
-                {contacts.telephones?.map((tel: string, i: number) => (
-                  <>{i > 0 && <span>, </span>}<a class="no-underline hover:underline" href={`tel:${tel.replace(/[^+0-9]/g, '')}`}>{tel}</a></>
-                ))}
-              </dd></div>
-            </div>
-          )}
-          {estPresent(org.tutelle?.ministere) && (
-            <div class="flex gap-3">
-              <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10m14 11V10M3 10l9-6.5L21 10M9.5 21v-5.5h5V21"/></svg>
-              <div><dt class="font-semibold text-encre">{t(lang, 'home.tutelle')}</dt>
-              <dd class="text-encre/80">{org.tutelle?.ministere}{estPresent(org.tutelle?.sigle) ? ` (${org.tutelle?.sigle})` : ''}</dd></div>
-            </div>
-          )}
-        </dl>
-        {!estPresent(adr.quartier) && !estPresent(org.horaires) && !estPresent(contacts.telephones) && (
-          <p class="mt-2 text-sm text-encre/80">{t(lang, 'home.contact_here_1')}<a class="hover:underline" href={localizeUrl('/contact/', lang)}>{t(lang, 'home.contact_here_2')}</a>.</p>
-        )}
-      </aside>
-    </div>
-  </section>
-
-  {
-    chiffres.length > 0 && (
-      <section class="border-b border-filet bg-white">
-        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-8 text-center sm:grid-cols-3">
-          {chiffres.map((c) => (
-            <div>
-              <p class="font-serif text-3xl font-bold text-vert">{c.valeur}</p>
-              <p class="mt-1 text-sm uppercase tracking-wide text-gris">{c.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-    )
-  }
-
-  {
-    filieres.length > 0 && (
-      <section class="section-titre bg-fond">
-        <div class="mx-auto max-w-6xl px-4 py-10">
-          <div class="flex items-baseline justify-between gap-4">
-            <h2>{t(lang, 'home.choose_title')}</h2>
-            <a class="text-sm font-semibold no-underline hover:underline" href={localizeUrl('/formations/', lang)}>{t(lang, 'home.all_trades')}</a>
-          </div>
-          <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filieres.map((f, i) => (
-              <li data-revele style={`transition-delay: ${(i % 3) * 90}ms`} class="group flex flex-col overflow-hidden rounded-2xl border border-filet bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-vert/40 hover:shadow-lg">
-                <a href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)} class="block no-underline">
-                  <div class="aspect-[16/10] w-full overflow-hidden border-b border-filet bg-vert-clair">
-                    {estPresent(f.data.photo) ? (
-                      <img src={String(f.data.photo)} alt={estPresent(f.data.photo_legende) ? String(f.data.photo_legende) : f.data.titre} class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.04]" loading="lazy" decoding="async" width="640" height="400" />
-                    ) : estPresent(f.data.icone) ? (
-                      <IllustrationFiliere nom={String(f.data.icone)} classe="h-full w-full transition duration-300 group-hover:scale-[1.04]" />
-                    ) : (
-                      <div class="grid h-full place-items-center text-vert"><IconFiliere nom="" classe="h-10 w-10" /></div>
-                    )}
-                  </div>
-                  <div class="p-4 pb-2">
-                    <h3 class="font-serif text-lg font-semibold text-vert-nuit group-hover:underline">{f.data.titre}</h3>
-                    {estPresent(f.data.resume) && <p class="mt-1 text-sm leading-relaxed text-encre/75">{resumeCourt(f.data.resume)}</p>}
-                    {badges(f).length > 0 && (
-                      <ul class="mt-3 flex flex-wrap gap-1.5">
-                        {badges(f).map((m) => (
-                          <li class="rounded-full bg-vert-clair px-2.5 py-0.5 text-xs font-medium text-vert-nuit">
-                            <span class="text-gris">{m.label} :</span> {String(m.valeur)}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </a>
-                <div class="mt-auto flex items-center justify-between gap-2 px-4 pb-4 pt-2">
-                  <a href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)} class="inline-flex items-center gap-1 text-sm font-semibold text-brique no-underline hover:underline">
-                    {t(lang, 'home.discover_trade')}
-                    <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
-                  </a>
-                  <BoutonEcouter texte={texteLu(f)} />
+      {/* Colonne 3D Interactive Stack (visible dès tablette/mobile en version épurée) */}
+      <div class="scene-3d relative mx-auto w-full max-w-md lg:max-w-none">
+        {vedette1 && (
+          <div
+            data-tilt="8"
+            class="carte-3d relative z-10 overflow-hidden rounded-[26px] border border-white/25 bg-[#062819]/90 p-2.5 shadow-[0_32px_64px_-20px_rgba(0,0,0,0.68),0_1px_0_rgba(255,255,255,0.22)_inset] backdrop-blur-md"
+          >
+            <a href={localizeUrl(`/formations/${vedette1.data.slug ?? vedette1.id}/`, lang)} class="block no-underline">
+              <div class="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-white/15">
+                {estPresent(vedette1.data.photo) ? (
+                  <img
+                    src={String(vedette1.data.photo)}
+                    alt={estPresent(vedette1.data.photo_legende) ? String(vedette1.data.photo_legende) : vedette1.data.titre}
+                    class="h-full w-full object-cover"
+                    loading="eager"
+                    width="640"
+                    height="400"
+                  />
+                ) : (
+                  <IllustrationFiliere nom={String(vedette1.data.icone ?? 'electricite')} classe="h-full w-full" />
+                )}
+                <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-vert-nuit/85 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-jaune backdrop-blur-sm border border-white/15">
+                  <span class="h-1.5 w-1.5 rounded-full bg-jaune" aria-hidden="true"></span>
+                  {lang === 'en' ? 'Workshop' : 'Atelier'}
+                </span>
+              </div>
+              <div class="flex items-center justify-between gap-3 px-2.5 pb-2 pt-3.5 text-white">
+                <div class="min-w-0">
+                  <p class="truncate font-display text-lg font-black leading-tight text-white">{vedette1.data.titre}</p>
+                  <p class="mt-0.5 truncate text-xs text-white/70">{resumeCourt(vedette1.data.resume, 56)}</p>
                 </div>
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-jaune text-vert-nuit shadow-[0_3px_0_#b57c00]">
+                  <svg viewBox="0 0 20 20" class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 10h11M11 5l5 5-5 5" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        )}
+
+        {/* Badge flottant 3D — Nombre réel de filières */}
+        {nb > 0 && (
+          <div class="anim-flotte pointer-events-none absolute -left-2 -top-4 z-20 hidden rounded-2xl border border-jaune/50 bg-vert-nuit/95 px-4 py-2.5 shadow-[0_18px_32px_-12px_rgba(0,0,0,0.65)] backdrop-blur-md sm:flex sm:items-center sm:gap-3 lg:-left-7">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-jaune font-display text-lg font-black text-vert-nuit shadow-[0_3px_0_#b57c00]">
+              0{nb}
+            </span>
+            <span class="leading-tight">
+              <span class="block text-xs font-extrabold uppercase tracking-wider text-jaune">{lang === 'en' ? 'Active trades' : 'Métiers ouverts'}</span>
+              <span class="block text-[11px] text-white/75">{adr.ville ?? 'Douala'}</span>
+            </span>
+          </div>
+        )}
+
+        {/* Seconde mini-carte en profondeur */}
+        {vedette2 && (
+          <a
+            href={localizeUrl(`/formations/${vedette2.data.slug ?? vedette2.id}/`, lang)}
+            class="anim-flotte-inv absolute -bottom-6 -right-2 z-20 hidden w-56 items-center gap-3 rounded-2xl border border-white/25 bg-[#0a3622]/95 p-2.5 text-white no-underline shadow-[0_22px_38px_-14px_rgba(0,0,0,0.7)] backdrop-blur-md transition hover:scale-105 sm:flex lg:-right-6"
+          >
+            <div class="h-12 w-14 shrink-0 overflow-hidden rounded-xl border border-white/15">
+              <IllustrationFiliere nom={String(vedette2.data.icone ?? 'graphique')} classe="h-full w-full" />
+            </div>
+            <div class="min-w-0">
+              <p class="truncate font-display text-sm font-black text-white">{vedette2.data.titre}</p>
+              <p class="text-[11px] font-bold text-jaune">{t(lang, 'home.discover_trade')} →</p>
+            </div>
+          </a>
+        )}
+      </div>
+    </div>
+
+    {/* Ruban tricolore en bas du hero */}
+    <div class="ruban-cmr relative z-10 h-[5px]" aria-hidden="true"></div>
+  </section>
+
+  {/* ========================================================================
+      BANDEAU PARTENAIRES
+      ======================================================================== */}
+  {partenaires.length > 0 && (
+    <div class="defilement border-b border-filet bg-white py-3.5 shadow-[0_4px_14px_-10px_rgba(3,41,25,0.12)]" aria-label={t(lang, 'home.partners_label')}>
+      <p class="sr-only">{t(lang, 'home.partners_label')}</p>
+      <div class="defilement-piste">
+        {[0, 1].map((copie) => (
+          <ul class:list={['flex shrink-0 items-center gap-10 pr-10', copie === 1 && 'aria-hidden']} aria-hidden={copie === 1 ? 'true' : undefined}>
+            {partenaires.map((p) => (
+              <li class="flex items-center gap-3">
+                <span class="h-2 w-2 rotate-45 bg-jaune shadow-[0_0_0_2px_rgba(244,180,0,0.22)]" aria-hidden="true"></span>
+                {estPresent(p.url) ? (
+                  <a href={String(p.url)} rel="noopener noreferrer" target="_blank" class="font-display text-sm font-extrabold uppercase tracking-[0.12em] text-vert-nuit/75 no-underline transition hover:text-brique sm:text-base">{p.nom}</a>
+                ) : (
+                  <span class="font-display text-sm font-extrabold uppercase tracking-[0.12em] text-vert-nuit/75 sm:text-base">{p.nom}</span>
+                )}
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-    )
-  }
-
-  <section class="section-titre border-t border-filet bg-fond">
-    <div class="mx-auto max-w-6xl px-4 py-10">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2>{t(lang, 'home.steps_title')}</h2>
-        <BoutonEcouter cible="#etapes-inscription" />
+        ))}
       </div>
-      <ol id="etapes-inscription" class="mt-5 grid gap-6 sm:grid-cols-3">
-        <li data-revele style="transition-delay: 0ms">
-          <span class="grid h-8 w-8 place-items-center rounded-full bg-vert font-serif text-sm font-bold text-white" aria-hidden="true">1</span>
-          <h3 class="mt-2 font-serif text-base font-semibold text-vert-nuit">{t(lang, 'home.step1_h')}</h3>
-          <p class="mt-1 text-sm text-encre/80"><a class="font-semibold no-underline hover:underline" href={localizeUrl('/formations/', lang)}>{t(lang, 'home.step1_1')}</a>{t(lang, 'home.step1_2')}</p>
+    </div>
+  )}
+
+  {/* ========================================================================
+      MÉTIERS / FILIÈRES — Swipe Deck mobile + Grille 3D Tilt desktop
+      ======================================================================== */}
+  {filieres.length > 0 && (
+    <section class="motif-ndop relative py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="section-kicker">{t(lang, 'home.choose_title')}</p>
+            <h2 class="mt-2 font-display text-[clamp(1.65rem,1.25rem+1.8vw,2.6rem)] font-black tracking-[-0.025em] text-vert-nuit">
+              {lang === 'en' ? 'Seven hands-on workshops built for your future' : 'Sept ateliers concrets pour bâtir ton métier'}
+            </h2>
+          </div>
+          <div class="flex items-center justify-between gap-3 sm:justify-end">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-filet bg-white px-3 py-1 text-xs font-bold text-gris sm:hidden">
+              <svg class="h-3.5 w-3.5 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+              {lang === 'en' ? 'Swipe' : 'Glisser'}
+            </span>
+            <a class="inline-flex items-center gap-1.5 rounded-xl border border-vert/25 bg-white px-3.5 py-2 text-sm font-extrabold text-vert no-underline shadow-[0_2px_0_rgb(3,41,25,0.06)] transition hover:border-vert hover:bg-vert-clair" href={localizeUrl('/formations/', lang)}>
+              {t(lang, 'home.all_trades')}
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Conteneur pleine largeur sur mobile pour un vrai carrousel bord-à-bord */}
+      <div class="scene-3d mx-auto mt-7 max-w-6xl sm:px-4">
+        <ul class="rail-mobile">
+          {filieres.map((f, i) => (
+            <li data-revele style={`transition-delay: ${(i % 3) * 70}ms`}>
+              <a
+                href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)}
+                data-tilt="6"
+                class="carte-3d group flex h-full flex-col overflow-hidden rounded-[22px] border border-filet bg-white no-underline"
+              >
+                <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-filet bg-[#062819]">
+                  {estPresent(f.data.photo) ? (
+                    <img
+                      src={String(f.data.photo)}
+                      alt={estPresent(f.data.photo_legende) ? String(f.data.photo_legende) : f.data.titre}
+                      class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
+                      width="640"
+                      height="400"
+                    />
+                  ) : estPresent(f.data.icone) ? (
+                    <IllustrationFiliere nom={String(f.data.icone)} classe="h-full w-full transition duration-500 group-hover:scale-105" />
+                  ) : (
+                    <div class="grid h-full place-items-center text-white"><IconFiliere nom="" classe="h-10 w-10" /></div>
+                  )}
+                  <span class="absolute left-3 top-3 inline-flex h-8 min-w-[2rem] items-center justify-center rounded-lg border border-white/25 bg-vert-nuit/80 px-2 font-display text-xs font-black text-jaune backdrop-blur-sm">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <div class="flex flex-1 flex-col p-4 sm:p-5">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-display text-xl font-black leading-snug text-vert-nuit transition group-hover:text-vert">
+                      {f.data.titre}
+                    </h3>
+                    {estPresent(f.data.icone) && (
+                      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-vert-clair text-vert">
+                        <IconFiliere nom={String(f.data.icone)} classe="h-4.5 w-4.5" />
+                      </span>
+                    )}
+                  </div>
+                  {estPresent(f.data.resume) && (
+                    <p class="mt-2 flex-1 text-sm leading-relaxed text-encre/75">{resumeCourt(f.data.resume, 108)}</p>
+                  )}
+                  <div class="mt-4 flex items-center justify-between border-t border-filet/80 pt-3">
+                    <span class="text-sm font-extrabold text-brique">{t(lang, 'home.discover_trade')}</span>
+                    <span class="grid h-8 w-8 place-items-center rounded-lg bg-brique-clair text-brique transition group-hover:translate-x-0.5 group-hover:bg-brique group-hover:text-white">
+                      <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 10h11M11 5l5 5-5 5" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {/* ========================================================================
+      PARCOURS EN 3 ÉTAPES — Cartes tactiles avec numéros 3D extrudés
+      ======================================================================== */}
+  <section class="border-y border-filet bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="max-w-2xl">
+        <p class="section-kicker">{t(lang, 'home.steps_title')}</p>
+        <h2 class="mt-2 font-display text-[clamp(1.6rem,1.2rem+1.6vw,2.35rem)] font-black text-vert-nuit">
+          {lang === 'en' ? 'Start in three simple steps' : 'Rejoins le Centre en 3 étapes simples'}
+        </h2>
+      </div>
+
+      <ol class="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-6">
+        <li data-revele style="transition-delay: 0ms" class="carte-vive relative overflow-hidden p-5 sm:p-6">
+          <div class="h-1 w-14 rounded-full bg-vert" aria-hidden="true"></div>
+          <span class="mt-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-vert font-display text-xl font-black text-white shadow-[0_4px_0_#022114]">1</span>
+          <h3 class="mt-4 font-display text-lg font-black text-vert-nuit">{t(lang, 'home.step1_h')}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-encre/80">
+            <a class="font-bold text-vert no-underline hover:underline" href={localizeUrl('/formations/', lang)}>{t(lang, 'home.step1_1')}</a>{t(lang, 'home.step1_2')}
+          </p>
         </li>
-        <li data-revele style="transition-delay: 120ms">
-          <span class="grid h-8 w-8 place-items-center rounded-full bg-vert font-serif text-sm font-bold text-white" aria-hidden="true">2</span>
-          <h3 class="mt-2 font-serif text-base font-semibold text-vert-nuit">{t(lang, 'home.step2_h')}</h3>
-          <p class="mt-1 text-sm text-encre/80"><a class="font-semibold no-underline hover:underline" href={localizeUrl('/admission/', lang)}>{t(lang, 'home.step2_1')}</a>{t(lang, 'home.step2_2')}</p>
+
+        <li data-revele style="transition-delay: 100ms" class="carte-vive relative overflow-hidden p-5 sm:p-6">
+          <div class="h-1 w-14 rounded-full bg-brique" aria-hidden="true"></div>
+          <span class="mt-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brique font-display text-xl font-black text-white shadow-[0_4px_0_#7e101c]">2</span>
+          <h3 class="mt-4 font-display text-lg font-black text-vert-nuit">{t(lang, 'home.step2_h')}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-encre/80">
+            <a class="font-bold text-brique no-underline hover:underline" href={localizeUrl('/admission/', lang)}>{t(lang, 'home.step2_1')}</a>{t(lang, 'home.step2_2')}
+          </p>
         </li>
-        <li data-revele style="transition-delay: 240ms">
-          <span class="grid h-8 w-8 place-items-center rounded-full bg-vert font-serif text-sm font-bold text-white" aria-hidden="true">3</span>
-          <h3 class="mt-2 font-serif text-base font-semibold text-vert-nuit">{t(lang, 'home.step3_h')}</h3>
-          <p class="mt-1 text-sm text-encre/80">{t(lang, 'home.step3_1')}<a class="font-semibold no-underline hover:underline" href={localizeUrl('/contact/', lang)}>{t(lang, 'home.step3_link')}</a>{t(lang, 'home.step3_2')}</p>
+
+        <li data-revele style="transition-delay: 200ms" class="carte-vive relative overflow-hidden p-5 sm:p-6">
+          <div class="h-1 w-14 rounded-full bg-jaune" aria-hidden="true"></div>
+          <span class="mt-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-jaune font-display text-xl font-black text-vert-nuit shadow-[0_4px_0_#b57c00]">3</span>
+          <h3 class="mt-4 font-display text-lg font-black text-vert-nuit">{t(lang, 'home.step3_h')}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-encre/80">
+            {t(lang, 'home.step3_1')}<a class="font-bold text-vert no-underline hover:underline" href={localizeUrl('/contact/', lang)}>{t(lang, 'home.step3_link')}</a>{t(lang, 'home.step3_2')}
+          </p>
         </li>
       </ol>
     </div>
   </section>
 
-  {
-    evenements.length > 0 && (
-      <section class="section-titre border-t border-filet bg-fond">
-        <div class="mx-auto max-w-6xl px-4 py-10">
-          <div class="flex items-baseline justify-between gap-4">
-            <h2>{t(lang, 'home.events_title')}</h2>
-            <a class="text-sm font-semibold no-underline hover:underline" href={localizeUrl('/actualites/', lang)}>{t(lang, 'home.events_link')}</a>
+  {/* ========================================================================
+      IDENTITÉ OFFICIELLE & REPÈRES PRATIQUES (Bento asymétrique)
+      ======================================================================== */}
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 lg:grid-cols-[1.25fr_0.95fr]">
+      <div data-revele class="carte-vive flex flex-col justify-between p-6 sm:p-8">
+        <div>
+          <p class="section-kicker">{lang === 'en' ? 'Official Centre' : 'Institution publique'}</p>
+          <h2 class="mt-2 font-display text-2xl font-black text-vert-nuit sm:text-3xl">
+            {org.denomination_officielle}
+          </h2>
+          {estPresent(site.mission) && (
+            <p class="mt-3 max-w-xl font-serif text-base leading-relaxed text-encre/85 sm:text-lg">{site.mission}</p>
+          )}
+        </div>
+
+        {chiffres.length > 0 && (
+          <div class="mt-6 grid grid-cols-1 gap-4 border-t border-filet pt-6 sm:grid-cols-3">
+            {chiffres.map((c) => (
+              <div class="rounded-2xl bg-fond p-4 text-center">
+                <p class="font-display text-3xl font-black text-vert">{c.valeur}</p>
+                <p class="mt-1 text-xs font-bold uppercase tracking-wide text-gris">{c.label}</p>
+              </div>
+            ))}
           </div>
-          <ul class="mt-4 divide-y divide-filet">
-            {evenements.map(({ e, date }) => (
-              <li class="flex flex-wrap gap-x-4 gap-y-1 py-3">
-                <time class="font-semibold text-vert">{formatDate(date, lang)}</time>
+        )}
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={localizeUrl('/le-centre/', lang)} class="btn-3d-vert !min-h-[44px] !px-4 !text-sm">
+            {lang === 'en' ? 'About the Centre' : 'Découvrir le Centre'}
+          </a>
+          <a href={localizeUrl('/programmes/', lang)} class="inline-flex min-h-[44px] items-center rounded-xl border border-filet bg-fond px-4 text-sm font-extrabold text-encre no-underline transition hover:border-vert hover:bg-vert-clair">
+            {lang === 'en' ? 'Programmes' : 'Programmes'}
+          </a>
+        </div>
+      </div>
+
+      <aside data-revele style="transition-delay: 110ms" class="carte-vive relative overflow-hidden bg-vert-nuit p-6 text-white sm:p-8 !border-vert-profond">
+        <Embleme filigrane class="pointer-events-none absolute -bottom-10 -right-10 h-44 w-44 opacity-25" />
+        <div class="relative z-10">
+          <p class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-jaune">
+            <span class="h-2 w-2 rounded-full bg-jaune" aria-hidden="true"></span>
+            {t(lang, 'home.practical')}
+          </p>
+          <dl class="mt-5 space-y-4 text-sm">
+            {estPresent(adr.quartier) && (
+              <div class="flex gap-3">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-jaune">
+                  <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                </span>
                 <div>
-                  <p class="font-medium">{e.data.titre}</p>
-                  {estPresent(e.data.lieu) && <p class="text-sm text-gris">{e.data.lieu}{estPresent(e.data.heure) ? `, ${e.data.heure}` : ''}</p>}
+                  <dt class="text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'home.address')}</dt>
+                  <dd class="mt-0.5 font-semibold text-white">{[adr.rue, adr.repere, adr.quartier, adr.ville].filter((p) => estPresent(p)).join(', ')}</dd>
                 </div>
-              </li>
-            ))}
-          </ul>
+              </div>
+            )}
+            {estPresent(org.horaires) && (
+              <div class="flex gap-3">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-jaune">
+                  <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+                </span>
+                <div>
+                  <dt class="text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'home.hours')}</dt>
+                  <dd class="mt-0.5 font-semibold text-white">{org.horaires}</dd>
+                </div>
+              </div>
+            )}
+            {estPresent(contacts.telephones) && (
+              <div class="flex gap-3">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-jaune">
+                  <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5-2.5 1.5a12.5 12.5 0 0 0 5.5 5.5l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg>
+                </span>
+                <div>
+                  <dt class="text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'home.phone')}</dt>
+                  <dd class="mt-0.5 font-semibold text-white">
+                    {contacts.telephones?.map((tel: string, i: number) => (
+                      <>{i > 0 && <span>, </span>}<a class="text-white no-underline hover:text-jaune hover:underline" href={`tel:${tel.replace(/[^+0-9]/g, '')}`}>{tel}</a></>
+                    ))}
+                  </dd>
+                </div>
+              </div>
+            )}
+            {estPresent(org.tutelle?.ministere) && (
+              <div class="flex gap-3">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-jaune">
+                  <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10m14 11V10M3 10l9-6.5L21 10M9.5 21v-5.5h5V21"/></svg>
+                </span>
+                <div>
+                  <dt class="text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'home.tutelle')}</dt>
+                  <dd class="mt-0.5 font-semibold text-white">{org.tutelle?.ministere}{estPresent(org.tutelle?.sigle) ? ` (${org.tutelle?.sigle})` : ''}</dd>
+                </div>
+              </div>
+            )}
+          </dl>
+          <a href={localizeUrl('/contact/', lang)} class="btn-3d-or mt-6 !min-h-[44px] w-full !text-sm">
+            {t(lang, 'home.cta_contact')}
+          </a>
         </div>
-      </section>
-    )
-  }
+      </aside>
+    </div>
+  </section>
 
-  {
-    actualites.length > 0 && (
-      <section class="section-titre border-t border-filet bg-white">
-        <div class="mx-auto max-w-6xl px-4 py-10">
-          <div class="flex items-baseline justify-between gap-4">
-            <h2>{t(lang, 'home.news_title')}</h2>
-            <a class="text-sm font-semibold no-underline hover:underline" href={localizeUrl('/actualites/', lang)}>{t(lang, 'home.all_news')}</a>
-          </div>
-          <ul class="mt-4 divide-y divide-filet">
-            {actualites.map((a) => (
-              <li data-revele class="py-4">
-                <a href={localizeUrl(`/actualites/${a.id}/`, lang)} class="group block rounded-lg px-2 py-1 no-underline transition-colors hover:bg-vert-clair/60">
-                  <time class="text-sm text-gris">{formatDate(a.data.date, lang)}</time>
-                  <h3 class="mt-0.5 text-lg font-serif text-vert-nuit group-hover:underline">{a.data.titre}</h3>
-                  {estPresent(a.data.resume) && <p class="mt-1 text-encre/80">{a.data.resume}</p>}
-                </a>
-              </li>
-            ))}
-          </ul>
+  {/* ========================================================================
+      ÉVÉNEMENTS & ACTUALITÉS (affichés automatiquement quand fournis)
+      ======================================================================== */}
+  {evenements.length > 0 && (
+    <section class="border-t border-filet bg-white py-12">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="section-kicker">{t(lang, 'home.events_title')}</h2>
+          <a class="text-sm font-extrabold no-underline hover:underline" href={localizeUrl('/actualites/', lang)}>{t(lang, 'home.events_link')} →</a>
         </div>
-      </section>
-    )
-  }
+        <ul class="mt-5 grid gap-4 sm:grid-cols-3">
+          {evenements.map(({ e, date }) => (
+            <li class="carte-vive p-5">
+              <time class="inline-block rounded-lg bg-vert-clair px-2.5 py-1 text-xs font-extrabold text-vert">{formatDate(date, lang)}</time>
+              <p class="mt-3 font-display text-lg font-black text-vert-nuit">{e.data.titre}</p>
+              {estPresent(e.data.lieu) && <p class="mt-1 text-sm text-gris">{e.data.lieu}{estPresent(e.data.heure) ? `, ${e.data.heure}` : ''}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
-  {
-    photos.length > 0 && (
-      <section class="section-titre border-t border-filet bg-white">
-        <div class="mx-auto max-w-6xl px-4 py-10">
-          <div class="flex items-baseline justify-between gap-4">
-            <h2>{t(lang, 'home.gallery_title')}</h2>
-            <a class="text-sm font-semibold no-underline hover:underline" href={localizeUrl('/galerie/', lang)}>{t(lang, 'home.gallery_link')}</a>
-          </div>
-          <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {photos.map((m) => (
-              <li class="overflow-hidden rounded-xl border border-filet bg-fond">
-                <img src={String(m.url)} alt={estPresent(m.legende) ? String(m.legende) : ''} class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async" />
-              </li>
-            ))}
-          </ul>
+  {actualites.length > 0 && (
+    <section class="border-t border-filet bg-fond py-12">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="section-kicker">{t(lang, 'home.news_title')}</h2>
+          <a class="text-sm font-extrabold no-underline hover:underline" href={localizeUrl('/actualites/', lang)}>{t(lang, 'home.all_news')} →</a>
         </div>
-      </section>
-    )
-  }
+        <ul class="mt-5 grid gap-4 sm:grid-cols-3">
+          {actualites.map((a) => (
+            <li data-revele>
+              <a href={localizeUrl(`/actualites/${a.id}/`, lang)} class="carte-vive group block h-full p-5 no-underline">
+                <time class="text-xs font-bold text-gris">{formatDate(a.data.date, lang)}</time>
+                <h3 class="mt-2 font-display text-lg font-black text-vert-nuit group-hover:text-vert">{a.data.titre}</h3>
+                {estPresent(a.data.resume) && <p class="mt-2 text-sm text-encre/75">{a.data.resume}</p>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
-  {
-    temoignages.length > 0 && (
-      <section class="section-titre border-t border-filet bg-fond">
-        <div class="mx-auto max-w-6xl px-4 py-10">
-          <h2>{t(lang, 'home.testimonials_title')}</h2>
-          <ul class="mt-6 grid gap-5 sm:grid-cols-3">
-            {temoignages.map((tem) => (
-              <li data-revele class="rounded-2xl border border-filet bg-white p-5 shadow-sm">
-                {estPresent(tem.photo) && (
-                  <img src={String(tem.photo)} alt={tem.nom ?? ''} class="mb-3 h-14 w-14 rounded-full object-cover" loading="lazy" decoding="async" />
-                )}
-                <blockquote class="text-encre/85">« {tem.texte} »</blockquote>
-                <footer class="mt-3 text-sm">
-                  <p class="font-semibold text-vert-nuit">{tem.nom}</p>
-                  {estPresent(tem.metier) && <p class="text-gris">{tem.metier}</p>}
-                </footer>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
-
-  <section data-revele class="motif-kente bg-vert-nuit text-white">
-    <div class="mx-auto max-w-6xl px-4 py-12 text-center lg:py-14">
-      <h2 class="text-white">{t(lang, 'home.band_h')}</h2>
-      <p class="mx-auto mt-2 max-w-xl text-white/85">{t(lang, 'home.band_p')}</p>
-      <div class="mt-6 flex flex-wrap justify-center gap-2">
-        <a href={localizeUrl('/formations/', lang)} class="rounded bg-brique px-4 py-2.5 font-semibold text-white no-underline shadow-sm transition hover:bg-white hover:text-vert-nuit">{t(lang, 'home.cta_trades')}</a>
-        <a href={localizeUrl('/admission/', lang)} class="rounded border border-white/60 px-4 py-2.5 font-semibold text-white no-underline transition hover:bg-white/10">{t(lang, 'home.cta_apply')}</a>
+  {/* ========================================================================
+      APPEL À L'ACTION FINAL — Énergique et chaleureux
+      ======================================================================== */}
+  <section data-revele class="surface-atelier grain-surface motif-kente relative overflow-hidden border-t border-white/10 text-white">
+    <div class="relative z-10 mx-auto max-w-4xl px-4 py-14 text-center sm:py-16">
+      <Embleme class="mx-auto h-14 w-14 drop-shadow-[0_10px_22px_rgba(0,0,0,0.45)]" />
+      <h2 class="mt-5 font-display text-[clamp(1.75rem,1.25rem+2vw,2.75rem)] font-black text-white">
+        {t(lang, 'home.band_h')}
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+        {t(lang, 'home.band_p')}
+      </p>
+      <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href={localizeUrl('/formations/', lang)} class="btn-3d-or w-full sm:w-auto">
+          {t(lang, 'home.cta_trades')}
+        </a>
+        <a href={localizeUrl('/admission/', lang)} class="btn-3d-brique w-full sm:w-auto">
+          {t(lang, 'home.cta_apply')}
+        </a>
       </div>
     </div>
   </section>

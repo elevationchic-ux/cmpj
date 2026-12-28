@@ -1,9 +1,10 @@
 ---
-// Contact : coordonnees reelles, carte si fournie, reseaux et formulaire. Composant partage FR/EN.
+// Contact : coordonnées officielles en carte sombre + formulaire clair et tactile.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EnTetePage from '../EnTetePage.astro';
 import FormContact from '../FormContact.astro';
 import FormEnhancement from '../FormEnhancement.astro';
+import Embleme from '../Embleme.astro';
 import { getOrganisation, estPresent, lienWhatsApp } from '../../lib/contenu';
 import { getLang, t, type Lang } from '../../lib/i18n';
 
@@ -30,74 +31,95 @@ const fil = [{ titre: t(lang, 'contact.home'), url: '/' }, { titre: t(lang, 'con
 <BaseLayout title={titre} description={description}>
   <EnTetePage titre={t(lang, 'contact.heading')} chapeau={description} fil={fil} />
 
-  <div class="section-titre mx-auto grid max-w-6xl gap-10 px-4 py-10 lg:grid-cols-2">
-    <section aria-labelledby="coordonnees">
-      <h2 id="coordonnees" class="mt-0">{t(lang, 'contact.coords')}</h2>
-      {aUneCoordonnee ? (
-        <dl class="mt-4 space-y-4">
-          {estPresent(ligneAdresse) && (
-            <div class="flex gap-3">
-              <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-              <div><dt class="font-semibold">{t(lang, 'contact.dt_address')}</dt><dd>{ligneAdresse}</dd></div>
-            </div>
-          )}
-          {estPresent(org.horaires) && (
-            <div class="flex gap-3">
-              <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
-              <div><dt class="font-semibold">{t(lang, 'contact.dt_hours')}</dt><dd>{org.horaires}</dd></div>
-            </div>
-          )}
-          {estPresent(contacts.telephones) && (
-            <div class="flex gap-3">
-              <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5-2.5 1.5a12.5 12.5 0 0 0 5.5 5.5l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg>
-              <div><dt class="font-semibold">{t(lang, 'contact.dt_phone')}</dt>
-              <dd>
-                <ul class="space-y-0.5">
-                  {contacts.telephones?.map((tel: string) => (
-                    <li><a class="no-underline hover:underline" href={`tel:${tel.replace(/[^+0-9]/g, '')}`}>{tel}</a></li>
-                  ))}
-                </ul>
-              </dd></div>
-            </div>
-          )}
-          {estPresent(contacts.email) && (
-            <div class="flex gap-3">
-              <svg class="mt-0.5 h-5 w-5 shrink-0 text-vert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              <div><dt class="font-semibold">{t(lang, 'contact.dt_email')}</dt><dd><a class="no-underline hover:underline" href={`mailto:${contacts.email}`}>{contacts.email}</a></dd></div>
-            </div>
-          )}
-        </dl>
-      ) : (
-        <p class="mt-4">{t(lang, 'contact.no_coords')}</p>
-      )}
-
-      {whatsapp && (
-        <p class="mt-6">
-          <a href={whatsapp} class="inline-flex items-center gap-2 rounded bg-[#128C7E] px-4 py-2.5 font-semibold text-white no-underline hover:bg-[#0f7a6e]" target="_blank" rel="noopener noreferrer">
-            {t(lang, 'contact.whatsapp')}
-          </a>
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[0.95fr_1.1fr] lg:gap-10 lg:py-12">
+    <section aria-labelledby="coordonnees" class="surface-atelier grain-surface relative overflow-hidden rounded-3xl p-6 text-white shadow-[var(--ombre-3d-carte)] sm:p-8">
+      <Embleme filigrane class="pointer-events-none absolute -bottom-14 -right-12 h-48 w-48 opacity-25" />
+      <div class="relative z-10">
+        <p class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-jaune">
+          <span class="h-2 w-2 rounded-full bg-jaune" aria-hidden="true"></span>
+          {t(lang, 'contact.coords')}
         </p>
-      )}
+        <h2 id="coordonnees" class="mt-2 font-display text-2xl font-black text-white">
+          {org.denomination_courte ?? 'CMPJ Régional du Littoral'}
+        </h2>
 
-      <ul class="mt-6 flex flex-wrap gap-4 text-sm">
-        {estPresent(reseaux.facebook) && <li><a class="font-semibold no-underline hover:underline" href={reseaux.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>}
-        {estPresent(reseaux.tiktok) && <li><a class="font-semibold no-underline hover:underline" href={reseaux.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a></li>}
-      </ul>
+        {aUneCoordonnee ? (
+          <dl class="mt-6 space-y-5 text-sm">
+            {estPresent(ligneAdresse) && (
+              <div class="flex gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-jaune">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                </span>
+                <div><dt class="text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'contact.dt_address')}</dt><dd class="mt-0.5 font-semibold text-white">{ligneAdresse}</dd></div>
+              </div>
+            )}
+            {estPresent(org.horaires) && (
+              <div class="flex gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-jaune">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+                </span>
+                <div><dt class="text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'contact.dt_hours')}</dt><dd class="mt-0.5 font-semibold text-white">{org.horaires}</dd></div>
+              </div>
+            )}
+            {estPresent(contacts.telephones) && (
+              <div class="flex gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-jaune">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5-2.5 1.5a12.5 12.5 0 0 0 5.5 5.5l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg>
+                </span>
+                <div><dt class="text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'contact.dt_phone')}</dt>
+                <dd class="mt-0.5">
+                  <ul class="space-y-0.5">
+                    {contacts.telephones?.map((tel: string) => (
+                      <li><a class="font-semibold text-white no-underline hover:text-jaune hover:underline" href={`tel:${tel.replace(/[^+0-9]/g, '')}`}>{tel}</a></li>
+                    ))}
+                  </ul>
+                </dd></div>
+              </div>
+            )}
+            {estPresent(contacts.email) && (
+              <div class="flex gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-jaune">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </span>
+                <div><dt class="text-xs font-bold uppercase tracking-wider text-white/60">{t(lang, 'contact.dt_email')}</dt><dd class="mt-0.5"><a class="font-semibold text-white no-underline hover:text-jaune hover:underline" href={`mailto:${contacts.email}`}>{contacts.email}</a></dd></div>
+              </div>
+            )}
+          </dl>
+        ) : (
+          <p class="mt-4 text-white/80">{t(lang, 'contact.no_coords')}</p>
+        )}
 
-      {carte && (
-        <div class="mt-6">
-          <button type="button" data-lat={gps.latitude} data-lon={gps.longitude} data-titre={t(lang, 'contact.map_title')}
-            class="rounded border border-vert px-4 py-2 text-sm font-semibold text-vert no-underline hover:bg-vert-clair">
-            {t(lang, 'contact.map_button')}
-          </button>
-          <div data-carte-zone class="mt-3 overflow-hidden rounded-2xl border border-filet"></div>
-        </div>
-      )}
+        {whatsapp && (
+          <p class="mt-6">
+            <a href={whatsapp} class="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#128C7E] px-4 py-2.5 font-extrabold text-white no-underline shadow-[0_4px_0_#095c52] transition hover:bg-[#0f7a6e]" target="_blank" rel="noopener noreferrer">
+              {t(lang, 'contact.whatsapp')}
+            </a>
+          </p>
+        )}
+
+        <ul class="mt-6 flex flex-wrap gap-3 text-sm">
+          {estPresent(reseaux.facebook) && <li><a class="btn-3d-verre !min-h-[40px] !px-3.5 !text-sm" href={reseaux.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>}
+          {estPresent(reseaux.tiktok) && <li><a class="btn-3d-verre !min-h-[40px] !px-3.5 !text-sm" href={reseaux.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a></li>}
+        </ul>
+
+        {carte && (
+          <div class="mt-6">
+            <button type="button" data-lat={gps.latitude} data-lon={gps.longitude} data-titre={t(lang, 'contact.map_title')}
+              class="btn-3d-or !min-h-[42px] !text-sm">
+              {t(lang, 'contact.map_button')}
+            </button>
+            <div data-carte-zone class="mt-3 overflow-hidden rounded-2xl border border-white/20"></div>
+          </div>
+        )}
+      </div>
     </section>
 
-    <section aria-labelledby="ecrire" class="rounded-2xl border border-filet bg-white p-6">
-      <h2 id="ecrire" class="mt-0 text-vert-nuit">{t(lang, 'contact.write')}</h2>
-      <p class="mb-4 text-sm text-encre/80">{t(lang, 'contact.write_lede')}</p>
+    <section aria-labelledby="ecrire" class="carte-vive p-6 sm:p-8">
+      <p class="section-kicker">{t(lang, 'contact.write')}</p>
+      <h2 id="ecrire" class="mt-2 font-display text-2xl font-black text-vert-nuit">
+        {lang === 'en' ? 'Send us a message' : 'Écris-nous directement'}
+      </h2>
+      <p class="mb-5 mt-1 text-sm text-encre/75">{t(lang, 'contact.write_lede')}</p>
       <FormContact />
     </section>
   </div>
@@ -109,9 +131,6 @@ const fil = [{ titre: t(lang, 'contact.home'), url: '/' }, { titre: t(lang, 'con
       const zone = document.querySelector<HTMLElement>('[data-carte-zone]');
       if (btn && zone) {
         btn.addEventListener('click', () => {
-          // Coordonnees validees en nombres avant injection dans le HTML :
-          // le contenu de organisation.json reste une source fiable, mais la
-          // frontiere DOM merite d'etre propre.
           const lat = Number(btn.getAttribute('data-lat'));
           const lon = Number(btn.getAttribute('data-lon'));
           const titre = btn.getAttribute('data-titre') || 'Map';

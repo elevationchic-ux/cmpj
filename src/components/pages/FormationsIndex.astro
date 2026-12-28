@@ -1,10 +1,9 @@
 ---
-// Formations : grille de cartes illustrees. Composant partage FR/EN, langue lue sur l'URL.
+// Formations : grille 3D tactile avec recherche instantanée. Composant partagé FR/EN.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EnTetePage from '../EnTetePage.astro';
 import IconFiliere from '../IconFiliere.astro';
 import IllustrationFiliere from '../IllustrationFiliere.astro';
-import BoutonEcouter from '../BoutonEcouter.astro';
 import { getFilieresPubliees, estPresent } from '../../lib/contenu';
 import { getLang, localizeUrl, t, type Lang } from '../../lib/i18n';
 
@@ -22,83 +21,104 @@ const fil = [{ titre: t(lang, 'fiche.home'), url: '/' }, { titre: t(lang, 'forma
 const resumeCourt = (r: string | null | undefined): string => {
   if (!estPresent(r)) return '';
   const s = String(r);
-  return s.length > 140 ? `${s.slice(0, 140).replace(/\s+\S*$/, '')}…` : s;
+  return s.length > 130 ? `${s.slice(0, 130).replace(/\s+\S*$/, '')}…` : s;
 };
 
-// Pastille d'info : affichee seulement si la valeur est confirmee par le Centre.
 const meta = (f: (typeof filieres)[number]) =>
   [
     { label: t(lang, 'meta.duration'), valeur: f.data.duree },
     { label: t(lang, 'meta.level'), valeur: f.data.niveau_acces },
-    { label: t(lang, 'meta.outcome'), valeur: (f.data.debouches?.length ?? 0) > 0 ? String(f.data.debouches!.length) : null },
     { label: t(lang, 'meta.award'), valeur: f.data.diplome },
   ].filter((m) => estPresent(m.valeur));
-
-// Texte lu par le bouton « Écouter » : titre, resume et premier debauche.
-const texteLu = (f: (typeof filieres)[number]): string =>
-  [f.data.titre, f.data.resume, f.data.debouches?.[0]]
-    .filter((v) => estPresent(v))
-    .join('. ') + '.';
 ---
 
 <BaseLayout title={titre} description={description}>
   <EnTetePage titre={t(lang, 'formations.heading')} chapeau={description} fil={fil} />
 
-  <div class="mx-auto max-w-6xl px-4 py-10">
-    {
-      filieres.length === 0 ? (
-        <p>{t(lang, 'formations.empty_list')}</p>
-      ) : (
-        <>
-          <div class="mb-6 max-w-sm">
-            <label for="filtre" class="block text-sm font-semibold">{t(lang, 'formations.search_label')}</label>
-            <input id="filtre" type="search" placeholder={t(lang, 'formations.search_placeholder')}
-              class="mt-1 w-full rounded-lg border border-filet bg-white px-3 py-2 outline-none focus:border-vert" data-filtre />
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:py-12">
+    {filieres.length === 0 ? (
+      <p>{t(lang, 'formations.empty_list')}</p>
+    ) : (
+      <>
+        <div class="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div class="w-full max-w-md">
+            <label for="filtre" class="block text-xs font-extrabold uppercase tracking-[0.12em] text-gris">
+              {t(lang, 'formations.search_label')}
+            </label>
+            <div class="relative mt-1.5">
+              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-gris" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id="filtre"
+                type="search"
+                placeholder={t(lang, 'formations.search_placeholder')}
+                class="w-full rounded-2xl border border-filet bg-white py-3 pl-10 pr-4 text-sm font-semibold shadow-[0_2px_0_rgb(3,41,25,0.06)] outline-none transition focus:border-vert focus:ring-4 focus:ring-vert/10"
+                data-filtre
+              />
+            </div>
           </div>
+          <p class="text-sm font-bold text-gris" role="status" aria-live="polite" data-compte data-modele={t(lang, 'formations.nb_resultats')}>
+            {t(lang, 'formations.nb_resultats').replace('{n}', String(filieres.length))}
+          </p>
+        </div>
 
-          <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-cartes>
-            {filieres.map((f) => (
-              <li data-item data-nom={plier(f.data.titre)} class="group flex flex-col overflow-hidden rounded-2xl border border-filet bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-vert/40 hover:shadow-lg">
-                <a href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)} class="block no-underline">
-                  <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-filet bg-vert-clair">
-                    {estPresent(f.data.photo) ? (
-                      <img src={String(f.data.photo)} alt={estPresent(f.data.photo_legende) ? String(f.data.photo_legende) : f.data.titre} class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.04]" loading="lazy" decoding="async" width="640" height="400" />
-                    ) : estPresent(f.data.icone) ? (
-                      <IllustrationFiliere nom={String(f.data.icone)} classe="h-full w-full transition duration-300 group-hover:scale-[1.04]" />
-                    ) : (
-                      <div class="grid h-full place-items-center text-vert"><IconFiliere nom="" classe="h-10 w-10" /></div>
-                    )}
-                  </div>
-                  <div class="p-4 pb-2">
-                    <h2 class="font-serif text-lg font-semibold text-vert-nuit group-hover:underline">{f.data.titre}</h2>
-                    {estPresent(f.data.resume) && <p class="mt-1 text-sm leading-relaxed text-encre/75">{resumeCourt(f.data.resume)}</p>}
-                    {meta(f).length > 0 && (
-                      <ul class="mt-3 flex flex-wrap gap-1.5">
-                        {meta(f).map((m) => (
-                          <li class="rounded-full bg-vert-clair px-2.5 py-0.5 text-xs font-medium text-vert-nuit">
-                            <span class="text-gris">{m.label} :</span> {String(m.valeur)}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </a>
-                <div class="mt-auto flex items-center justify-between gap-2 px-4 pb-4 pt-2">
-                  <a href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)} class="inline-flex items-center gap-1 text-sm font-semibold text-brique no-underline hover:underline">
-                    {t(lang, 'formations.card_cta')}
-                    <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
-                  </a>
-                  <BoutonEcouter texte={texteLu(f)} />
+        <ul class="scene-3d grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-cartes>
+          {filieres.map((f, i) => (
+            <li data-item data-nom={plier(f.data.titre)}>
+              <a
+                href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)}
+                data-tilt="6"
+                class="carte-3d group flex h-full flex-col overflow-hidden rounded-[22px] border border-filet bg-white no-underline"
+              >
+                <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-filet bg-[#062819]">
+                  {estPresent(f.data.photo) ? (
+                    <img src={String(f.data.photo)} alt={estPresent(f.data.photo_legende) ? String(f.data.photo_legende) : f.data.titre} class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" decoding="async" width="640" height="400" />
+                  ) : estPresent(f.data.icone) ? (
+                    <IllustrationFiliere nom={String(f.data.icone)} classe="h-full w-full transition duration-500 group-hover:scale-105" />
+                  ) : (
+                    <div class="grid h-full place-items-center text-white"><IconFiliere nom="" classe="h-10 w-10" /></div>
+                  )}
+                  <span class="absolute left-3 top-3 inline-flex h-8 min-w-[2rem] items-center justify-center rounded-lg border border-white/25 bg-vert-nuit/80 px-2 font-display text-xs font-black text-jaune backdrop-blur-sm">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                 </div>
-              </li>
-            ))}
-          </ul>
-          <p class="mt-4 hidden text-sm text-gris" data-vide>{t(lang, 'formations.empty_search')}</p>
-          <p class="sr-only" role="status" aria-live="polite" data-compte data-modele={t(lang, 'formations.nb_resultats')}>{t(lang, 'formations.nb_resultats').replace('{n}', String(filieres.length))}</p>
-          <p class="mt-6 text-sm text-encre/80">{t(lang, 'formations.footnote')}</p>
-        </>
-      )
-    }
+                <div class="flex flex-1 flex-col p-5">
+                  <div class="flex items-start justify-between gap-2">
+                    <h2 class="font-display text-xl font-black text-vert-nuit group-hover:text-vert">{f.data.titre}</h2>
+                    {estPresent(f.data.icone) && (
+                      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-vert-clair text-vert">
+                        <IconFiliere nom={String(f.data.icone)} classe="h-4.5 w-4.5" />
+                      </span>
+                    )}
+                  </div>
+                  {estPresent(f.data.resume) && <p class="mt-2 flex-1 text-sm leading-relaxed text-encre/75">{resumeCourt(f.data.resume)}</p>}
+                  {meta(f).length > 0 && (
+                    <ul class="mt-3 flex flex-wrap gap-1.5">
+                      {meta(f).map((m) => (
+                        <li class="rounded-full bg-vert-clair px-2.5 py-0.5 text-xs font-bold text-vert-nuit">
+                          <span class="text-gris">{m.label} :</span> {String(m.valeur)}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <div class="mt-4 flex items-center justify-between border-t border-filet/80 pt-3">
+                    <span class="text-sm font-extrabold text-brique">{t(lang, 'formations.card_cta')}</span>
+                    <span class="grid h-8 w-8 place-items-center rounded-lg bg-brique-clair text-brique transition group-hover:translate-x-0.5 group-hover:bg-brique group-hover:text-white">
+                      <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 hidden rounded-2xl border border-filet bg-white p-6 text-center text-sm font-semibold text-gris" data-vide>
+          {t(lang, 'formations.empty_search')}
+        </p>
+        <p class="mt-8 text-sm text-encre/75">{t(lang, 'formations.footnote')}</p>
+      </>
+    )}
   </div>
 
   <script>

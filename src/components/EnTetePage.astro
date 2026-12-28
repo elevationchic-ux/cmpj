@@ -1,7 +1,9 @@
 ---
-// En-tete de page interieure : titre, chapeau, fil d'Ariane optionnel.
+// En-tête de page intérieure : bandeau vert nuit texturé, fil d'Ariane clair,
+// emblème filigrane et liseré tricolore en base.
 import { estPresent } from '../lib/contenu';
 import { getLang, localizeUrl, t } from '../lib/i18n';
+import Embleme from './Embleme.astro';
 
 interface Fil { titre: string; url?: string }
 interface Props {
@@ -12,7 +14,6 @@ interface Props {
 const { titre, chapeau, fil = [] } = Astro.props;
 const lang = getLang(Astro.url.pathname);
 
-// Fil d'Ariane structure pour les moteurs : memes elements que le fil visible.
 const filSchema =
   fil.length > 1
     ? {
@@ -28,29 +29,37 @@ const filSchema =
     : null;
 ---
 
-<div class="border-b border-filet bg-white">
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:py-12">
-    {
-      fil.length > 0 && (
-        <nav aria-label={t(lang, 'a11y.breadcrumb')} class="mb-3 text-sm text-gris">
-          <ol class="flex flex-wrap gap-1">
-            {fil.map((f, i) => (
-              <li class="flex items-center gap-1">
-                {i > 0 && <span aria-hidden="true">/</span>}
-                {f.url ? <a class="no-underline hover:underline" href={localizeUrl(f.url, lang)}>{f.titre}</a> : <span aria-current="page">{f.titre}</span>}
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )
-    }
-    <div class="flex items-center gap-3">
+<section class="surface-atelier grain-surface motif-kente relative overflow-hidden text-white">
+  <Embleme filigrane class="pointer-events-none absolute -bottom-16 -right-12 h-56 w-56 opacity-25 sm:h-72 sm:w-72" />
+  <div class="relative z-10 mx-auto max-w-6xl px-4 py-9 sm:py-12">
+    {fil.length > 0 && (
+      <nav aria-label={t(lang, 'a11y.breadcrumb')} class="mb-4 text-xs font-bold uppercase tracking-[0.1em] text-white/70">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          {fil.map((f, i) => (
+            <li class="flex items-center gap-1.5">
+              {i > 0 && <span class="text-jaune" aria-hidden="true">/</span>}
+              {f.url ? (
+                <a class="text-white/80 no-underline hover:text-jaune" href={localizeUrl(f.url, lang)}>{f.titre}</a>
+              ) : (
+                <span aria-current="page" class="text-jaune">{f.titre}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <div class="flex items-center gap-3.5">
       <slot name="icone" />
-      <h1 class="text-vert-nuit">{titre}</h1>
+      <h1 class="font-display text-[clamp(1.85rem,1.25rem+2.5vw,3rem)] font-black leading-[1.08] text-white">
+        {titre}
+      </h1>
     </div>
-    {estPresent(chapeau) && <p class="mt-2 max-w-2xl text-lg text-encre/80">{chapeau}</p>}
-    <div class="mt-4 h-1 w-24 rounded-full bg-[linear-gradient(90deg,var(--color-vert)_0_33.3%,var(--color-brique)_33.3%_66.6%,var(--color-jaune)_66.6%_100%)]" aria-hidden="true"></div>
+    {estPresent(chapeau) && (
+      <p class="mt-3 max-w-2xl font-serif text-base leading-relaxed text-white/82 sm:text-lg">{chapeau}</p>
+    )}
+    <div class="mt-5 h-1.5 w-24 rounded-full ruban-cmr" aria-hidden="true"></div>
   </div>
-</div>
+  <div class="ruban-cmr relative z-10 h-[4px]" aria-hidden="true"></div>
+</section>
 
 {filSchema && <script type="application/ld+json" set:html={JSON.stringify(filSchema)} />}

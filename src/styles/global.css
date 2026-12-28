@@ -1,9 +1,8 @@
 @import 'tailwindcss';
 
-/* Polices auto-hébergées, subset latin.
-   Zéro requête externe, rendu instantané même sur connexion mobile modeste.
-   Source Sans 3 (400..800) porte l'énergie moderne et la lisibilité du site ;
-   Source Serif 4 (600, 700) apporte la chaleur institutionnelle par touches. */
+/* ============================================================================
+   POLICES AUTO-HÉBERGÉES — Zéro latence réseau, rendu net dès la 1ère frame
+   ============================================================================ */
 @font-face {
   font-family: 'Source Sans 3 Fallback';
   src: local('Segoe UI'), local('Roboto'), local('Arial');
@@ -58,6 +57,13 @@
   src: url('../../node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-800-normal.woff2') format('woff2');
 }
 @font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-900-normal.woff2') format('woff2');
+}
+@font-face {
   font-family: 'Source Serif 4';
   font-style: normal;
   font-weight: 600;
@@ -72,66 +78,90 @@
   src: url('../../node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-700-normal.woff2') format('woff2');
 }
 
-/* Identité visuelle « Soleil de Douala & République ».
-   Ancrée dans les couleurs nationales du Cameroun (vert profond, rouge vif, or solaire),
-   équilibrées par des surfaces lumineuses, chaudes et accueillantes pour la jeunesse. */
+/* ============================================================================
+   DIRECTION ARTISTIQUE : « ATELIER DE DOUALA & RÉPUBLIQUE »
+   Matières réelles : émail vert profond, laiton/or brossé, tampon brique,
+   papier crème épais, micro-grain tactile et élévation 3D physique.
+   ============================================================================ */
 @theme {
-  --color-vert: #006b3f;
-  --color-vert-nuit: #003e24;
-  --color-vert-vif: #0b8a55;
-  --color-vert-clair: #e6f4ed;
-  --color-brique: #c82333;
-  --color-brique-hover: #a61b29;
-  --color-brique-clair: #fdecee;
-  --color-jaune: #f5b700;
-  --color-jaune-doux: #fff6d6;
-  --color-jaune-ambre: #c98f00;
-  --color-fond: #faf8f3;
+  --color-vert: #00683c;
+  --color-vert-nuit: #032919;
+  --color-vert-profond: #063b25;
+  --color-vert-vif: #0b9459;
+  --color-vert-clair: #e3f2ea;
+  --color-brique: #c81f32;
+  --color-brique-hover: #9f1626;
+  --color-brique-clair: #fcebee;
+  --color-jaune: #f4b400;
+  --color-jaune-vif: #ffd13b;
+  --color-jaune-doux: #fff4cc;
+  --color-jaune-ambre: #b57c00;
+  --color-fond: #f4f0e6;
+  --color-fond-clair: #fbf9f4;
   --color-surface: #ffffff;
-  --color-encre: #13251d;
-  --color-gris: #566860;
-  --color-filet: #dfe6e0;
+  --color-encre: #0e1f17;
+  --color-gris: #4f635a;
+  --color-filet: #d5ded7;
 
   --font-display: 'Source Sans 3', 'Source Sans 3 Fallback', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-serif: 'Source Serif 4', 'Source Serif 4 Fallback', Georgia, 'Times New Roman', serif;
   --font-sans: 'Source Sans 3', 'Source Sans 3 Fallback', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
-  --radius-site: 12px;
-  --shadow-douce: 0 4px 20px -6px rgb(0 62 36 / 0.10), 0 2px 6px -2px rgb(0 62 36 / 0.05);
-  --shadow-vive: 0 18px 36px -14px rgb(0 62 36 / 0.22), 0 6px 14px -6px rgb(0 62 36 / 0.10);
-  --shadow-brique: 0 10px 24px -8px rgb(200 35 51 / 0.48);
-  --shadow-or: 0 10px 26px -10px rgb(245 183 0 / 0.55);
+  --radius-site: 14px;
 }
 
 @layer base {
   :root {
     color-scheme: light;
+    --ombre-papier:
+      0 1px 0 rgb(255 255 255 / 0.85) inset,
+      0 3px 0 rgb(3 41 25 / 0.06),
+      0 12px 28px -12px rgb(3 41 25 / 0.16);
+    --ombre-3d-carte:
+      0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 6px 0 rgb(3 41 25 / 0.10),
+      0 22px 44px -18px rgb(3 41 25 / 0.28);
+    --ombre-3d-brique:
+      0 1px 0 rgb(255 255 255 / 0.32) inset,
+      0 4px 0 #82111e,
+      0 14px 28px -10px rgb(200 31 50 / 0.55);
+    --ombre-3d-vert:
+      0 1px 0 rgb(255 255 255 / 0.2) inset,
+      0 4px 0 #021c11,
+      0 14px 28px -10px rgb(0 41 24 / 0.5);
+    --ombre-3d-or:
+      0 1px 0 rgb(255 255 255 / 0.55) inset,
+      0 4px 0 #b88200,
+      0 14px 28px -10px rgb(244 180 0 / 0.5);
   }
 
-  /* Contraste élevé (préférence visiteur ou système) */
+  /* Contraste élevé (préférence visiteur ou OS) */
   html.contraste {
     --color-fond: #ffffff;
+    --color-fond-clair: #ffffff;
     --color-encre: #000000;
     --color-gris: #1f2937;
-    --color-filet: #4b5563;
-    --color-vert-clair: #d3ede0;
-    --color-jaune-doux: #fff0b3;
+    --color-filet: #374151;
+    --color-vert-clair: #ccead9;
+    --color-jaune-doux: #ffe999;
   }
 
   @media (prefers-contrast: more) {
     :root {
       --color-fond: #ffffff;
+      --color-fond-clair: #ffffff;
       --color-encre: #000000;
       --color-gris: #1f2937;
-      --color-filet: #4b5563;
-      --color-vert-clair: #d3ede0;
+      --color-filet: #374151;
+      --color-vert-clair: #ccead9;
     }
   }
 
   @media (forced-colors: active) {
     .motif-kente,
     .motif-ndop,
-    .surface-hero {
+    .surface-atelier,
+    .grain-surface::before {
       background-image: none;
     }
   }
@@ -139,55 +169,61 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     margin: 0;
+    overflow-x: clip;
     background-color: var(--color-fond);
     background-image:
-      radial-gradient(circle at 12% 18%, rgb(245 183 0 / 0.055), transparent 36%),
-      radial-gradient(circle at 88% 42%, rgb(0 107 63 / 0.05), transparent 40%),
-      radial-gradient(circle at 20% 82%, rgb(200 35 51 / 0.03), transparent 34%);
+      radial-gradient(ellipse 75% 45% at 10% 0%, rgb(244 180 0 / 0.08), transparent 60%),
+      radial-gradient(ellipse 65% 40% at 92% 30%, rgb(0 104 60 / 0.07), transparent 62%),
+      linear-gradient(180deg, #faf7ef 0%, #f3eee2 100%);
     color: var(--color-encre);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.65;
+    font-size: 1rem;
+    line-height: 1.62;
     font-feature-settings: 'kern' 1, 'liga' 1;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: rgb(244 180 0 / 0.2);
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  h1, h2, h3, h4 {
     font-family: var(--font-display);
     color: var(--color-vert-nuit);
-    line-height: 1.18;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-block: 0 0.6rem;
+    line-height: 1.12;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    margin-block: 0 0.55rem;
   }
 
   h1 {
-    font-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.35rem);
+    font-size: clamp(2rem, 1.3rem + 3.4vw, 3.65rem);
     text-wrap: balance;
   }
   h2 {
-    font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+    font-size: clamp(1.5rem, 1.15rem + 1.6vw, 2.4rem);
     text-wrap: balance;
   }
   h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.2rem;
+    font-weight: 800;
     letter-spacing: -0.015em;
   }
 
   a {
     color: var(--color-vert);
     text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.18em;
-    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    text-underline-offset: 0.2em;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
   }
   a:hover {
     color: var(--color-vert-nuit);
@@ -199,78 +235,26 @@
   }
 
   p {
-    margin-block: 0 1rem;
-  }
-
-  @media (min-width: 768px) {
-    body {
-      font-size: 1.09rem;
-    }
+    margin-block: 0 0.95rem;
   }
 
   ::selection {
-    background: var(--color-jaune-doux);
+    background: var(--color-jaune);
     color: var(--color-vert-nuit);
   }
 
-  /* Animation tactile des boutons d'action */
-  @media (prefers-reduced-motion: no-preference) {
-    .btn-prim,
-    .btn-sec,
-    .btn-or,
-    a.bg-brique,
-    a.bg-vert,
-    a.bg-vert-nuit,
-    button.bg-brique,
-    button.bg-vert {
-      transition:
-        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.22s ease,
-        background-color 0.18s ease,
-        color 0.18s ease,
-        border-color 0.18s ease;
-    }
-    .btn-prim:hover,
-    a.bg-brique:hover,
-    button.bg-brique:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-brique);
-    }
-    .btn-or:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-or);
-    }
-    .btn-sec:hover,
-    a.bg-vert:hover,
-    a.bg-vert-nuit:hover,
-    button.bg-vert:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px -10px rgb(0 62 36 / 0.5);
-    }
-    .btn-prim:active,
-    .btn-sec:active,
-    .btn-or:active,
-    a.bg-brique:active,
-    a.bg-vert:active,
-    a.bg-vert-nuit:active,
-    button.bg-brique:active,
-    button.bg-vert:active {
-      transform: translateY(0) scale(0.985);
-    }
-  }
-
-  /* Rendu des contenus Markdown édités par la direction */
-  .prose > *:first-child {
-    margin-top: 0;
-  }
+  /* ==========================================================================
+     CONTENU MARKDOWN ÉDITÉ (.prose)
+     ========================================================================== */
+  .prose > *:first-child { margin-top: 0; }
   .prose h2 {
     margin-top: 2.25rem;
     margin-bottom: 0.9rem;
-    padding-bottom: 0.45rem;
+    padding-bottom: 0.5rem;
     border-bottom: 2px solid var(--color-vert-clair);
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.65rem;
     font-family: var(--font-display);
     font-size: 1.35rem;
     font-weight: 800;
@@ -281,92 +265,66 @@
   .prose h2::before {
     content: "";
     display: inline-block;
-    width: 0.5rem;
+    width: 0.45rem;
     height: 1.35rem;
     border-radius: 999px;
     background: linear-gradient(180deg, var(--color-vert) 0%, var(--color-jaune) 100%);
     flex-shrink: 0;
   }
-  .prose h3 {
-    margin-top: 1.6rem;
-    color: var(--color-vert);
-  }
-  .prose ul,
-  .prose ol {
-    margin: 0 0 1.15rem;
-    padding-left: 1.4rem;
-  }
-  .prose li {
-    margin-bottom: 0.45rem;
-  }
-  .prose ul > li::marker {
-    color: var(--color-vert);
-    font-weight: 700;
-  }
-  .prose ol > li::marker {
-    color: var(--color-brique);
-    font-weight: 700;
-  }
+  .prose h3 { margin-top: 1.5rem; color: var(--color-vert); }
+  .prose ul, .prose ol { margin: 0 0 1.15rem; padding-left: 1.35rem; }
+  .prose li { margin-bottom: 0.45rem; }
+  .prose ul > li::marker { color: var(--color-vert); font-weight: 800; }
+  .prose ol > li::marker { color: var(--color-brique); font-weight: 800; }
   .prose blockquote {
     margin: 1.5rem 0;
-    padding: 1.15rem 1.35rem;
-    border-left: 4px solid var(--color-jaune);
-    background: linear-gradient(135deg, var(--color-vert-clair) 0%, #f4fbf7 100%);
+    padding: 1.1rem 1.3rem;
+    border-left: 5px solid var(--color-jaune);
+    background: #ffffff;
     border-radius: 0 1rem 1rem 0;
     color: var(--color-vert-nuit);
     font-family: var(--font-serif);
     font-size: 1.05rem;
     font-style: normal;
-    box-shadow: var(--shadow-douce);
+    box-shadow: var(--ombre-papier);
   }
   .prose table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
     margin: 1.25rem 0;
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     border: 1px solid var(--color-filet);
     border-radius: 1rem;
     overflow: hidden;
     background: #fff;
+    box-shadow: var(--ombre-papier);
   }
-  .prose th,
-  .prose td {
+  .prose th, .prose td {
     border-bottom: 1px solid var(--color-filet);
     padding: 0.7rem 0.9rem;
     text-align: left;
     vertical-align: top;
   }
-  .prose tr:last-child td {
-    border-bottom: 0;
-  }
-  .prose th {
-    background: var(--color-vert-clair);
-    color: var(--color-vert-nuit);
-    font-weight: 700;
-  }
-  .prose img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 1rem;
-    box-shadow: var(--shadow-douce);
-  }
+  .prose tr:last-child td { border-bottom: 0; }
+  .prose th { background: var(--color-vert-clair); color: var(--color-vert-nuit); font-weight: 800; }
+  .prose img { max-width: 100%; height: auto; border-radius: 1rem; box-shadow: var(--ombre-papier); }
   .prose hr {
     border: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--color-vert), var(--color-brique), var(--color-jaune));
-    opacity: 0.35;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-vert) 0 33%, var(--color-brique) 33% 66%, var(--color-jaune) 66% 100%);
+    opacity: 0.65;
     border-radius: 999px;
     margin: 2rem 0;
   }
 
-  /* Révélation au défilement : fluide et naturelle */
+  /* Révélation au défilement */
   html.js [data-revele] {
     opacity: 0;
-    transform: translateY(20px) scale(0.985);
+    transform: translateY(22px) scale(0.975);
     transition:
-      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
   html.js [data-revele].est-revele {
     opacity: 1;
@@ -382,43 +340,298 @@
   }
 }
 
-/* Titres de section : étiquette vive et claire */
+/* ============================================================================
+   MICRO-GRAIN TACTILE (papier / émail — brise l'aspect plat "IA")
+   ============================================================================ */
+.grain-surface {
+  position: relative;
+}
+.grain-surface::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.065;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ============================================================================
+   BOUTONS 3D TACTILES (extrudés façon badge / touche physique)
+   ============================================================================ */
+.btn-3d-brique,
+.btn-3d-vert,
+.btn-3d-or,
+.btn-3d-verre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.72rem 1.35rem;
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-3d-brique {
+  background: linear-gradient(180deg, #df2d40 0%, #c01b2d 100%);
+  color: #ffffff;
+  border: 1px solid #9e1524;
+  box-shadow: var(--ombre-3d-brique);
+}
+.btn-3d-brique:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 6px 0 #82111e, 0 18px 34px -10px rgb(200 31 50 / 0.62);
+}
+.btn-3d-brique:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 1px 0 #82111e, 0 6px 14px -6px rgb(200 31 50 / 0.5);
+}
+
+.btn-3d-or {
+  background: linear-gradient(180deg, #ffd13b 0%, #efb000 100%);
+  color: #032919;
+  border: 1px solid #c98f00;
+  box-shadow: var(--ombre-3d-or);
+}
+.btn-3d-or:hover {
+  color: #032919;
+  transform: translateY(-2px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 6px 0 #b88200, 0 18px 34px -10px rgb(244 180 0 / 0.6);
+}
+.btn-3d-or:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 1px 0 #b88200;
+}
+
+.btn-3d-vert {
+  background: linear-gradient(180deg, #0b7d4c 0%, #005731 100%);
+  color: #ffffff;
+  border: 1px solid #022a19;
+  box-shadow: var(--ombre-3d-vert);
+}
+.btn-3d-vert:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 6px 0 #021c11, 0 18px 34px -10px rgb(0 41 24 / 0.55);
+}
+.btn-3d-vert:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.15) inset, 0 1px 0 #021c11;
+}
+
+.btn-3d-verre {
+  background: rgb(255 255 255 / 0.12);
+  color: #ffffff;
+  border: 1.5px solid rgb(255 255 255 / 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 10px 24px -12px rgb(0 0 0 / 0.4);
+}
+.btn-3d-verre:hover {
+  color: #ffffff;
+  background: rgb(255 255 255 / 0.2);
+  border-color: rgb(255 255 255 / 0.65);
+  transform: translateY(-2px);
+}
+.btn-3d-verre:active {
+  transform: translateY(1px);
+}
+
+/* ============================================================================
+   SCÈNE 3D & CARTES TACTILES (Tilt CSS/JS + reflet spéculaire)
+   ============================================================================ */
+.scene-3d {
+  perspective: 1100px;
+  perspective-origin: 50% 45%;
+}
+
+.carte-3d {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.2s ease;
+  box-shadow: var(--ombre-papier);
+  will-change: transform;
+}
+
+.carte-3d::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(circle 220px at var(--mx) var(--my), rgb(255 255 255 / 0.38), transparent 68%);
+  transition: opacity 0.25s ease;
+}
+
+.carte-3d:hover {
+  border-color: rgb(0 104 60 / 0.42);
+  box-shadow: var(--ombre-3d-carte);
+}
+.carte-3d:hover::after {
+  opacity: 1;
+}
+
+.carte-3d.en-mouvement {
+  transition: box-shadow 0.22s ease, border-color 0.2s ease;
+}
+
+.profondeur-1 { transform: translateZ(18px); }
+.profondeur-2 { transform: translateZ(34px); }
+.profondeur-3 { transform: translateZ(52px); }
+
+/* Carte papier standard */
+.carte-vive {
+  border-radius: 1.5rem;
+  border: 1px solid var(--color-filet);
+  background: #ffffff;
+  box-shadow: var(--ombre-papier);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.2s ease;
+}
+.carte-vive:hover {
+  transform: translateY(-4px);
+  border-color: rgb(0 104 60 / 0.35);
+  box-shadow: var(--ombre-3d-carte);
+}
+
+/* ============================================================================
+   CARROUSEL TACTILE MOBILE (App-like Horizontal Snap Deck)
+   ============================================================================ */
+.rail-mobile {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  padding-inline: 1rem;
+  padding-bottom: 1.25rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.rail-mobile::-webkit-scrollbar {
+  display: none;
+}
+.rail-mobile > * {
+  flex: 0 0 84%;
+  max-width: 340px;
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .rail-mobile {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-inline: 0;
+    padding-bottom: 0;
+    gap: 1.25rem;
+  }
+  .rail-mobile > * {
+    flex: initial;
+    max-width: none;
+  }
+}
+@media (min-width: 1024px) {
+  .rail-mobile {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* ============================================================================
+   SURFACES ARCHITECTURALES & MOTIFS CAMEROUNAIS
+   ============================================================================ */
+.ruban-cmr {
+  background: linear-gradient(90deg, var(--color-vert) 0 33.333%, var(--color-brique) 33.333% 66.666%, var(--color-jaune) 66.666% 100%);
+}
+
+.surface-atelier {
+  background-color: #032919;
+  background-image:
+    radial-gradient(ellipse 68% 72% at 86% 16%, rgb(244 180 0 / 0.28), transparent 58%),
+    radial-gradient(ellipse 52% 65% at 8% 82%, rgb(11 148 89 / 0.42), transparent 62%),
+    radial-gradient(ellipse 42% 52% at 62% 100%, rgb(200 31 50 / 0.24), transparent 58%),
+    linear-gradient(140deg, #022014 0%, #053e26 52%, #032919 100%);
+}
+
+/* Motif Ndop / Kente subtil */
+.motif-kente {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.065' stroke-width='1.1'%3E%3Cpath d='M36 4l32 32-32 32L4 36z'/%3E%3Cpath d='M36 18l18 18-18 18-18-18z' stroke-opacity='0.045'/%3E%3Ccircle cx='36' cy='36' r='2.5' fill='%23f4b400' fill-opacity='0.18' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+.motif-ndop {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%2300683c' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M28 0v56M0 28h56M8 8l40 40M48 8L8 48'/%3E%3Ccircle cx='28' cy='28' r='8' stroke-opacity='0.05'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+/* Grille de perspective atelier 3D */
+.grille-3d {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  background-size: 46px 46px;
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 32%, transparent 92%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%, transparent 92%);
+}
+
+/* ============================================================================
+   ÉTIQUETTES & LISTES MÉTIERS
+   ============================================================================ */
 .section-kicker {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-vert);
 }
 .section-kicker::before {
   content: "";
   display: inline-block;
-  width: 0.55rem;
-  height: 0.55rem;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 999px;
   background: var(--color-jaune);
-  box-shadow: 0 0 0 3px rgb(245 183 0 / 0.25);
+  box-shadow: 0 0 0 3px rgb(244 180 0 / 0.28);
 }
 
 .section-titre > h2,
 .section-titre h2.titre-eyebrow {
   font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 800;
   line-height: 1.4;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-vert);
 }
 
-/* Liste de métiers (débouchés) : coches dans des pastilles colorées */
 .liste-metiers {
   display: grid;
-  gap: 0.75rem 1.25rem;
+  gap: 0.75rem 1rem;
   list-style: none;
   margin: 0 0 0.5rem;
   padding-left: 0;
@@ -426,37 +639,38 @@
 .liste-metiers li {
   position: relative;
   margin: 0;
-  padding: 0.65rem 0.9rem 0.65rem 2.75rem;
-  border-radius: 0.875rem;
+  padding: 0.75rem 1rem 0.75rem 2.9rem;
+  border-radius: 1rem;
   background: #ffffff;
   border: 1px solid var(--color-filet);
-  font-size: 0.96rem;
+  box-shadow: 0 2px 0 rgb(3 41 25 / 0.05);
+  font-size: 0.95rem;
   line-height: 1.45;
   color: var(--color-encre);
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .liste-metiers li:hover {
-  transform: translateY(-1px);
-  border-color: rgb(0 107 63 / 0.35);
-  box-shadow: var(--shadow-douce);
+  transform: translateY(-2px);
+  border-color: rgb(0 104 60 / 0.38);
+  box-shadow: var(--ombre-papier);
 }
 .liste-metiers li::before {
   content: "";
   position: absolute;
-  left: 0.75rem;
-  top: 0.7rem;
-  width: 1.35rem;
-  height: 1.35rem;
+  left: 0.8rem;
+  top: 0.78rem;
+  width: 1.4rem;
+  height: 1.4rem;
   border-radius: 999px;
   background: var(--color-vert-clair);
 }
 .liste-metiers li::after {
   content: "";
   position: absolute;
-  left: 0.98rem;
-  top: 0.93rem;
-  width: 0.88rem;
-  height: 0.88rem;
+  left: 1.05rem;
+  top: 1.03rem;
+  width: 0.9rem;
+  height: 0.9rem;
   background: var(--color-vert);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E")
     center / contain no-repeat;
@@ -469,137 +683,62 @@
   }
 }
 
-/* Cartes tactiles partagées */
-.carte-vive {
-  border-radius: 1.5rem;
-  border: 1px solid var(--color-filet);
-  background: #ffffff;
-  box-shadow: var(--shadow-douce);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.2s ease;
+/* ============================================================================
+   ANIMATIONS CINÉTIQUES
+   ============================================================================ */
+@keyframes flotte-doux {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(1.2deg); }
 }
-.carte-vive:hover {
-  transform: translateY(-5px);
-  border-color: rgb(0 107 63 / 0.32);
-  box-shadow: var(--shadow-vive);
+@keyframes flotte-inverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(-1.2deg); }
 }
-
-/* Ruban tricolore camerounais */
-.ruban-cmr {
-  background: linear-gradient(90deg, var(--color-vert) 0 33.333%, var(--color-brique) 33.333% 66.666%, var(--color-jaune) 66.666% 100%);
+@keyframes orbite-lente {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
-
-/* Surfaces héroïques lumineuses */
-.surface-hero {
-  background-color: var(--color-vert-nuit);
-  background-image:
-    radial-gradient(ellipse 65% 85% at 82% 20%, rgb(245 183 0 / 0.22), transparent 62%),
-    radial-gradient(ellipse 55% 75% at 12% 85%, rgb(11 138 85 / 0.55), transparent 65%),
-    radial-gradient(ellipse 40% 50% at 60% 100%, rgb(200 35 51 / 0.20), transparent 60%),
-    linear-gradient(135deg, #003b22 0%, #005b36 48%, #00462a 100%);
+@keyframes defiler-partenaires {
+  to { transform: translateX(-50%); }
 }
 
-/* Motif géométrique inspiré du tissage Ndop / Kente */
-.motif-kente {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.075' stroke-width='1.1'%3E%3Cpath d='M32 4l28 28-28 28L4 32z'/%3E%3Cpath d='M32 18l14 14-14 14-14-14z' stroke-opacity='0.055'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23f5b700' fill-opacity='0.14' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 64px 64px;
-}
+.anim-flotte { animation: flotte-doux 5.8s ease-in-out infinite; }
+.anim-flotte-inv { animation: flotte-inverse 6.8s ease-in-out infinite; }
+.anim-orbite { animation: orbite-lente 42s linear infinite; }
 
-.motif-ndop {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23006b3f' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M24 2v44M2 24h44M10 10l28 28M38 10L10 38'/%3E%3Ccircle cx='24' cy='24' r='6' stroke-opacity='0.06'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 48px 48px;
-}
-
-/* Flottements vivants pour les cartes du hero */
-@keyframes hero-flottant {
-  from {
-    transform: translateY(0px);
-  }
-  to {
-    transform: translateY(-10px);
-  }
-}
-@keyframes hero-flottant-b {
-  from {
-    transform: translateY(-6px) rotate(-1deg);
-  }
-  to {
-    transform: translateY(6px) rotate(1deg);
-  }
-}
-.hero-icone {
-  animation: hero-flottant 5.5s ease-in-out infinite alternate;
-}
-.hero-carte-flotte {
-  animation: hero-flottant-b 6.5s ease-in-out infinite alternate;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-icone,
-  .hero-carte-flotte {
-    animation: none;
-  }
-}
-
-/* Bandeau partenaires : défilement fluide et pausable au survol */
 .defilement {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
 .defilement-piste {
   display: flex;
   width: max-content;
-  animation: defiler-partenaires 30s linear infinite;
+  animation: defiler-partenaires 28s linear infinite;
 }
 .defilement:hover .defilement-piste {
   animation-play-state: paused;
 }
-@keyframes defiler-partenaires {
-  to {
-    transform: translateX(-50%);
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
+  .anim-flotte,
+  .anim-flotte-inv,
+  .anim-orbite { animation: none; }
   .defilement {
     overflow-x: auto;
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .defilement-piste {
-    animation: none;
-  }
+  .defilement-piste { animation: none; }
 }
 
-/* Impression : contenu seul, propre et contrasté */
+/* ============================================================================
+   IMPRESSION
+   ============================================================================ */
 @media print {
-  header,
-  footer,
-  .impression-fixe {
-    display: none !important;
-  }
-  body {
-    background: #fff;
-    color: #000;
-  }
-  a {
-    color: #000;
-    text-decoration: none;
-  }
-  .prose table {
-    font-size: 0.9rem;
-  }
-  figure,
-  .rounded-2xl,
-  .rounded-3xl {
-    break-inside: avoid;
-  }
-}
-
-/* Mode economies de donnees (Save-Data) : animations coupees, le contenu
-   reste identique. La classe « sd » est posee par BaseLayout. */
-.sd *,
-.sd *::before,
-.sd *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+  header, footer, .impression-fixe { display: none !important; }
+  body { background: #fff; color: #000; }
+  a { color: #000; text-decoration: none; }
+  .prose table { font-size: 0.9rem; }
+  figure, .rounded-2xl, .rounded-3xl { break-inside: avoid; }
 }

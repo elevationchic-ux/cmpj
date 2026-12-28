@@ -1,12 +1,11 @@
 ---
-// Page d'une filiere. Composant partage FR/EN : recoit l'entree, lit la langue sur l'URL.
+// Fiche filière : visuel 3D en vedette, infos structurées, débouchés tactiles et navigation fluide.
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EnTetePage from '../EnTetePage.astro';
 import IconFiliere from '../IconFiliere.astro';
 import IllustrationFiliere from '../IllustrationFiliere.astro';
 import BoutonImpression from '../BoutonImpression.astro';
-import BoutonEcouter from '../BoutonEcouter.astro';
 import { estPresent, getFilieresPubliees, lienWhatsApp, getOrganisation } from '../../lib/contenu';
 import { getLang, localizeUrl, t, type Lang } from '../../lib/i18n';
 
@@ -49,7 +48,6 @@ const fil = [
   { titre: d.titre },
 ];
 
-// Donnees structurees Course : la fiche decrit une formation du Centre.
 const course = {
   '@context': 'https://schema.org',
   '@type': 'Course',
@@ -68,108 +66,97 @@ const course = {
 <BaseLayout title={titre} description={description}>
   <EnTetePage titre={d.titre} chapeau={description} fil={fil}>
     {estPresent(d.icone) && (
-      <span slot="icone" class="grid h-12 w-12 shrink-0 place-items-center rounded bg-vert-clair text-vert">
+      <span slot="icone" class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-white/25 bg-white/10 text-jaune backdrop-blur-sm">
         <IconFiliere nom={String(d.icone)} classe="h-7 w-7" />
       </span>
     )}
   </EnTetePage>
 
-  <article class="section-titre mx-auto max-w-3xl px-4 py-10">
-    <div class="mb-4"><BoutonEcouter cible="#fiche-prose" /></div>
-    {
-      estPresent(d.photo) ? (
-        <figure class="-mt-4 mb-6 overflow-hidden rounded-2xl border border-filet bg-vert-clair shadow-sm">
-          <div class="aspect-[16/7] w-full">
-            <img src={String(d.photo)} alt={estPresent(d.photo_legende) ? String(d.photo_legende) : d.titre} class="h-full w-full object-cover" loading="lazy" decoding="async" width="960" height="420" />
-          </div>
-          {estPresent(d.photo_legende) && <figcaption class="bg-vert-nuit px-4 py-2 text-sm text-white">{String(d.photo_legende)}</figcaption>}
-        </figure>
-      ) : estPresent(d.icone) ? (
-        <div class="-mt-4 mb-6 overflow-hidden rounded-2xl border border-filet bg-vert-clair shadow-sm">
-          <IllustrationFiliere nom={String(d.icone)} classe="h-44 w-full sm:h-56" />
+  <article class="mx-auto max-w-4xl px-4 py-8 sm:py-12">
+    {/* Visuel 3D / Photo réelle */}
+    {estPresent(d.photo) ? (
+      <figure class="-mt-12 mb-8 overflow-hidden rounded-[24px] border border-white/20 bg-[#062819] shadow-[0_24px_48px_-16px_rgba(3,41,25,0.45)] sm:-mt-16">
+        <div class="aspect-[16/8] w-full">
+          <img src={String(d.photo)} alt={estPresent(d.photo_legende) ? String(d.photo_legende) : d.titre} class="h-full w-full object-cover" loading="eager" width="960" height="480" />
         </div>
-      ) : null
-    }
+        {estPresent(d.photo_legende) && <figcaption class="bg-vert-nuit px-5 py-2.5 text-sm text-white/90">{String(d.photo_legende)}</figcaption>}
+      </figure>
+    ) : estPresent(d.icone) ? (
+      <div class="-mt-12 mb-8 overflow-hidden rounded-[24px] border border-white/20 bg-[#062819] shadow-[0_24px_48px_-16px_rgba(3,41,25,0.45)] sm:-mt-16">
+        <IllustrationFiliere nom={String(d.icone)} classe="h-52 w-full sm:h-72" />
+      </div>
+    ) : null}
 
-    {
-      estPresent(d.resume) || estPresent(f.body) ? (
-        <div id="fiche-prose" class="prose max-w-none">
-          {estPresent(d.resume) && <p>{d.resume}</p>}
+    {infos.length > 0 && (
+      <dl class="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {infos.map((i) => (
+          <div class="carte-vive p-4">
+            <dt class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-gris">{i.titre}</dt>
+            <dd class="mt-1 font-display text-lg font-black text-vert-nuit">{String(i.valeur)}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    <div class="carte-vive p-6 sm:p-8">
+      {estPresent(d.resume) || estPresent(f.body) ? (
+        <div class="prose max-w-none">
+          {estPresent(d.resume) && <p class="font-serif text-lg leading-relaxed text-vert-nuit">{d.resume}</p>}
           <Content />
         </div>
       ) : (
         <p>{d.titre} {t(lang, 'fiche.fallback')}</p>
-      )
-    }
-
-    {
-      infos.length > 0 && (
-        <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {infos.map((i) => (
-            <div class="rounded-2xl border border-filet bg-fond px-4 py-3">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-gris">{i.titre}</dt>
-              <dd class="mt-0.5 font-serif text-base font-semibold text-vert-nuit">{String(i.valeur)}</dd>
-            </div>
-          ))}
-        </dl>
-      )
-    }
-
-    {
-      estPresent(d.conditions_admission) && (
-        <section class="mt-8">
-          <h2>{t(lang, 'fiche.requirements')}</h2>
-          <ul class="list-disc pl-5">
-            {d.conditions_admission!.map((c) => <li>{c}</li>)}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      estPresent(d.debouches) && (
-        <section class="mt-8 rounded-2xl border border-filet bg-fond p-5">
-          <h2>{t(lang, 'fiche.outcomes')}</h2>
-          <ul class="liste-metiers">
-            {d.debouches!.map((c) => <li>{c}</li>)}
-          </ul>
-        </section>
-      )
-    }
-
-    <div class="mt-10 flex flex-wrap gap-2 border-t border-filet pt-6">
-      <a href={localizeUrl('/admission/', lang)} class="rounded bg-brique px-4 py-2.5 font-semibold text-white no-underline shadow-sm transition hover:bg-vert-nuit hover:shadow">{t(lang, 'fiche.apply')}</a>
-      <a href={localizeUrl('/contact/', lang)} class="rounded border border-filet px-4 py-2.5 font-semibold text-encre no-underline transition hover:border-vert/50 hover:bg-vert-clair">{t(lang, 'fiche.contact')}</a>
-      <BoutonImpression />
+      )}
     </div>
+
+    {estPresent(d.conditions_admission) && (
+      <section class="mt-8 carte-vive p-6">
+        <h2 class="section-kicker">{t(lang, 'fiche.requirements')}</h2>
+        <ul class="mt-4 list-disc space-y-1.5 pl-5 text-sm sm:text-base">
+          {d.conditions_admission!.map((c) => <li>{c}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {estPresent(d.debouches) && (
+      <section class="mt-8">
+        <h2 class="section-kicker mb-4">{t(lang, 'fiche.outcomes')}</h2>
+        <ul class="liste-metiers">
+          {d.debouches!.map((c) => <li>{c}</li>)}
+        </ul>
+      </section>
+    )}
+
+    <div class="mt-10 flex flex-col gap-3 rounded-2xl border border-filet bg-white p-5 shadow-[var(--ombre-papier)] sm:flex-row sm:flex-wrap sm:items-center">
+      <a href={localizeUrl('/admission/', lang)} class="btn-3d-brique w-full sm:w-auto">{t(lang, 'fiche.apply')}</a>
+      <a href={localizeUrl('/contact/', lang)} class="btn-3d-vert w-full sm:w-auto">{t(lang, 'fiche.contact')}</a>
+      <div class="sm:ml-auto"><BoutonImpression /></div>
+    </div>
+
     {whatsapp && (
       <p class="mt-4 text-sm">
         {t(lang, 'fiche.q_label')}
-        <a class="font-semibold no-underline hover:underline" href={whatsapp} target="_blank" rel="noopener noreferrer">{t(lang, 'fiche.whatsapp_link')}</a>.
+        <a class="font-extrabold no-underline hover:underline" href={whatsapp} target="_blank" rel="noopener noreferrer">{t(lang, 'fiche.whatsapp_link')}</a>.
       </p>
     )}
     {estPresent(d.contact) && <p class="mt-4 text-sm">{d.contact}</p>}
 
     {(precedente || suivante) && (
-      <nav aria-label={t(lang, 'fiche.formations')} class="mt-10 grid gap-3 border-t border-filet pt-6 sm:grid-cols-2">
+      <nav aria-label={t(lang, 'fiche.formations')} class="mt-10 grid gap-3 sm:grid-cols-2">
         {precedente && (
-          <a href={localizeUrl(`/formations/${precedente.data.slug ?? precedente.id}/`, lang)} class="rounded-2xl border border-filet bg-white px-4 py-3 no-underline transition hover:border-vert/50 hover:shadow-sm">
-            <span class="block text-xs uppercase tracking-wide text-gris">{t(lang, 'fiche.prev')}</span>
-            <span class="mt-0.5 block font-semibold text-vert-nuit">{precedente.data.titre}</span>
+          <a href={localizeUrl(`/formations/${precedente.data.slug ?? precedente.id}/`, lang)} class="carte-vive block p-4 no-underline">
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-gris">← {t(lang, 'fiche.prev')}</span>
+            <span class="mt-1 block font-display text-lg font-black text-vert-nuit">{precedente.data.titre}</span>
           </a>
         )}
         {suivante && (
-          <a href={localizeUrl(`/formations/${suivante.data.slug ?? suivante.id}/`, lang)} class="rounded-2xl border border-filet bg-white px-4 py-3 text-right no-underline transition hover:border-vert/50 hover:shadow-sm sm:text-right">
-            <span class="block text-xs uppercase tracking-wide text-gris">{t(lang, 'fiche.next')}</span>
-            <span class="mt-0.5 block font-semibold text-vert-nuit">{suivante.data.titre}</span>
+          <a href={localizeUrl(`/formations/${suivante.data.slug ?? suivante.id}/`, lang)} class="carte-vive block p-4 text-right no-underline">
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-gris">{t(lang, 'fiche.next')} →</span>
+            <span class="mt-1 block font-display text-lg font-black text-vert-nuit">{suivante.data.titre}</span>
           </a>
         )}
       </nav>
     )}
-
-    <p class="mt-8 text-center text-sm">
-      <a href="#haut" class="font-semibold no-underline hover:underline">{t(lang, 'fiche.back_top')}</a>
-    </p>
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(course)} />
 </BaseLayout>

@@ -1,6 +1,6 @@
 ---
-// Bascule de langue : deux liens vers la page miroir (fonctionne sans JavaScript).
-// Le clic enregistre aussi la preférence dans un cookie pour les prochaines visites.
+// Bascule de langue intégrée au bandeau vert nuit : pilule en verre dépoli, actif en or solaire.
+// Fonctionne sans JavaScript ; mémorise le choix via cookie.
 import { getLang, localizeUrl, t, LOCALES } from '../lib/i18n';
 
 const path = Astro.url.pathname;
@@ -9,32 +9,32 @@ const libelle: Record<string, string> = { fr: 'FR', en: 'EN' };
 ---
 
 <span
-  class="inline-flex overflow-hidden rounded border border-filet text-sm font-semibold"
+  class="inline-flex overflow-hidden rounded-lg border border-white/20 bg-white/10 p-0.5 text-[11px] font-extrabold backdrop-blur-sm"
   role="group"
-  aria-label={t(lang, 'a11y.toggle')}>
-  {
-    LOCALES.map((code, i) => {
-      const href = localizeUrl(path, code);
-      const actif = code === lang;
-      return (
-        <a
-          href={href}
-          data-lang={code}
-          aria-current={actif ? 'true' : undefined}
-          class:list={[
-            'px-2.5 py-1 no-underline transition-colors',
-            i > 0 && 'border-l border-filet',
-            actif ? 'bg-vert text-white' : 'bg-white text-vert hover:bg-vert-clair',
-          ]}>
-          {libelle[code]}
-        </a>
-      );
-    })
-  }
+  aria-label={t(lang, 'a11y.toggle')}
+>
+  {LOCALES.map((code) => {
+    const href = localizeUrl(path, code);
+    const actif = code === lang;
+    return (
+      <a
+        href={href}
+        data-lang={code}
+        aria-current={actif ? 'true' : undefined}
+        class:list={[
+          'rounded-md px-2 py-0.5 no-underline transition-all',
+          actif
+            ? 'bg-jaune text-vert-nuit shadow-[0_1px_0_#b57c00]'
+            : 'text-white/85 hover:bg-white/15 hover:text-white',
+        ]}
+      >
+        {libelle[code]}
+      </a>
+    );
+  })}
 </span>
 
 <script>
-  // Mémorise la langue choisie. Le cookie n'écrase jamais un choix explicite de l'utilisateur.
   document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
     a.addEventListener('click', () => {
       const v = a.getAttribute('data-lang');

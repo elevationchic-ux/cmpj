@@ -28,7 +28,7 @@ const etiquetteType = (type: string) => t(lang, `search.type_${type}`);
         type="search"
         autocomplete="off"
         placeholder={t(lang, 'search.placeholder')}
-        class="mt-1 w-full rounded border border-filet bg-white px-3 py-2.5 outline-none focus:border-vert"
+        class="mt-1.5 w-full rounded-2xl border border-filet bg-white px-4 py-3 text-sm font-semibold shadow-[0_2px_0_rgb(3,41,25,0.06)] outline-none transition focus:border-vert focus:ring-4 focus:ring-vert/10"
         data-q
       />
     </div>
@@ -39,13 +39,13 @@ const etiquetteType = (type: string) => t(lang, `search.type_${type}`);
 
     {
       resultats.length > 0 ? (
-        <ul class="divide-y divide-filet border-y border-filet" data-liste>
+        <ul class="grid gap-3" data-liste>
           {resultats.map((r) => (
-            <li class="py-4" data-titre={r.titre.toLowerCase()} data-extrait={r.extrait.toLowerCase()}>
-              <a href={localizeUrl(r.url, lang)} class="group block no-underline">
-                <span class="text-xs font-semibold uppercase tracking-wide text-vert">{etiquetteType(r.type)}</span>
-                <span class="mt-1 block text-lg text-vert-nuit group-hover:underline">{r.titre}</span>
-                {estPresent(r.extrait) && <span class="mt-0.5 block text-sm text-encre/80">{r.extrait}</span>}
+            <li data-titre={r.titre.toLowerCase()} data-extrait={r.extrait.toLowerCase()}>
+              <a href={localizeUrl(r.url, lang)} class="carte-vive group block p-5 no-underline">
+                <span class="inline-block rounded-md bg-vert-clair px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-vert">{etiquetteType(r.type)}</span>
+                <span class="mt-2 block font-display text-lg font-black text-vert-nuit group-hover:text-vert">{r.titre}</span>
+                {estPresent(r.extrait) && <span class="mt-1 block text-sm text-encre/75">{r.extrait}</span>}
               </a>
             </li>
           ))}
