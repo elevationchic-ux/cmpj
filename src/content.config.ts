@@ -216,6 +216,7 @@ const partenaires = defineCollection({
   schema: z.object({
     lang: langue,
     nom: z.string(),
+    role: texteLibre,
     url: texteLibre,
     ordre: z.number().optional(),
   }),

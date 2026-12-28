@@ -4,7 +4,7 @@ slug: electricite
 ordre: 2
 publie: true
 icone: electricite
-resume: "La filière électricité forme à la conception, l'installation, le câblage, la maintenance et le dépannage des installations électriques basse tension dans le bâtiment et l'industrie."
+resume: "Vous câblez, raccordez et mettez en service des installations électriques basse tension, en atelier comme sur chantier. Les débouchés : entreprises de bâtiment, industries et services de maintenance à Douala."
 duree: null
 niveau_acces: null
 frais: null

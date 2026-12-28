@@ -4,7 +4,7 @@ slug: chaudronnerie
 ordre: 1
 publie: true
 icone: metal
-resume: "La chaudronnerie est le métier de la mise en forme des métaux en feuilles et profilés pour fabriquer des ouvrages industriels : réservoirs, tuyauteries, charpentes métalliques, capots et pièces de structure."
+resume: "À l'atelier, vous pliez, roulez et soudez l'acier pour fabriquer réservoirs, charpentes métalliques et tuyauteries. Vous travaillez ensuite sur les chantiers métalliques et dans les ateliers de fabrication du Littoral."
 duree: null
 niveau_acces: null
 frais: null

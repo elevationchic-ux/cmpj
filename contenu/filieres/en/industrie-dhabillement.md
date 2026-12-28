@@ -5,7 +5,7 @@ ordre: 3
 publie: true
 icone: textile
 lang: en
-resume: "The garment manufacturing track teaches the design, pattern cutting, cutting, making-up and finishing of garments and textile items, in series or made to measure."
+resume: "You produce garments from cutting to finishing: patterns, sewing machines, quality control. You then work in garment workshops or on made-to-measure orders in Douala."
 duree: null
 niveau_acces: null
 frais: null

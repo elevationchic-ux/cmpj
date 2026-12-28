@@ -5,7 +5,7 @@ ordre: 1
 publie: true
 icone: metal
 lang: en
-resume: "Boilermaking and metalwork is the trade of shaping sheet metal and structural sections to build industrial items: tanks, pipework, metal frames, cowlings and structural parts."
+resume: "In the workshop you bend, roll and weld steel to build tanks, frames and pipework. You then work on metal construction sites and in fabrication workshops around Douala and the Littoral region."
 duree: null
 niveau_acces: null
 frais: null

@@ -4,7 +4,7 @@ slug: menuiserie
 ordre: 5
 publie: true
 icone: menuiserie
-resume: "La filière menuiserie forme à la fabrication, au montage et à la pose d'ouvrages en bois et dérivés : portes, fenêtres, escaliers, mobilier, habillages de murs et agencements intérieurs."
+resume: "Vous sciez, assemblez et posez portes, fenêtres, escaliers et meubles en bois, sur chantier comme en atelier. Vous travaillez ensuite avec les entreprises d'agencement et les artisans du Littoral."
 duree: null
 niveau_acces: null
 frais: null

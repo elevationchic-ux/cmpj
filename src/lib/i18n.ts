@@ -102,7 +102,7 @@ const UI: Record<string, Entrée> = {
   'listen.steps': { fr: 'Écouter les étapes', en: 'Listen to the steps' },
 
   // Métadonnées filières
-  'meta.outcome': { fr: 'Débouché', en: 'Outcome' },
+  'meta.outcome': { fr: 'Débouchés', en: 'Outcomes' },
 
   // Admission : pictogrammes des pièces
   'admission.pieces_title': { fr: 'Exemples de pièces à fournir', en: 'Examples of required documents' },
@@ -170,19 +170,40 @@ const UI: Record<string, Entrée> = {
   'home.all_trades': { fr: 'Toutes les filières', en: 'All trades' },
   'home.discover_trade': { fr: 'Découvrir le métier', en: 'Discover the trade' },
   'home.partners_label': { fr: 'Partenaires', en: 'Partners' },
-  'home.steps_title': { fr: "S'inscrire en trois étapes", en: 'Register in three steps' },
-  'home.step1_h': { fr: 'Choisir une filière', en: 'Choose a trade' },
-  'home.step1_1': { fr: 'Comparer les métiers proposés', en: 'Compare the trades offered' },
-  'home.step1_2': { fr: ' et retenir celui qui vous convient.', en: ' and select the one that suits you.' },
-  'home.step2_h': { fr: 'Se pré-inscrire', en: 'Pre-register' },
-  'home.step2_1': { fr: 'Remplir la pré-inscription en ligne', en: 'Complete the online pre-registration' },
-  'home.step2_2': { fr: ' pour préparer le dépôt du dossier.', en: ' to prepare your file for submission.' },
-  'home.step3_h': { fr: 'Déposer le dossier', en: 'Submit your file' },
-  'home.step3_1': {
-    fr: 'Déposer le dossier complet au secrétariat du Centre, ',
-    en: "Submit the complete file at the Centre's secretariat, ",
+  'home.partners_tutelle': { fr: 'Tutelle institutionnelle', en: 'Institutional supervision' },
+  'home.partners_support': { fr: 'Appuis et partenaires techniques', en: 'Support and technical partners' },
+  'home.hero_title': {
+    fr: 'Apprendre un vrai métier, à Douala, dans un Centre public.',
+    en: 'Learn a real trade in Douala, at a public Centre.',
   },
-  'home.step3_link': { fr: 'coordonnées ici', en: 'details here' },
+  'home.brief_title': { fr: 'En bref', en: 'At a glance' },
+  'home.brief_place': { fr: 'Lieu', en: 'Location' },
+  'home.brief_admissions': { fr: 'Admissions', en: 'Admissions' },
+  'home.brief_admissions_open': {
+    fr: 'Pré-inscription en ligne ouverte',
+    en: 'Online pre-registration open',
+  },
+  'home.brief_secretariat': { fr: 'Secrétariat', en: 'Secretariat' },
+  'home.brief_contact_link': { fr: 'Contacter', en: 'Contact' },
+  'home.steps_title': { fr: "S'inscrire en trois étapes", en: 'Register in three steps' },
+  'home.step1_h': { fr: 'Choisir sa filière', en: 'Choose your trade' },
+  'home.step1_1': { fr: 'Comparer les métiers et leurs débouchés', en: 'Compare the trades and their outcomes' },
+  'home.step1_2': {
+    fr: ' jusqu’à trouver celui qui correspond à votre projet.',
+    en: ' until you find the one that matches your plans.',
+  },
+  'home.step2_h': { fr: 'Se pré-inscrire en ligne', en: 'Pre-register online' },
+  'home.step2_1': { fr: 'Remplir la pré-inscription', en: 'Complete the pre-registration' },
+  'home.step2_2': {
+    fr: ' : le secrétariat vous recontacte et vous indique les pièces à réunir.',
+    en: ' : the secretariat contacts you back and tells you which documents to gather.',
+  },
+  'home.step3_h': { fr: 'Déposer le dossier au secrétariat', en: 'Submit your file at the secretariat' },
+  'home.step3_1': {
+    fr: 'Apporter le dossier complété au secrétariat de New-Bell ; ',
+    en: 'Bring the completed file to the New-Bell secretariat; ',
+  },
+  'home.step3_link': { fr: 'voir comment s’y rendre', en: 'see how to get there' },
   'home.step3_2': { fr: '.', en: '.' },
   'home.news_title': { fr: 'Actualités', en: 'News' },
   'home.all_news': { fr: 'Toutes les actualités', en: 'All news' },

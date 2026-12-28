@@ -4,7 +4,7 @@ slug: maconnerie
 ordre: 7
 publie: true
 icone: maconnerie
-resume: "La filière maçonnerie forme à l'élévation des murs, à la pose de blocs et de briques, au coulage des béton armés et aux enduits, du fondation au gros œuvre, sur chantier comme en rénovation."
+resume: "Vous levez murs, coffrez et coulez le béton sur les chantiers de Douala, en construction neuve comme en rénovation. Vous travaillez ensuite avec les entreprises de bâtiment et les maçons indépendants."
 duree: null
 niveau_acces: null
 frais: null

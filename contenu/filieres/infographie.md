@@ -4,7 +4,7 @@ slug: infographie
 ordre: 6
 publie: true
 icone: graphique
-resume: "La filière infographie forme à la création graphique assistée par ordinateur : conception visuelle, PAO, illustration numérique, traitement d'image, mise en page et supports imprimés ou digitaux."
+resume: "Vous concevez affiches, logos et documents sur ordinateur : PAO, retouche photo, mise en page. Vous travaillez ensuite dans les agences de communication, imprimeries et entreprises de Douala."
 duree: null
 niveau_acces: null
 frais: null

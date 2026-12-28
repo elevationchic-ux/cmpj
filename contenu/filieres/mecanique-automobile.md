@@ -4,7 +4,7 @@ slug: mecanique-automobile
 ordre: 4
 publie: true
 icone: automobile
-resume: "La filière mécanique automobile forme au diagnostic, à l'entretien, à la réparation et à la révision des véhicules légers et des utilitaires, côté moteur, transmission, freinage et systèmes électriques."
+resume: "Vous diagnostiquez et réparez moteurs, transmissions et freins sur les véhicules de la ville. Vous travaillez ensuite dans les garages, concessions et centres de maintenance automobile de Douala."
 duree: null
 niveau_acces: null
 frais: null

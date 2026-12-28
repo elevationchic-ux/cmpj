@@ -5,7 +5,7 @@ ordre: 7
 publie: true
 icone: maconnerie
 lang: en
-resume: "The masonry track trains you in raising walls, laying blocks and bricks, pouring reinforced concrete and applying renders, from foundations to structural work, on new sites and in renovation."
+resume: "You raise walls, build formwork and pour concrete on building sites across Douala, in new construction and renovation alike. You then work with construction companies and independent builders."
 duree: null
 niveau_acces: null
 frais: null

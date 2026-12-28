@@ -5,7 +5,7 @@ ordre: 5
 publie: true
 icone: menuiserie
 lang: en
-resume: "The joinery track trains you in making, assembling and fitting wood and wood-based items: doors, windows, staircases, furniture, wall panelling and interior fit-out."
+resume: "You saw, assemble and fit doors, windows, staircases and wooden furniture, on site and in the workshop. You then work with interior-fit-out companies and craftspeople in the Littoral region."
 duree: null
 niveau_acces: null
 frais: null

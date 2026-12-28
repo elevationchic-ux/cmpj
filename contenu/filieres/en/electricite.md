@@ -5,7 +5,7 @@ ordre: 2
 publie: true
 icone: electricite
 lang: en
-resume: "The electrical installation track teaches the design, installation, wiring, maintenance and fault-finding of low-voltage electrical systems in buildings and industry."
+resume: "You wire, connect and commission low-voltage electrical installations, in the workshop and on site. Career paths: construction companies, industries and maintenance services in Douala."
 duree: null
 niveau_acces: null
 frais: null

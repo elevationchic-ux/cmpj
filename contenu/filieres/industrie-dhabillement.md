@@ -4,7 +4,7 @@ slug: industrie-dhabillement
 ordre: 3
 publie: true
 icone: textile
-resume: "La filière industrie d'habillement forme à la conception, au patronage, à la coupe, à la confection et à la finition de vêtements et d'articles textiles en série ou sur mesure."
+resume: "Vous réalisez des vêtements de la coupe à la finition : patrons, machines à coudre, contrôle qualité. Vous travaillez ensuite en atelier de confection ou sur des commandes sur mesure à Douala."
 duree: null
 niveau_acces: null
 frais: null

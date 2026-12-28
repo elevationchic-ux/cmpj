@@ -5,7 +5,7 @@ ordre: 4
 publie: true
 icone: automobile
 lang: en
-resume: "The car mechanics track trains you in diagnosing, servicing, repairing and overhauling light vehicles and commercial vehicles, covering engine, transmission, braking and electrical systems."
+resume: "You diagnose and repair engines, transmissions and brakes on the city's vehicles. You then work in garages, dealerships and car maintenance centres in Douala."
 duree: null
 niveau_acces: null
 frais: null

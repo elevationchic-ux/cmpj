@@ -5,7 +5,7 @@ ordre: 6
 publie: true
 icone: graphique
 lang: en
-resume: "The graphic design track trains you in computer-aided graphic creation: visual design, desktop publishing, digital illustration, image editing, layout and printed or digital media."
+resume: "You design posters, logos and documents on computer: DTP, photo retouching, page layout. You then work in communication agencies, print shops and companies in Douala."
 duree: null
 niveau_acces: null
 frais: null

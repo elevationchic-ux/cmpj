@@ -26,17 +26,11 @@ const resumeCourt = (r: string | null | undefined): string => {
 };
 
 // Pastille d'info : affichee seulement si la valeur est confirmee par le Centre.
-const debaucheCourt = (f: (typeof filieres)[number]): string | null => {
-  const d = f.data.debouches?.[0];
-  if (!estPresent(d)) return null;
-  const s = String(d);
-  return s.length > 64 ? `${s.slice(0, 64).replace(/\s+\S*$/, '')}…` : s;
-};
 const meta = (f: (typeof filieres)[number]) =>
   [
     { label: t(lang, 'meta.duration'), valeur: f.data.duree },
     { label: t(lang, 'meta.level'), valeur: f.data.niveau_acces },
-    { label: t(lang, 'meta.outcome'), valeur: debaucheCourt(f) },
+    { label: t(lang, 'meta.outcome'), valeur: (f.data.debouches?.length ?? 0) > 0 ? String(f.data.debouches!.length) : null },
     { label: t(lang, 'meta.award'), valeur: f.data.diplome },
   ].filter((m) => estPresent(m.valeur));
 
