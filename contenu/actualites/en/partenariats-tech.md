@@ -1,14 +1,14 @@
 ---
-titre: "CMPJ-R strengthens ties with technology partners"
+titre: "CMPJ-R formalises its partnership with CADC"
 date: 2026-12-29
 categorie: Partnerships
-resume: "The Centre is developing partnerships with technology organisations to support its digital presence and projects for young people."
-image: /images/partenaires/vitrine-237.jpeg
-image_legende: "A digital organisation featured in the Centre's materials"
+resume: "Code Axis Digital Cameroun (CADC) supports the Centre in designing and developing its official website."
+image: /images/partenaires/cadc-logo.webp
+image_legende: "Code Axis Digital Cameroun (CADC) logo"
 publie: true
 lang: en
 ---
 
-The CMPJ Regional Centre of the Littoral is strengthening its cooperation with several technology organisations. This work supports the Centre's digital presence and the development of its information and communication tools.
+The CMPJ Regional Centre of the Littoral and Code Axis Digital Cameroun (CADC) are working together to design and develop the Centre's official website.
 
-The website will share initiatives and collaborations as the Centre publishes further information.
+This collaboration makes information about training trades, admissions and Centre activities easier to access. The Centre and CADC continue their partnership to develop this platform for young people.

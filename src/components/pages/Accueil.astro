@@ -128,6 +128,37 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
         </div>
 
         <div data-hero-slide="1" class="hidden" aria-hidden="true">
+          <p class="mt-5 text-xs font-extrabold uppercase tracking-[0.16em] text-jaune">
+            {lang === 'en' ? 'A word from the Centre Director' : 'Le mot du Chef du Centre'}
+          </p>
+          <div class="mt-4 flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm sm:gap-5 sm:p-4">
+            <img
+              src="/images/identite/chef-centre-cmpjr.jpeg"
+              alt={lang === 'en' ? 'Portrait of the Director of the CMPJ Regional Centre of the Littoral' : 'Portrait du Chef du Centre du CMPJ Régional du Littoral'}
+              width="1372"
+              height="914"
+              loading="eager"
+              decoding="async"
+              class="h-28 w-24 shrink-0 rounded-xl border border-white/25 object-cover object-[50%_25%] shadow-lg sm:h-36 sm:w-32"
+            />
+            <div>
+              <blockquote class="font-serif text-lg font-bold leading-snug text-white sm:text-xl">
+                {lang === 'en'
+                  ? '“Your talent deserves more than a dream: let’s turn it into a profession, a strength and a future.”'
+                  : '« Votre talent mérite mieux qu’un rêve : faisons-en un métier, une force et un avenir. »'}
+              </blockquote>
+              <p class="mt-3 text-xs font-extrabold uppercase tracking-[0.1em] text-jaune-vif sm:text-sm">
+                {lang === 'en' ? 'Director of the Centre' : 'Chef du Centre'}
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={localizeUrl('/formations/', lang)} class="btn-3d-or w-full sm:w-auto">{t(lang, 'home.cta_trades')}</a>
+            <a href={localizeUrl('/contact/', lang)} class="btn-3d-verre w-full sm:w-auto">{t(lang, 'home.cta_contact')}</a>
+          </div>
+        </div>
+
+        <div data-hero-slide="2" class="hidden" aria-hidden="true">
           <p class="mt-5 text-xs font-extrabold uppercase tracking-[0.16em] text-jaune">{t(lang, 'home.hero_slide_session')}</p>
           <h2 class="mt-3 max-w-xl font-display text-[clamp(2rem,1.4rem+3vw,3.35rem)] font-black leading-[1.06] tracking-[-0.03em] text-white">
             {t(lang, 'home.hero_session_title')}
@@ -155,7 +186,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
             <svg data-pause-icon viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z" /></svg>
             <svg data-play-icon viewBox="0 0 20 20" class="hidden h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M6 4.5a1 1 0 0 1 1.5-.86l8 4.5a1 1 0 0 1 0 1.72l-8 4.5A1 1 0 0 1 6 13.5z" /></svg>
           </button>
-          <span class="ml-1 text-xs font-bold text-white/75" data-hero-indicator aria-live="polite">1 / 2</span>
+          <span class="ml-1 text-xs font-bold text-white/75" data-hero-indicator aria-live="polite">1 / 3</span>
         </div>
       </div>
 

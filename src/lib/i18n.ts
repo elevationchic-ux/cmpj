@@ -152,7 +152,7 @@ const UI: Record<string, Entrée> = {
   'calendar.accelerated_title': { fr: 'Formation accélérée 2027', en: 'Accelerated training 2027' },
   'calendar.accelerated_date': { fr: 'Prochaine rentrée : 25 janvier 2027', en: 'Next intake: 25 January 2027' },
   'calendar.accelerated_fee': { fr: '150 000 FCFA pour toutes les filières', en: 'CFA 150,000 for all trades' },
-  'calendar.accelerated_desc': { fr: 'Session accélérée annoncée sur le flyer du Centre.', en: 'Accelerated session announced on the Centre’s flyer.' },
+  'calendar.accelerated_desc': { fr: 'Niveau BEPC/CAP à Licence, 15 places par salle. Attestation de fin de formation et DQP.', en: 'BEPC/CAP to Bachelor’s degree entry level, 15 places per classroom. Certificate of completion and DQP.' },
   'calendar.location': { fr: 'New-Bell, derrière la sous-préfecture', en: 'New-Bell, behind the sub-prefecture' },
 
   // Barre d'action mobile

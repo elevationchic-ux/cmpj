@@ -9,11 +9,15 @@ const { class: classe = 'h-11 w-11', filigrane = false } = Astro.props;
 
 {
   filigrane ? (
-    <svg class={classe} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <path d="M24 3.5 39.2 9.4v12.1c0 10.3-6.1 17.9-15.2 23-9.1-5.1-15.2-12.7-15.2-23V9.4z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
-      <path d="m24 10.5 1.1 3.1h3.3l-2.7 1.9 1 3.1-2.7-1.9-2.7 1.9 1-3.1-2.7-1.9h3.3z" fill="rgba(255,255,255,0.35)" />
-      <text x="24" y="29" text-anchor="middle" fill="rgba(255,255,255,0.55)" style="font-family: var(--font-display), sans-serif; font-size: 7px; font-weight: 900;">CMPJR</text>
-    </svg>
+    <img
+      class:list={[classe, 'object-contain mix-blend-multiply']}
+      src="/images/identite/cmpjr-logo.jpeg"
+      alt=""
+      width="1227"
+      height="1227"
+      decoding="async"
+      aria-hidden="true"
+    />
   ) : (
     <span class:list={['inline-grid place-items-center overflow-hidden rounded-xl border border-white/35 bg-white p-1 shadow-[0_3px_10px_rgba(0,0,0,0.12)]', classe]}>
       <img src="/images/identite/cmpjr-logo.jpeg" alt="" width="1227" height="1227" decoding="async" class="h-full w-full object-contain" />

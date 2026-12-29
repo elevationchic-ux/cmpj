@@ -9,4 +9,5 @@
   <text x="100" y="440" font-family="Arial, sans-serif" font-size="30" fill="#3a4441">Centre Multifonctionnel de Promotion des Jeunes</text>
   <rect x="0" y="560" width="1200" height="6" fill="#E4B300"/>
   <text x="100" y="600" font-family="Arial, sans-serif" font-size="26" fill="#0F5B3A">Insertion sociale et promotion économique des jeunes</text>
+  <image href="/images/identite/cmpjr-logo.jpeg" x="870" y="150" width="270" height="270" opacity="0.14" preserveAspectRatio="xMidYMid meet"/>
 </svg>
