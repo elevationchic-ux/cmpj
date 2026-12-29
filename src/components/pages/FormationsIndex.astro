@@ -63,13 +63,12 @@ const meta = (f: (typeof filieres)[number]) =>
           </p>
         </div>
 
-        <ul class="scene-3d grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-cartes>
+        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-cartes>
           {filieres.map((f, i) => (
             <li data-item data-nom={plier(f.data.titre)}>
               <a
                 href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)}
-                data-tilt="6"
-                class="carte-3d group flex h-full flex-col overflow-hidden rounded-[22px] border border-filet bg-white no-underline"
+                class="carte-vive group flex h-full flex-col overflow-hidden rounded-[22px] border border-filet bg-white no-underline"
               >
                 <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-filet bg-[#062819]">
                   {estPresent(f.data.photo) ? (

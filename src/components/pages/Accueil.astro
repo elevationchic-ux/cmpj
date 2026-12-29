@@ -1,7 +1,5 @@
 ---
-// Accueil : direction artistique « Atelier de Douala & République ».
-// Hero 3D en perspective, carrousel tactile mobile des 7 filières, profondeur physique
-// et identité institutionnelle camerounaise vivante (données réelles FR/EN).
+// Accueil institutionnel, avec carrousel accessible et contenus du Centre.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Embleme from '../Embleme.astro';
@@ -40,9 +38,8 @@ const accroche =
 
 const chiffres = (site.chiffres_cles ?? []).filter((c) => estPresent(c?.valeur) && estPresent(c?.label));
 
-// Deux métiers mis en vedette dans la pile 3D du hero (depuis les vraies filières publiées)
+// Métiers mis en avant dans le hero à partir des filières publiées.
 const vedette1 = filieres[1] ?? filieres[0] ?? null;
-const vedette2 = filieres[5] ?? filieres[2] ?? null;
 
 const resumeCourt = (r: string | null | undefined, max = 104): string => {
   if (!estPresent(r)) return '';
@@ -52,20 +49,8 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
 ---
 
 <BaseLayout title={titre} description={description}>
-  {/* ========================================================================
-      HERO 3D ATELIER  Immersif, lumineux et immédiatement lisible sur mobile
-      ======================================================================== */}
-  <section class="surface-atelier grain-surface motif-kente relative overflow-hidden text-white" aria-roledescription={lang === 'en' ? 'carousel' : 'carrousel'} aria-label={t(lang, 'home.hero_label')}>
-    {/* Grille perspective 3D au sol */}
-    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-56 overflow-hidden opacity-60" aria-hidden="true">
-      <div class="grille-3d mx-auto h-full w-[140%] -ml-[20%]"></div>
-    </div>
-
-    {/* Anneau orbital discret */}
-    <div class="pointer-events-none absolute -right-40 -top-40 hidden h-[520px] w-[520px] rounded-full border border-jaune/12 lg:block anim-orbite" aria-hidden="true">
-      <span class="absolute left-12 top-16 h-3 w-3 rounded-full bg-jaune shadow-[0_0_20px_#f4b400]"></span>
-    </div>
-
+  {/* Hero institutionnel avec repères pratiques et filières mises en avant. */}
+  <section class="surface-atelier relative overflow-hidden text-white" aria-roledescription={lang === 'en' ? 'carousel' : 'carrousel'} aria-label={t(lang, 'home.hero_label')}>
     <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.18fr_0.95fr] lg:gap-12 lg:pb-20 lg:pt-16">
       {/* Colonne texte + CTA */}
       <div>
@@ -190,12 +175,10 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
         </div>
       </div>
 
-      {/* Colonne 3D Interactive Stack (visible dès tablette/mobile en version épurée) */}
-      <div class="scene-3d relative mx-auto w-full max-w-md lg:max-w-none">
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
         {vedette1 && (
           <div
-            data-tilt="8"
-            class="carte-3d relative z-10 overflow-hidden rounded-[26px] border border-white/25 bg-[#062819]/90 p-2.5 shadow-[0_32px_64px_-20px_rgba(0,0,0,0.68),0_1px_0_rgba(255,255,255,0.22)_inset] backdrop-blur-md"
+            class="relative z-10 overflow-hidden rounded-3xl border border-white/15 bg-[#092f25]/90 p-2.5 shadow-xl"
           >
             <a href={localizeUrl(`/formations/${vedette1.data.slug ?? vedette1.id}/`, lang)} class="block no-underline">
               <div class="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-white/15">
@@ -231,34 +214,6 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
           </div>
         )}
 
-        {/* Badge flottant 3D  Nombre réel de filières */}
-        {nb > 0 && (
-          <div class="anim-flotte pointer-events-none absolute -left-2 -top-4 z-20 hidden rounded-2xl border border-jaune/50 bg-vert-nuit/95 px-4 py-2.5 shadow-[0_18px_32px_-12px_rgba(0,0,0,0.65)] backdrop-blur-md sm:flex sm:items-center sm:gap-3 lg:-left-7">
-            <span class="grid h-10 w-10 place-items-center rounded-xl bg-jaune font-display text-lg font-black text-vert-nuit shadow-[0_3px_0_#b57c00]">
-              {String(nb).padStart(2, '0')}
-            </span>
-            <span class="leading-tight">
-              <span class="block text-xs font-extrabold uppercase tracking-wider text-jaune">{lang === 'en' ? 'Active trades' : 'Métiers ouverts'}</span>
-              <span class="block text-[11px] text-white/75">{adr.ville ?? 'Douala'}</span>
-            </span>
-          </div>
-        )}
-
-        {/* Seconde mini-carte en profondeur */}
-        {vedette2 && (
-          <a
-            href={localizeUrl(`/formations/${vedette2.data.slug ?? vedette2.id}/`, lang)}
-            class="anim-flotte-inv absolute -bottom-6 -right-2 z-20 hidden w-56 items-center gap-3 rounded-2xl border border-white/25 bg-[#0a3622]/95 p-2.5 text-white no-underline shadow-[0_22px_38px_-14px_rgba(0,0,0,0.7)] backdrop-blur-md transition hover:scale-105 sm:flex lg:-right-6"
-          >
-            <div class="h-12 w-14 shrink-0 overflow-hidden rounded-xl border border-white/15">
-              <IllustrationFiliere nom={String(vedette2.data.icone ?? 'graphique')} classe="h-full w-full" />
-            </div>
-            <div class="min-w-0">
-              <p class="truncate font-display text-sm font-black text-white">{vedette2.data.titre}</p>
-              <p class="text-[11px] font-bold text-jaune">{t(lang, 'home.discover_trade')} →</p>
-            </div>
-          </a>
-        )}
       </div>
     </div>
 
@@ -296,10 +251,10 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
   )}
 
   {/* ========================================================================
-      MÉTIERS / FILIÈRES  Swipe Deck mobile + Grille 3D Tilt desktop
+      MÉTIERS / FILIÈRES  Carrousel mobile et grille de cartes
       ======================================================================== */}
   {filieres.length > 0 && (
-    <section class="motif-ndop relative py-12 sm:py-16 lg:py-20">
+    <section class="relative py-12 sm:py-16 lg:py-20">
       <div class="mx-auto max-w-6xl px-4">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -324,14 +279,13 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
       </div>
 
       {/* Conteneur pleine largeur sur mobile pour un vrai carrousel bord-à-bord */}
-      <div class="scene-3d mx-auto mt-7 max-w-6xl sm:px-4">
+      <div class="mx-auto mt-7 max-w-6xl sm:px-4">
         <ul class="rail-mobile" data-rail>
           {filieres.map((f, i) => (
             <li data-revele style={`transition-delay: ${(i % 3) * 70}ms`}>
               <a
                 href={localizeUrl(`/formations/${f.data.slug ?? f.id}/`, lang)}
-                data-tilt="6"
-                class="carte-3d group flex h-full flex-col overflow-hidden rounded-[22px] border border-filet bg-white no-underline"
+                class="carte-vive group flex h-full flex-col overflow-hidden rounded-[22px] border border-filet bg-white no-underline"
               >
                 <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-filet bg-[#062819]">
                   {estPresent(f.data.photo) ? (
@@ -394,7 +348,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
   <QuizOrientation />
 
   {/* ========================================================================
-      PARCOURS EN 3 ÉTAPES  Cartes tactiles avec numéros 3D extrudés
+      PARCOURS EN 3 ÉTAPES
       ======================================================================== */}
   <section class="border-y border-filet bg-white py-12 sm:py-16">
     <div class="mx-auto max-w-6xl px-4">
@@ -473,7 +427,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
         </div>
       </div>
 
-      <aside data-revele style="transition-delay: 110ms" class="surface-atelier grain-surface relative overflow-hidden rounded-3xl border border-white/15 p-6 text-white shadow-[var(--ombre-3d-carte)] sm:p-8">
+      <aside data-revele style="transition-delay: 110ms" class="surface-atelier relative overflow-hidden rounded-3xl border border-white/15 p-6 text-white shadow-xl sm:p-8">
         <Embleme filigrane class="pointer-events-none absolute -bottom-10 -right-10 h-44 w-44 opacity-25" />
         <div class="relative z-10">
           <p class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-jaune">
@@ -595,7 +549,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
   {/* ========================================================================
       APPEL À L'ACTION FINAL  Énergique et chaleureux
       ======================================================================== */}
-  <section data-revele class="surface-atelier grain-surface motif-kente relative overflow-hidden border-t border-white/10 text-white">
+  <section data-revele class="surface-atelier relative overflow-hidden border-t border-white/10 text-white">
     <div class="relative z-10 mx-auto max-w-4xl px-4 py-14 text-center sm:py-16">
       <Embleme class="mx-auto h-14 w-14 drop-shadow-[0_10px_22px_rgba(0,0,0,0.45)]" />
       <h2 class="mt-5 font-display text-[clamp(1.75rem,1.25rem+2vw,2.75rem)] font-black text-white">
