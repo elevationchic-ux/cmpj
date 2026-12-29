@@ -5,7 +5,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Embleme from '../Embleme.astro';
 import CalendrierSessions from '../CalendrierSessions.astro';
 import IconFiliere from '../IconFiliere.astro';
-import IllustrationFiliere from '../IllustrationFiliere.astro';
 import QuizOrientation from '../QuizOrientation.astro';
 import { getOrganisation, getSite, estPresent, getActualitesPubliees, getFilieresPubliees, getPartenaires, slugActualite } from '../../lib/contenu';
 import { getLang, localizeUrl, t, formatDate, nombreEnLettres, type Lang } from '../../lib/i18n';
@@ -49,26 +48,26 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
 ---
 
 <BaseLayout title={titre} description={description}>
-  {/* Hero institutionnel avec repères pratiques et filières mises en avant. */}
+  {/* Présentation du Centre, du Chef et des formations à la une. */}
   <section class="surface-atelier relative overflow-hidden text-white" aria-roledescription={lang === 'en' ? 'carousel' : 'carrousel'} aria-label={t(lang, 'home.hero_label')}>
-    <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.18fr_0.95fr] lg:gap-12 lg:pb-20 lg:pt-16">
+    <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-4 pb-10 pt-9 sm:pt-12 lg:grid-cols-[1.18fr_0.95fr] lg:gap-10 lg:pb-12 lg:pt-12">
       {/* Colonne texte + CTA */}
       <div>
-        <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-jaune-vif backdrop-blur-md sm:text-xs">
-          <span class="h-2 w-2 rounded-full bg-jaune shadow-[0_0_10px_#ffd13b]" aria-hidden="true"></span>
+        <div class="flex items-center gap-3 text-sm font-semibold text-white/75">
+          <span class="h-px w-6 bg-white/55" aria-hidden="true"></span>
           <span>{estPresent(org.categorie) ? org.categorie : t(lang, 'home.centre_default')}</span>
         </div>
 
         <div data-hero-slide="0" aria-hidden="false">
-          <h1 class="mt-5 font-display text-[clamp(2.15rem,1.4rem+3.4vw,3.65rem)] font-black leading-[1.06] tracking-[-0.03em] text-white">
+          <h1 class="mt-5 max-w-2xl font-serif text-[clamp(2.15rem,1.4rem+3.4vw,3.65rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
             {accroche ?? org.denomination_officielle}
           </h1>
 
-          <p class="mt-3 max-w-xl font-serif text-base font-medium leading-relaxed text-white/85 sm:text-lg">
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
             {estPresent(site.mission) ? site.mission : org.denomination_officielle}
           </p>
 
-          {/* Boutons 3D tactiles (pleine largeur agréable sur petit mobile) */}
+          {/* Actions principales */}
           <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={localizeUrl('/formations/', lang)} class="btn-3d-or w-full sm:w-auto">
               <span>{t(lang, 'home.cta_trades')}</span>
@@ -76,7 +75,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
                 <path d="M4 10h11M11 5l5 5-5 5" />
               </svg>
             </a>
-            <a href={localizeUrl('/admission/', lang)} class="btn-3d-brique w-full sm:w-auto">
+            <a href={localizeUrl('/admission/', lang)} class="btn-3d-verre w-full sm:w-auto">
               <span>{t(lang, 'home.cta_apply')}</span>
             </a>
             <a href={localizeUrl('/contact/', lang)} class="btn-3d-verre hidden sm:inline-flex">
@@ -113,10 +112,10 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
         </div>
 
         <div data-hero-slide="1" class="hidden" aria-hidden="true">
-          <p class="mt-5 text-xs font-extrabold uppercase tracking-[0.16em] text-jaune">
+          <p class="mt-5 text-sm font-semibold text-white/70">
             {lang === 'en' ? 'A word from the Centre Director' : 'Le mot du Chef du Centre'}
           </p>
-          <div class="mt-4 flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm sm:gap-5 sm:p-4">
+          <div class="mt-4 flex items-center gap-4 sm:gap-6">
             <img
               src="/images/identite/chef-centre-cmpjr.jpeg"
               alt={lang === 'en' ? 'Portrait of the Director of the CMPJ Regional Centre of the Littoral' : 'Portrait du Chef du Centre du CMPJ Régional du Littoral'}
@@ -124,15 +123,15 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
               height="914"
               loading="eager"
               decoding="async"
-              class="h-44 w-36 shrink-0 rounded-xl border border-white/25 object-cover object-[50%_25%] shadow-lg sm:h-56 sm:w-48"
+              class="h-40 w-32 shrink-0 rounded-md object-cover object-[50%_25%] sm:h-52 sm:w-40"
             />
             <div>
-              <blockquote class="font-serif text-lg font-bold leading-snug text-white sm:text-xl">
+              <blockquote class="font-serif text-lg font-semibold leading-snug text-white sm:text-xl">
                 {lang === 'en'
                   ? '“Your talent deserves more than a dream: let’s turn it into a profession, a strength and a future.”'
                   : '« Votre talent mérite mieux qu’un rêve : faisons-en un métier, une force et un avenir. »'}
               </blockquote>
-              <p class="mt-3 text-xs font-extrabold uppercase tracking-[0.1em] text-jaune-vif sm:text-sm">
+              <p class="mt-3 text-sm font-semibold text-white/70">
                 {lang === 'en' ? 'Director of the Centre' : 'Chef du Centre'}
               </p>
             </div>
@@ -144,14 +143,14 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
         </div>
 
         <div data-hero-slide="2" class="hidden" aria-hidden="true">
-          <p class="mt-5 text-xs font-extrabold uppercase tracking-[0.16em] text-jaune">{t(lang, 'home.hero_slide_session')}</p>
-          <h2 class="mt-3 max-w-xl font-display text-[clamp(2rem,1.4rem+3vw,3.35rem)] font-black leading-[1.06] tracking-[-0.03em] text-white">
+          <p class="mt-5 text-sm font-semibold text-white/70">{t(lang, 'home.hero_slide_session')}</p>
+          <h2 class="mt-3 max-w-xl font-serif text-[clamp(2rem,1.4rem+3vw,3.35rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
             {t(lang, 'home.hero_session_title')}
           </h2>
-          <p class="mt-4 max-w-xl font-serif text-base font-medium leading-relaxed text-white/85 sm:text-lg">
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
             {t(lang, 'home.hero_session_desc')}
           </p>
-          <p class="mt-4 inline-flex rounded-xl border border-jaune/40 bg-white/10 px-4 py-3 font-extrabold text-jaune-vif">
+          <p class="mt-4 font-semibold text-white">
             {t(lang, 'home.hero_session_fee')}
           </p>
           <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -161,13 +160,13 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
         </div>
 
         <div class="mt-7 flex items-center gap-2" role="group" aria-label={t(lang, 'home.hero_label')}>
-          <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20" data-hero-previous aria-label={t(lang, 'home.hero_previous')}>
+          <button type="button" class="grid h-8 w-8 place-items-center border border-white/25 text-white transition hover:bg-white/10" data-hero-previous aria-label={t(lang, 'home.hero_previous')}>
             <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H5m5 5-5-5 5-5" /></svg>
           </button>
-          <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20" data-hero-next aria-label={t(lang, 'home.hero_next')}>
+          <button type="button" class="grid h-8 w-8 place-items-center border border-white/25 text-white transition hover:bg-white/10" data-hero-next aria-label={t(lang, 'home.hero_next')}>
             <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" /></svg>
           </button>
-          <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20" data-hero-pause aria-label={t(lang, 'home.hero_pause')} data-label-pause={t(lang, 'home.hero_pause')} data-label-resume={t(lang, 'home.hero_resume')}>
+          <button type="button" class="grid h-8 w-8 place-items-center border border-white/25 text-white transition hover:bg-white/10" data-hero-pause aria-label={t(lang, 'home.hero_pause')} data-label-pause={t(lang, 'home.hero_pause')} data-label-resume={t(lang, 'home.hero_resume')}>
             <svg data-pause-icon viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z" /></svg>
             <svg data-play-icon viewBox="0 0 20 20" class="hidden h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M6 4.5a1 1 0 0 1 1.5-.86l8 4.5a1 1 0 0 1 0 1.72l-8 4.5A1 1 0 0 1 6 13.5z" /></svg>
           </button>
@@ -177,11 +176,9 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
 
       <div class="relative mx-auto w-full max-w-md lg:max-w-none">
         {vedette1 && (
-          <div
-            class="relative z-10 overflow-hidden rounded-3xl border border-white/15 bg-[#092f25]/90 p-2.5 shadow-xl"
-          >
+          <div class="relative z-10">
             <a href={localizeUrl(`/formations/${vedette1.data.slug ?? vedette1.id}/`, lang)} class="block no-underline">
-              <div class="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-white/15">
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-white/5">
                 {estPresent(vedette1.data.photo) ? (
                   <img
                     src={String(vedette1.data.photo)}
@@ -192,19 +189,18 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
                     height="400"
                   />
                 ) : (
-                  <IllustrationFiliere nom={String(vedette1.data.icone ?? 'electricite')} classe="h-full w-full" />
+                  <div class="grid h-full place-items-center bg-[#e7eee9] text-vert">
+                    <IconFiliere nom={String(vedette1.data.icone ?? 'electricite')} classe="h-20 w-20" />
+                  </div>
                 )}
-                <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-vert-nuit/85 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-jaune backdrop-blur-sm border border-white/15">
-                  <span class="h-1.5 w-1.5 rounded-full bg-jaune" aria-hidden="true"></span>
-                  {lang === 'en' ? 'Workshop' : 'Atelier'}
-                </span>
               </div>
-              <div class="flex items-center justify-between gap-3 px-2.5 pb-2 pt-3.5 text-white">
+              <div class="flex items-center justify-between gap-3 border-t border-white/20 pt-4 text-white">
                 <div class="min-w-0">
-                  <p class="truncate font-display text-lg font-black leading-tight text-white">{vedette1.data.titre}</p>
-                  <p class="mt-0.5 truncate text-xs text-white/70">{resumeCourt(vedette1.data.resume, 56)}</p>
+                  <p class="text-xs font-semibold text-white/65">{lang === 'en' ? 'Featured workshop' : 'Filière mise en avant'}</p>
+                  <p class="mt-1 truncate font-display text-lg font-bold leading-tight text-white">{vedette1.data.titre}</p>
+                  <p class="mt-1 truncate text-sm text-white/70">{resumeCourt(vedette1.data.resume, 70)}</p>
                 </div>
-                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-jaune text-vert-nuit shadow-[0_3px_0_#b57c00]">
+                <span class="shrink-0 text-white/70">
                   <svg viewBox="0 0 20 20" class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 10h11M11 5l5 5-5 5" />
                   </svg>
@@ -225,29 +221,26 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
       BANDEAU PARTENAIRES
       ======================================================================== */}
   {partenaires.length > 0 && (
-    <div class="defilement border-b border-filet bg-white py-3.5 shadow-[0_4px_14px_-10px_rgba(3,41,25,0.12)]" aria-label={t(lang, 'home.partners_label')}>
-      <p class="sr-only">{t(lang, 'home.partners_label')}</p>
-      <div class="defilement-piste">
-        {[0, 1].map((copie) => (
-          <ul class:list={['flex shrink-0 items-center gap-10 pr-10', copie === 1 && 'aria-hidden']} aria-hidden={copie === 1 ? 'true' : undefined}>
-            {partenaires.map((p) => (
-              <li class="flex items-center gap-3">
-                <span class="h-2 w-2 rotate-45 bg-jaune shadow-[0_0_0_2px_rgba(244,180,0,0.22)]" aria-hidden="true"></span>
-                {estPresent(p.url) ? (
-                  <a href={String(p.url)} rel="noopener noreferrer" target="_blank" class="flex items-center gap-3 font-display text-sm font-extrabold uppercase tracking-[0.12em] text-vert-nuit/75 no-underline transition hover:text-brique sm:text-base">
-                    {estPresent(p.logo) ? <img src={String(p.logo)} alt={p.nom} width="140" height="56" loading="lazy" decoding="async" class="h-12 w-auto max-w-[140px] object-contain" /> : p.nom}
-                  </a>
-                ) : (
-                  <span class="flex items-center gap-3 font-display text-sm font-extrabold uppercase tracking-[0.12em] text-vert-nuit/75 sm:text-base">
-                    {estPresent(p.logo) ? <img src={String(p.logo)} alt={p.nom} width="140" height="56" loading="lazy" decoding="async" class="h-12 w-auto max-w-[140px] object-contain" /> : p.nom}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        ))}
+    <section class="border-b border-filet bg-white" aria-label={t(lang, 'home.partners_label')}>
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-8">
+        <p class="shrink-0 text-sm font-semibold text-gris">{t(lang, 'home.partners_label')}</p>
+        <ul class="flex flex-wrap items-center gap-x-8 gap-y-3">
+          {partenaires.map((p) => (
+            <li>
+              {estPresent(p.url) ? (
+                <a href={String(p.url)} rel="noopener noreferrer" target="_blank" class="flex items-center text-sm font-semibold text-encre/75 no-underline transition hover:text-vert">
+                  {estPresent(p.logo) ? <img src={String(p.logo)} alt={p.nom} width="140" height="56" loading="lazy" decoding="async" class="h-10 w-auto max-w-[140px] object-contain" /> : p.nom}
+                </a>
+              ) : (
+                <span class="flex items-center text-sm font-semibold text-encre/75">
+                  {estPresent(p.logo) ? <img src={String(p.logo)} alt={p.nom} width="140" height="56" loading="lazy" decoding="async" class="h-10 w-auto max-w-[140px] object-contain" /> : p.nom}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    </section>
   )}
 
   {/* ========================================================================
@@ -299,11 +292,13 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
                       height="400"
                     />
                   ) : estPresent(f.data.icone) ? (
-                    <IllustrationFiliere nom={String(f.data.icone)} classe="h-full w-full transition duration-500 group-hover:scale-105" />
+                      <div class="grid h-full place-items-center bg-[#e7eee9] text-vert">
+                        <IconFiliere nom={String(f.data.icone)} classe="h-16 w-16" />
+                      </div>
                   ) : (
-                    <div class="grid h-full place-items-center text-white"><IconFiliere nom="" classe="h-10 w-10" /></div>
+                      <div class="grid h-full place-items-center bg-[#e7eee9] text-vert"><IconFiliere nom="" classe="h-10 w-10" /></div>
                   )}
-                  <span class="absolute left-3 top-3 inline-flex h-8 min-w-[2rem] items-center justify-center rounded-lg border border-white/25 bg-vert-nuit/80 px-2 font-display text-xs font-black text-jaune backdrop-blur-sm">
+                    <span class="absolute left-3 top-3 inline-flex h-7 min-w-[1.75rem] items-center justify-center bg-white/90 px-2 text-xs font-semibold text-vert-nuit">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </div>
@@ -314,7 +309,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
                       {f.data.titre}
                     </h3>
                     {estPresent(f.data.icone) && (
-                      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-vert-clair text-vert">
+                      <span class="mt-1 shrink-0 text-vert">
                         <IconFiliere nom={String(f.data.icone)} classe="h-4.5 w-4.5" />
                       </span>
                     )}
@@ -323,8 +318,8 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
                     <p class="mt-2 flex-1 text-sm leading-relaxed text-encre/75">{resumeCourt(f.data.resume, 108)}</p>
                   )}
                   <div class="mt-4 flex items-center justify-between border-t border-filet/80 pt-3">
-                    <span class="text-sm font-extrabold text-brique">{t(lang, 'home.discover_trade')}</span>
-                    <span class="grid h-8 w-8 place-items-center rounded-lg bg-brique-clair text-brique transition group-hover:translate-x-0.5 group-hover:bg-brique group-hover:text-white">
+                    <span class="text-sm font-semibold text-vert">{t(lang, 'home.discover_trade')}</span>
+                    <span class="text-vert transition group-hover:translate-x-0.5">
                       <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M4 10h11M11 5l5 5-5 5" />
                       </svg>
@@ -359,29 +354,26 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
         </h2>
       </div>
 
-      <ol class="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-6">
-        <li data-revele style="transition-delay: 0ms" class="carte-vive relative overflow-hidden p-5 sm:p-6">
-          <div class="h-1 w-14 rounded-full bg-vert" aria-hidden="true"></div>
-          <span class="mt-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-vert font-display text-xl font-black text-white shadow-[0_4px_0_#022114]">1</span>
-          <h3 class="mt-4 font-display text-lg font-black text-vert-nuit">{t(lang, 'home.step1_h')}</h3>
+      <ol class="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-8">
+        <li class="border-t border-filet pt-4">
+          <span class="font-serif text-3xl font-semibold text-vert/65">01</span>
+          <h3 class="mt-3 font-display text-lg font-bold text-vert-nuit">{t(lang, 'home.step1_h')}</h3>
           <p class="mt-1.5 text-sm leading-relaxed text-encre/80">
             <a class="font-bold text-vert no-underline hover:underline" href={localizeUrl('/formations/', lang)}>{t(lang, 'home.step1_1')}</a>{t(lang, 'home.step1_2')}
           </p>
         </li>
 
-        <li data-revele style="transition-delay: 100ms" class="carte-vive relative overflow-hidden p-5 sm:p-6">
-          <div class="h-1 w-14 rounded-full bg-brique" aria-hidden="true"></div>
-          <span class="mt-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brique font-display text-xl font-black text-white shadow-[0_4px_0_#7e101c]">2</span>
-          <h3 class="mt-4 font-display text-lg font-black text-vert-nuit">{t(lang, 'home.step2_h')}</h3>
+        <li class="border-t border-filet pt-4">
+          <span class="font-serif text-3xl font-semibold text-vert/65">02</span>
+          <h3 class="mt-3 font-display text-lg font-bold text-vert-nuit">{t(lang, 'home.step2_h')}</h3>
           <p class="mt-1.5 text-sm leading-relaxed text-encre/80">
-            <a class="font-bold text-brique no-underline hover:underline" href={localizeUrl('/admission/', lang)}>{t(lang, 'home.step2_1')}</a>{t(lang, 'home.step2_2')}
+            <a class="font-bold text-vert no-underline hover:underline" href={localizeUrl('/admission/', lang)}>{t(lang, 'home.step2_1')}</a>{t(lang, 'home.step2_2')}
           </p>
         </li>
 
-        <li data-revele style="transition-delay: 200ms" class="carte-vive relative overflow-hidden p-5 sm:p-6">
-          <div class="h-1 w-14 rounded-full bg-jaune" aria-hidden="true"></div>
-          <span class="mt-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-jaune font-display text-xl font-black text-vert-nuit shadow-[0_4px_0_#b57c00]">3</span>
-          <h3 class="mt-4 font-display text-lg font-black text-vert-nuit">{t(lang, 'home.step3_h')}</h3>
+        <li class="border-t border-filet pt-4">
+          <span class="font-serif text-3xl font-semibold text-vert/65">03</span>
+          <h3 class="mt-3 font-display text-lg font-bold text-vert-nuit">{t(lang, 'home.step3_h')}</h3>
           <p class="mt-1.5 text-sm leading-relaxed text-encre/80">
             {t(lang, 'home.step3_1')}<a class="font-bold text-vert no-underline hover:underline" href={localizeUrl('/contact/', lang)}>{t(lang, 'home.step3_link')}</a>{t(lang, 'home.step3_2')}
           </p>
@@ -427,8 +419,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
         </div>
       </div>
 
-      <aside data-revele style="transition-delay: 110ms" class="surface-atelier relative overflow-hidden rounded-3xl border border-white/15 p-6 text-white shadow-xl sm:p-8">
-        <Embleme filigrane class="pointer-events-none absolute -bottom-10 -right-10 h-44 w-44 opacity-25" />
+      <aside data-revele style="transition-delay: 110ms" class="surface-atelier relative overflow-hidden border-l border-white/25 p-6 text-white sm:p-8">
         <div class="relative z-10">
           <p class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-jaune">
             <span class="h-2 w-2 rounded-full bg-jaune" aria-hidden="true"></span>
@@ -546,23 +537,22 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
     </section>
   )}
 
-  {/* ========================================================================
-      APPEL À L'ACTION FINAL  Énergique et chaleureux
-      ======================================================================== */}
+  {/* Invitation finale à découvrir les formations ou à déposer un dossier. */}
   <section data-revele class="surface-atelier relative overflow-hidden border-t border-white/10 text-white">
-    <div class="relative z-10 mx-auto max-w-4xl px-4 py-14 text-center sm:py-16">
-      <Embleme class="mx-auto h-14 w-14 drop-shadow-[0_10px_22px_rgba(0,0,0,0.45)]" />
-      <h2 class="mt-5 font-display text-[clamp(1.75rem,1.25rem+2vw,2.75rem)] font-black text-white">
-        {t(lang, 'home.band_h')}
-      </h2>
-      <p class="mx-auto mt-3 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-        {t(lang, 'home.band_p')}
-      </p>
-      <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+    <div class="relative z-10 mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="font-serif text-[clamp(1.75rem,1.25rem+2vw,2.75rem)] font-semibold text-white">
+          {t(lang, 'home.band_h')}
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-white/80 sm:text-lg">
+          {t(lang, 'home.band_p')}
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row">
         <a href={localizeUrl('/formations/', lang)} class="btn-3d-or w-full sm:w-auto">
           {t(lang, 'home.cta_trades')}
         </a>
-        <a href={localizeUrl('/admission/', lang)} class="btn-3d-brique w-full sm:w-auto">
+        <a href={localizeUrl('/admission/', lang)} class="btn-3d-verre w-full sm:w-auto">
           {t(lang, 'home.cta_apply')}
         </a>
       </div>

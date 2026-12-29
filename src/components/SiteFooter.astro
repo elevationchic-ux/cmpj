@@ -1,6 +1,5 @@
 ---
-// Pied de page architectural : surface vert nuit texturée, emblème 3D,
-// coordonnées réelles et navigation claire FR/EN.
+// Pied de page institutionnel : coordonnées réelles et navigation FR/EN.
 import { getNavigation, estPresent } from '../lib/contenu';
 import { getLang, localizeUrl, t, formatDate, type Lang } from '../lib/i18n';
 import Embleme from './Embleme.astro';
@@ -34,12 +33,11 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
 
 <footer class="surface-atelier relative mt-0 overflow-hidden pb-28 text-white/90 lg:pb-12">
   <div class="ruban-cmr relative z-10 h-[5px]" aria-hidden="true"></div>
-  <Embleme filigrane class="pointer-events-none absolute -bottom-24 -right-20 h-80 w-80 opacity-30" />
 
   <div class="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_0.9fr_0.9fr]">
     <div>
       <div class="flex items-center gap-3.5">
-        <Embleme class="h-12 w-12 shrink-0 drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)]" />
+        <Embleme class="h-12 w-12 shrink-0" />
         <div>
           <p class="font-display text-lg font-black leading-tight text-white">
             {org.denomination_courte ?? 'CMPJ Régional du Littoral'}
@@ -53,7 +51,7 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
     </div>
 
     <div>
-      <h2 class="mb-3 font-display text-xs font-extrabold uppercase tracking-[0.15em] text-jaune">
+      <h2 class="mb-3 font-display text-xs font-bold uppercase tracking-[0.08em] text-white/70">
         {t(lang, 'footer.find')}
       </h2>
       {estPresent(ligneAdresse) && <p class="text-sm leading-relaxed text-white/85">{ligneAdresse}</p>}
@@ -81,7 +79,7 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
 
     {sections.length > 0 && (
       <div>
-        <h2 class="mb-3 font-display text-xs font-extrabold uppercase tracking-[0.15em] text-jaune">
+        <h2 class="mb-3 font-display text-xs font-bold uppercase tracking-[0.08em] text-white/70">
           {t(lang, 'footer.site')}
         </h2>
         <nav aria-label={t(lang, 'a11y.footer_links')}>
@@ -100,7 +98,7 @@ const ligneAdresse = [adr.rue, adr.repere, adr.quartier, adr.ville, adr.region, 
     )}
 
     <div>
-      <h2 class="mb-3 font-display text-xs font-extrabold uppercase tracking-[0.15em] text-jaune">
+      <h2 class="mb-3 font-display text-xs font-bold uppercase tracking-[0.08em] text-white/70">
         {t(lang, 'footer.follow')}
       </h2>
       <ul class="space-y-1.5 text-sm">

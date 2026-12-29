@@ -1,6 +1,5 @@
 ---
-// En-tête mobile-first : bandeau officiel compact, navigation fluide sur verre dépoli,
-// tiroir mobile tactile bien structuré et bouton d'action 3D.
+// En-tête mobile-first : bandeau officiel, navigation claire et menu mobile accessible.
 import { getNavigation, estPresent } from '../lib/contenu';
 import { getLang, localizeUrl, t, type Lang } from '../lib/i18n';
 import BasculeLangue from './BasculeLangue.astro';
@@ -27,7 +26,7 @@ const isActive = (url: string) =>
     : courante === url || courante.startsWith(url.replace(/\/$/, ''));
 ---
 
-<header class="sticky top-0 z-50 border-b border-filet/90 bg-[#f6f7f6]/92 backdrop-blur-xl shadow-[0_6px_24px_-16px_rgb(3,41,25,0.28)]">
+<header class="sticky top-0 z-50 border-b border-filet bg-white">
   {/* Liseré tricolore national */}
   <div class="ruban-cmr h-[4px]" aria-hidden="true"></div>
 
@@ -78,17 +77,17 @@ const isActive = (url: string) =>
 
       {/* Navigation Desktop */}
       <nav class="hidden lg:block" aria-label={t(lang, 'a11y.main_nav')}>
-        <ul class="flex items-center gap-1 rounded-2xl border border-filet/90 bg-white/85 p-1 shadow-[0_2px_0_rgb(3,41,25,0.05)]">
+        <ul class="flex items-center gap-1">
           {liens.filter((l) => l.url !== localizeUrl('/admission/', lang)).map((lien) => (
             <li>
               <a
                 href={lien.url}
                 aria-current={isActive(lien.url) ? 'page' : undefined}
                 class:list={[
-                  'block whitespace-nowrap rounded-xl px-3.5 py-2 text-[0.9rem] font-bold no-underline transition-all',
+                  'block whitespace-nowrap border-b-2 px-2.5 py-3 text-[0.9rem] font-semibold no-underline transition-colors',
                   isActive(lien.url)
-                    ? 'bg-vert-nuit text-white shadow-[0_2px_0_#021c11]'
-                    : 'text-encre hover:bg-vert-clair hover:text-vert-nuit',
+                    ? 'border-vert text-vert'
+                    : 'border-transparent text-encre hover:border-vert/40 hover:text-vert',
                 ]}
               >
                 {lien.titre}
