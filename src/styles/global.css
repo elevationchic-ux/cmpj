@@ -96,8 +96,8 @@
   --color-jaune-vif: #ffd13b;
   --color-jaune-doux: #fff4cc;
   --color-jaune-ambre: #b57c00;
-  --color-fond: #f4f0e6;
-  --color-fond-clair: #fbf9f4;
+  --color-fond: #eef0ef;
+  --color-fond-clair: #f7f8f7;
   --color-surface: #ffffff;
   --color-encre: #0e1f17;
   --color-gris: #4f635a;
@@ -177,9 +177,9 @@
     overflow-x: clip;
     background-color: var(--color-fond);
     background-image:
-      radial-gradient(ellipse 75% 45% at 10% 0%, rgb(244 180 0 / 0.08), transparent 60%),
-      radial-gradient(ellipse 65% 40% at 92% 30%, rgb(0 104 60 / 0.07), transparent 62%),
-      linear-gradient(180deg, #faf7ef 0%, #f3eee2 100%);
+      radial-gradient(ellipse 75% 45% at 10% 0%, rgb(100 116 139 / 0.05), transparent 60%),
+      radial-gradient(ellipse 65% 40% at 92% 30%, rgb(148 163 184 / 0.05), transparent 62%),
+      linear-gradient(180deg, #f7f8f8 0%, #e9edec 100%);
     color: var(--color-encre);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -268,7 +268,7 @@
     width: 0.45rem;
     height: 1.35rem;
     border-radius: 999px;
-    background: linear-gradient(180deg, var(--color-vert) 0%, var(--color-jaune) 100%);
+    background: linear-gradient(180deg, #0b6843 0%, #4b8c6e 100%);
     flex-shrink: 0;
   }
   .prose h3 { margin-top: 1.5rem; color: var(--color-vert); }
