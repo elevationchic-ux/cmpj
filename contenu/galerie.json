@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "id": "portrait-chef-centre",
+    "lang": "fr",
+    "titre": "Le Chef du Centre",
+    "date": null,
+    "media": [
+      {
+        "url": "/images/identite/chef-centre-cmpjr.jpeg",
+        "legende": "Portrait du Chef du Centre du CMPJ Régional du Littoral",
+        "credits": "CMPJ-R",
+        "type": "image"
+      }
+    ]
+  },
+  {
+    "id": "centre-director-portrait",
+    "lang": "en",
+    "titre": "The Centre Director",
+    "date": null,
+    "media": [
+      {
+        "url": "/images/identite/chef-centre-cmpjr.jpeg",
+        "legende": "Portrait of the Director of the CMPJ Regional Centre of the Littoral",
+        "credits": "CMPJ-R",
+        "type": "image"
+      }
+    ]
+  }
+]

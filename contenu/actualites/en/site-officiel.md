@@ -1,6 +1,7 @@
 ---
 titre: "CMPJ-R launches its official website"
-date: 2026-12-29
+date: 2026-11-01
+date_affichage: "November 2026"
 categorie: Centre news
 resume: "Launched in November 2026, the official website brings together information about training, admissions, news and Centre activities."
 image: /images/identite/cmpjr-logo.jpeg

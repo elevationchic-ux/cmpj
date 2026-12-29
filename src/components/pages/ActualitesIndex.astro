@@ -59,7 +59,7 @@ const ldEvenements = evenements.map(({ e, date }) => ({
             {carrières.map((a) => (
               <li>
                 <a href={localizeUrl(`/actualites/${slugActualite(a.id)}/`, lang)} class="carte-vive group block border-l-4 border-brique bg-white p-5 no-underline">
-                  <time class="text-xs font-bold text-gris">{formatDate(a.data.date, lang)}</time>
+                  <time class="text-xs font-bold text-gris">{a.data.date_affichage ?? formatDate(a.data.date, lang)}</time>
                   <h3 class="mt-1 font-display text-lg font-black text-vert-nuit group-hover:text-vert">{a.data.titre}</h3>
                   {estPresent(a.data.resume) && <p class="mt-1.5 text-sm text-encre/80">{a.data.resume}</p>}
                 </a>
@@ -99,7 +99,7 @@ const ldEvenements = evenements.map(({ e, date }) => ({
             {actualites.map((a) => (
               <li data-titre={a.data.titre.toLowerCase()} data-cat={(a.data.categorie ?? '').toLowerCase()} data-resume={(a.data.resume ?? '').toLowerCase()}>
                 <a href={localizeUrl(`/actualites/${slugActualite(a.id)}/`, lang)} class="carte-vive group block p-5 no-underline">
-                  <time class="text-xs font-bold text-gris">{formatDate(a.data.date, lang)}</time>
+                  <time class="text-xs font-bold text-gris">{a.data.date_affichage ?? formatDate(a.data.date, lang)}</time>
                   {estPresent(a.data.categorie) && <span class="ml-2 inline-block rounded-md bg-vert-clair px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-vert">{a.data.categorie}</span>}
                   <h3 class="mt-2 font-display text-xl font-black text-vert-nuit group-hover:text-vert">{a.data.titre}</h3>
                   {estPresent(a.data.resume) && <p class="mt-1.5 text-sm text-encre/80">{a.data.resume}</p>}

@@ -1,6 +1,7 @@
 ---
 titre: "CMPJ-R formalises its partnership with CADC"
-date: 2026-12-29
+date: 2026-11-15
+date_affichage: "November–December 2026"
 categorie: Partnerships
 resume: "Code Axis Digital Cameroun (CADC) supports the Centre in designing and developing its official website."
 image: /images/partenaires/cadc-logo.webp

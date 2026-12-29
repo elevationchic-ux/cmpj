@@ -1,6 +1,7 @@
 ---
 titre: "CMPJ-R launches its official social media accounts"
-date: 2026-12-29
+date: 2026-12-01
+date_affichage: "December 2026"
 categorie: Centre news
 resume: "The Centre's official pages are now available on Facebook, Instagram, LinkedIn and YouTube."
 image: null

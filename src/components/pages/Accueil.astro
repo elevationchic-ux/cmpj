@@ -139,7 +139,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
               height="914"
               loading="eager"
               decoding="async"
-              class="h-28 w-24 shrink-0 rounded-xl border border-white/25 object-cover object-[50%_25%] shadow-lg sm:h-36 sm:w-32"
+              class="h-44 w-36 shrink-0 rounded-xl border border-white/25 object-cover object-[50%_25%] shadow-lg sm:h-56 sm:w-48"
             />
             <div>
               <blockquote class="font-serif text-lg font-bold leading-snug text-white sm:text-xl">
@@ -581,7 +581,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
           {actualites.map((a) => (
             <li data-revele>
               <a href={localizeUrl(`/actualites/${slugActualite(a.id)}/`, lang)} class="carte-vive group block h-full p-5 no-underline">
-                <time class="text-xs font-bold text-gris">{formatDate(a.data.date, lang)}</time>
+                <time class="text-xs font-bold text-gris">{a.data.date_affichage ?? formatDate(a.data.date, lang)}</time>
                 <h3 class="mt-2 font-display text-lg font-black text-vert-nuit group-hover:text-vert">{a.data.titre}</h3>
                 {estPresent(a.data.resume) && <p class="mt-2 text-sm text-encre/75">{a.data.resume}</p>}
               </a>

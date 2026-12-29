@@ -147,6 +147,7 @@ const actualites = defineCollection({
     lang: langue,
     titre: z.string(),
     date: z.coerce.date(),
+    date_affichage: texteLibre,
     categorie: texteLibre,
     resume: texteLibre,
     image: texteLibre,

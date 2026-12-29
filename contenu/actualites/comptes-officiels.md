@@ -1,6 +1,7 @@
 ---
 titre: "Le CMPJ-R lance ses comptes officiels sur les réseaux sociaux"
-date: 2026-12-29
+date: 2026-12-01
+date_affichage: "Décembre 2026"
 categorie: Actualité du Centre
 resume: "Les pages officielles du Centre sont désormais accessibles sur Facebook, Instagram, LinkedIn et YouTube."
 image: null

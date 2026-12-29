@@ -1,6 +1,7 @@
 ---
 titre: "Le CMPJ-R réceptionne du matériel pour ses formations"
-date: 2026-12-29
+date: 2026-11-15
+date_affichage: "Novembre–décembre 2026"
 categorie: Actualité du Centre
 resume: "Du matériel destiné aux activités de formation a été réceptionné par le Centre en novembre et décembre 2026."
 image: null

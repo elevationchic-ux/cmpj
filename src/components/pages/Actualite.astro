@@ -29,7 +29,7 @@ const description = estPresent(a.data.resume) ? a.data.resume : a.data.titre;
 
     <header>
       <div class="flex items-center gap-3 text-sm">
-        <time class="text-gris">{formatDate(a.data.date, lang)}</time>
+        <time class="text-gris">{a.data.date_affichage ?? formatDate(a.data.date, lang)}</time>
         {estPresent(a.data.categorie) && <span class="font-semibold uppercase tracking-wide text-vert">{a.data.categorie}</span>}
       </div>
       <h1 class="mt-2 text-vert-nuit">{a.data.titre}</h1>

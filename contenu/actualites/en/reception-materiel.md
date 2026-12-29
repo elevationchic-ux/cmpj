@@ -1,6 +1,7 @@
 ---
 titre: "CMPJ-R receives equipment for its training programmes"
-date: 2026-12-29
+date: 2026-11-15
+date_affichage: "November–December 2026"
 categorie: Centre news
 resume: "The Centre received equipment for its training activities in November and December 2026."
 image: null
