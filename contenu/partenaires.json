@@ -2,9 +2,19 @@
   { "id": "orange-fablab", "lang": "fr", "nom": "Orange FabLab", "role": "Numérique et innovation", "url": "https://www.orange.cm", "ordre": 1 },
   { "id": "unesco", "lang": "fr", "nom": "UNESCO", "role": "Éducation et culture", "url": "https://www.unesco.org", "ordre": 2 },
   { "id": "unicef", "lang": "fr", "nom": "UNICEF", "role": "Jeunesse et protection de l'enfance", "url": "https://www.unicef.org", "ordre": 3 },
-  { "id": "cadc", "lang": "fr", "nom": "CADC", "role": "Conception et développement de la plateforme", "url": "https://codeaxis.vercel.app", "ordre": 4 },
+  { "id": "cadc", "lang": "fr", "nom": "CADC", "role": "Conception et développement de la plateforme", "url": "https://codeaxis.vercel.app", "logo": "/images/partenaires/cadc-logo.webp", "ordre": 4 },
+  { "id": "gbc-hima", "lang": "fr", "nom": "German Business Center HIMA", "role": "Partenaire de formation professionnelle", "url": null, "logo": "/images/partenaires/gbc-hima.jpeg", "ordre": 5 },
+  { "id": "onj", "lang": "fr", "nom": "ONJ", "role": "Observatoire national de la jeunesse", "url": null, "logo": "/images/partenaires/onj.jpeg", "ordre": 6 },
+  { "id": "minjec", "lang": "fr", "nom": "MINJEC", "role": "Tutelle ministérielle", "url": null, "logo": "/images/partenaires/minjec.jpeg", "ordre": 7 },
+  { "id": "vitrine-237", "lang": "fr", "nom": "Vitrine 237", "role": "Visibilité et services numériques", "url": null, "logo": "/images/partenaires/vitrine-237.jpeg", "ordre": 8 },
+  { "id": "myc-sarl", "lang": "fr", "nom": "MYC SARL", "role": null, "url": null, "logo": "/images/partenaires/myc-sarl.jpeg", "ordre": 9 },
   { "id": "orange-fablab-en", "lang": "en", "nom": "Orange FabLab", "role": "Digital and innovation", "url": "https://www.orange.cm", "ordre": 1 },
   { "id": "unesco-en", "lang": "en", "nom": "UNESCO", "role": "Education and culture", "url": "https://www.unesco.org", "ordre": 2 },
   { "id": "unicef-en", "lang": "en", "nom": "UNICEF", "role": "Youth and child protection", "url": "https://www.unicef.org", "ordre": 3 },
-  { "id": "cadc-en", "lang": "en", "nom": "CADC", "role": "Platform design and development", "url": "https://codeaxis.vercel.app", "ordre": 4 }
+  { "id": "cadc-en", "lang": "en", "nom": "CADC", "role": "Platform design and development", "url": "https://codeaxis.vercel.app", "logo": "/images/partenaires/cadc-logo.webp", "ordre": 4 },
+  { "id": "gbc-hima-en", "lang": "en", "nom": "German Business Center HIMA", "role": "Vocational training partner", "url": null, "logo": "/images/partenaires/gbc-hima.jpeg", "ordre": 5 },
+  { "id": "onj-en", "lang": "en", "nom": "ONJ", "role": "National Youth Observatory", "url": null, "logo": "/images/partenaires/onj.jpeg", "ordre": 6 },
+  { "id": "minjec-en", "lang": "en", "nom": "MINJEC", "role": "Supervising ministry", "url": null, "logo": "/images/partenaires/minjec.jpeg", "ordre": 7 },
+  { "id": "vitrine-237-en", "lang": "en", "nom": "Vitrine 237", "role": "Digital visibility and services", "url": null, "logo": "/images/partenaires/vitrine-237.jpeg", "ordre": 8 },
+  { "id": "myc-sarl-en", "lang": "en", "nom": "MYC SARL", "role": null, "url": null, "logo": "/images/partenaires/myc-sarl.jpeg", "ordre": 9 }
 ]

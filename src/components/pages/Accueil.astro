@@ -5,10 +5,11 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Embleme from '../Embleme.astro';
+import CalendrierSessions from '../CalendrierSessions.astro';
 import IconFiliere from '../IconFiliere.astro';
 import IllustrationFiliere from '../IllustrationFiliere.astro';
 import QuizOrientation from '../QuizOrientation.astro';
-import { getOrganisation, getSite, estPresent, getActualitesPubliees, getFilieresPubliees, getPartenaires } from '../../lib/contenu';
+import { getOrganisation, getSite, estPresent, getActualitesPubliees, getFilieresPubliees, getPartenaires, slugActualite } from '../../lib/contenu';
 import { getLang, localizeUrl, t, formatDate, nombreEnLettres, type Lang } from '../../lib/i18n';
 
 const lang: Lang = getLang(Astro.url.pathname);
@@ -52,9 +53,9 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
 
 <BaseLayout title={titre} description={description}>
   {/* ========================================================================
-      HERO 3D ATELIER — Immersif, lumineux et immédiatement lisible sur mobile
+      HERO 3D ATELIER  Immersif, lumineux et immédiatement lisible sur mobile
       ======================================================================== */}
-  <section class="surface-atelier grain-surface motif-kente relative overflow-hidden text-white">
+  <section class="surface-atelier grain-surface motif-kente relative overflow-hidden text-white" aria-roledescription={lang === 'en' ? 'carousel' : 'carrousel'} aria-label={t(lang, 'home.hero_label')}>
     {/* Grille perspective 3D au sol */}
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-56 overflow-hidden opacity-60" aria-hidden="true">
       <div class="grille-3d mx-auto h-full w-[140%] -ml-[20%]"></div>
@@ -73,55 +74,88 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
           <span>{estPresent(org.categorie) ? org.categorie : t(lang, 'home.centre_default')}</span>
         </div>
 
-        <h1 class="mt-5 font-display text-[clamp(2.15rem,1.4rem+3.4vw,3.65rem)] font-black leading-[1.06] tracking-[-0.03em] text-white">
-          {accroche ?? org.denomination_officielle}
-        </h1>
+        <div data-hero-slide="0" aria-hidden="false">
+          <h1 class="mt-5 font-display text-[clamp(2.15rem,1.4rem+3.4vw,3.65rem)] font-black leading-[1.06] tracking-[-0.03em] text-white">
+            {accroche ?? org.denomination_officielle}
+          </h1>
 
-        <p class="mt-3 max-w-xl font-serif text-base font-medium leading-relaxed text-white/85 sm:text-lg">
-          {estPresent(site.mission) ? site.mission : org.denomination_officielle}
-        </p>
+          <p class="mt-3 max-w-xl font-serif text-base font-medium leading-relaxed text-white/85 sm:text-lg">
+            {estPresent(site.mission) ? site.mission : org.denomination_officielle}
+          </p>
 
-        {/* Boutons 3D tactiles (pleine largeur agréable sur petit mobile) */}
-        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href={localizeUrl('/formations/', lang)} class="btn-3d-or w-full sm:w-auto">
-            <span>{t(lang, 'home.cta_trades')}</span>
-            <svg viewBox="0 0 20 20" class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 10h11M11 5l5 5-5 5" />
-            </svg>
-          </a>
-          <a href={localizeUrl('/admission/', lang)} class="btn-3d-brique w-full sm:w-auto">
-            <span>{t(lang, 'home.cta_apply')}</span>
-          </a>
-          <a href={localizeUrl('/contact/', lang)} class="btn-3d-verre hidden sm:inline-flex">
-            {t(lang, 'home.cta_contact')}
-          </a>
+          {/* Boutons 3D tactiles (pleine largeur agréable sur petit mobile) */}
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={localizeUrl('/formations/', lang)} class="btn-3d-or w-full sm:w-auto">
+              <span>{t(lang, 'home.cta_trades')}</span>
+              <svg viewBox="0 0 20 20" class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h11M11 5l5 5-5 5" />
+              </svg>
+            </a>
+            <a href={localizeUrl('/admission/', lang)} class="btn-3d-brique w-full sm:w-auto">
+              <span>{t(lang, 'home.cta_apply')}</span>
+            </a>
+            <a href={localizeUrl('/contact/', lang)} class="btn-3d-verre hidden sm:inline-flex">
+              {t(lang, 'home.cta_contact')}
+            </a>
+          </div>
+
+          {/* Repères rapides compacts (lieu + tutelle) */}
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-5 text-xs font-bold text-white/80 sm:text-sm">
+            {estPresent(lieu) && (
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="h-4 w-4 text-jaune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" />
+                  <circle cx="12" cy="10" r="2.6" />
+                </svg>
+                {lieu}
+              </span>
+            )}
+            {estPresent(org.tutelle?.sigle) && (
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="h-4 w-4 text-jaune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 21h18M5 21V10m14 11V10M3 10l9-6.5L21 10" />
+                </svg>
+                {org.tutelle?.sigle}
+              </span>
+            )}
+            {nb > 0 && (
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2 w-2 rounded-full bg-brique" aria-hidden="true"></span>
+                {nb} {nb > 1 ? t(lang, 'home.acc_plural') : t(lang, 'home.acc_one')}
+              </span>
+            )}
+          </div>
         </div>
 
-        {/* Repères rapides compacts (lieu + tutelle) */}
-        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-5 text-xs font-bold text-white/80 sm:text-sm">
-          {estPresent(lieu) && (
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="h-4 w-4 text-jaune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" />
-                <circle cx="12" cy="10" r="2.6" />
-              </svg>
-              {lieu}
-            </span>
-          )}
-          {estPresent(org.tutelle?.sigle) && (
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="h-4 w-4 text-jaune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 21h18M5 21V10m14 11V10M3 10l9-6.5L21 10" />
-              </svg>
-              {org.tutelle?.sigle}
-            </span>
-          )}
-          {nb > 0 && (
-            <span class="inline-flex items-center gap-1.5">
-              <span class="h-2 w-2 rounded-full bg-brique" aria-hidden="true"></span>
-              {nb} {nb > 1 ? t(lang, 'home.acc_plural') : t(lang, 'home.acc_one')}
-            </span>
-          )}
+        <div data-hero-slide="1" class="hidden" aria-hidden="true">
+          <p class="mt-5 text-xs font-extrabold uppercase tracking-[0.16em] text-jaune">{t(lang, 'home.hero_slide_session')}</p>
+          <h2 class="mt-3 max-w-xl font-display text-[clamp(2rem,1.4rem+3vw,3.35rem)] font-black leading-[1.06] tracking-[-0.03em] text-white">
+            {t(lang, 'home.hero_session_title')}
+          </h2>
+          <p class="mt-4 max-w-xl font-serif text-base font-medium leading-relaxed text-white/85 sm:text-lg">
+            {t(lang, 'home.hero_session_desc')}
+          </p>
+          <p class="mt-4 inline-flex rounded-xl border border-jaune/40 bg-white/10 px-4 py-3 font-extrabold text-jaune-vif">
+            {t(lang, 'home.hero_session_fee')}
+          </p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={localizeUrl('/formations/', lang)} class="btn-3d-or w-full sm:w-auto">{t(lang, 'home.hero_session_cta')}</a>
+            <a href={localizeUrl('/contact/', lang)} class="btn-3d-verre w-full sm:w-auto">{t(lang, 'home.cta_contact')}</a>
+          </div>
+        </div>
+
+        <div class="mt-7 flex items-center gap-2" role="group" aria-label={t(lang, 'home.hero_label')}>
+          <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20" data-hero-previous aria-label={t(lang, 'home.hero_previous')}>
+            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H5m5 5-5-5 5-5" /></svg>
+          </button>
+          <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20" data-hero-next aria-label={t(lang, 'home.hero_next')}>
+            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" /></svg>
+          </button>
+          <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20" data-hero-pause aria-label={t(lang, 'home.hero_pause')} data-label-pause={t(lang, 'home.hero_pause')} data-label-resume={t(lang, 'home.hero_resume')}>
+            <svg data-pause-icon viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z" /></svg>
+            <svg data-play-icon viewBox="0 0 20 20" class="hidden h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M6 4.5a1 1 0 0 1 1.5-.86l8 4.5a1 1 0 0 1 0 1.72l-8 4.5A1 1 0 0 1 6 13.5z" /></svg>
+          </button>
+          <span class="ml-1 text-xs font-bold text-white/75" data-hero-indicator aria-live="polite">1 / 2</span>
         </div>
       </div>
 
@@ -166,11 +200,11 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
           </div>
         )}
 
-        {/* Badge flottant 3D — Nombre réel de filières */}
+        {/* Badge flottant 3D  Nombre réel de filières */}
         {nb > 0 && (
           <div class="anim-flotte pointer-events-none absolute -left-2 -top-4 z-20 hidden rounded-2xl border border-jaune/50 bg-vert-nuit/95 px-4 py-2.5 shadow-[0_18px_32px_-12px_rgba(0,0,0,0.65)] backdrop-blur-md sm:flex sm:items-center sm:gap-3 lg:-left-7">
             <span class="grid h-10 w-10 place-items-center rounded-xl bg-jaune font-display text-lg font-black text-vert-nuit shadow-[0_3px_0_#b57c00]">
-              0{nb}
+              {String(nb).padStart(2, '0')}
             </span>
             <span class="leading-tight">
               <span class="block text-xs font-extrabold uppercase tracking-wider text-jaune">{lang === 'en' ? 'Active trades' : 'Métiers ouverts'}</span>
@@ -214,9 +248,13 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
               <li class="flex items-center gap-3">
                 <span class="h-2 w-2 rotate-45 bg-jaune shadow-[0_0_0_2px_rgba(244,180,0,0.22)]" aria-hidden="true"></span>
                 {estPresent(p.url) ? (
-                  <a href={String(p.url)} rel="noopener noreferrer" target="_blank" class="font-display text-sm font-extrabold uppercase tracking-[0.12em] text-vert-nuit/75 no-underline transition hover:text-brique sm:text-base">{p.nom}</a>
+                  <a href={String(p.url)} rel="noopener noreferrer" target="_blank" class="flex items-center gap-3 font-display text-sm font-extrabold uppercase tracking-[0.12em] text-vert-nuit/75 no-underline transition hover:text-brique sm:text-base">
+                    {estPresent(p.logo) ? <img src={String(p.logo)} alt={p.nom} width="140" height="56" loading="lazy" decoding="async" class="h-12 w-auto max-w-[140px] object-contain" /> : p.nom}
+                  </a>
                 ) : (
-                  <span class="font-display text-sm font-extrabold uppercase tracking-[0.12em] text-vert-nuit/75 sm:text-base">{p.nom}</span>
+                  <span class="flex items-center gap-3 font-display text-sm font-extrabold uppercase tracking-[0.12em] text-vert-nuit/75 sm:text-base">
+                    {estPresent(p.logo) ? <img src={String(p.logo)} alt={p.nom} width="140" height="56" loading="lazy" decoding="async" class="h-12 w-auto max-w-[140px] object-contain" /> : p.nom}
+                  </span>
                 )}
               </li>
             ))}
@@ -227,7 +265,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
   )}
 
   {/* ========================================================================
-      MÉTIERS / FILIÈRES — Swipe Deck mobile + Grille 3D Tilt desktop
+      MÉTIERS / FILIÈRES  Swipe Deck mobile + Grille 3D Tilt desktop
       ======================================================================== */}
   {filieres.length > 0 && (
     <section class="motif-ndop relative py-12 sm:py-16 lg:py-20">
@@ -236,7 +274,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
           <div>
             <p class="section-kicker">{t(lang, 'home.choose_title')}</p>
             <h2 class="mt-2 font-display text-[clamp(1.65rem,1.25rem+1.8vw,2.6rem)] font-black tracking-[-0.025em] text-vert-nuit">
-              {lang === 'en' ? 'Seven hands-on workshops built for your future' : 'Sept ateliers concrets pour bâtir ton métier'}
+            {lang === 'en' ? `${filieres.length} hands-on workshops built for your future` : `${filieres.length} filières concrètes pour bâtir ton métier`}
             </h2>
           </div>
           <div class="flex items-center justify-between gap-3 sm:justify-end">
@@ -325,7 +363,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
   <QuizOrientation />
 
   {/* ========================================================================
-      PARCOURS EN 3 ÉTAPES — Cartes tactiles avec numéros 3D extrudés
+      PARCOURS EN 3 ÉTAPES  Cartes tactiles avec numéros 3D extrudés
       ======================================================================== */}
   <section class="border-y border-filet bg-white py-12 sm:py-16">
     <div class="mx-auto max-w-6xl px-4">
@@ -470,27 +508,36 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
   </section>
 
   {/* ========================================================================
-      ÉVÉNEMENTS & ACTUALITÉS (affichés automatiquement quand fournis)
+      SERVICES, FOIRES ET COLLABORATIONS
       ======================================================================== */}
-  {evenements.length > 0 && (
-    <section class="border-t border-filet bg-white py-12">
-      <div class="mx-auto max-w-6xl px-4">
-        <div class="flex items-baseline justify-between gap-4">
-          <h2 class="section-kicker">{t(lang, 'home.events_title')}</h2>
-          <a class="text-sm font-extrabold no-underline hover:underline" href={localizeUrl('/actualites/', lang)}>{t(lang, 'home.events_link')} →</a>
-        </div>
-        <ul class="mt-5 grid gap-4 sm:grid-cols-3">
-          {evenements.map(({ e, date }) => (
-            <li class="carte-vive p-5">
-              <time class="inline-block rounded-lg bg-vert-clair px-2.5 py-1 text-xs font-extrabold text-vert">{formatDate(date, lang)}</time>
-              <p class="mt-3 font-display text-lg font-black text-vert-nuit">{e.data.titre}</p>
-              {estPresent(e.data.lieu) && <p class="mt-1 text-sm text-gris">{e.data.lieu}{estPresent(e.data.heure) ? `, ${e.data.heure}` : ''}</p>}
-            </li>
-          ))}
-        </ul>
+  <section class="border-t border-filet bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="max-w-3xl">
+        <p class="section-kicker">{t(lang, 'home.services_title')}</p>
+        <p class="mt-3 text-base leading-relaxed text-encre/75">{t(lang, 'home.services_intro')}</p>
       </div>
-    </section>
-  )}
+      <ul class="mt-7 grid gap-4 sm:grid-cols-3">
+        {[
+          { title: t(lang, 'home.services_fairs_title'), body: t(lang, 'home.services_fairs_desc'), icon: 'M4 10h16M6 10V6l6-3 6 3v4M5 10v10m14-10v10M3 20h18' },
+          { title: t(lang, 'home.services_business_title'), body: t(lang, 'home.services_business_desc'), icon: 'M3 21h18M5 21V8l7-4 7 4v13M9 10h1m4 0h1m-6 4h1m4 0h1m-5 7v-4h4v4' },
+          { title: t(lang, 'home.services_households_title'), body: t(lang, 'home.services_households_desc'), icon: 'M3 11 12 4l9 7M5 10v10h14V10M9 20v-6h6v6' },
+        ].map((service) => (
+          <li class="carte-vive flex flex-col p-5 sm:p-6">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-vert-clair text-vert">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={service.icon} /></svg>
+            </span>
+            <h3 class="mt-4 font-display text-lg font-black text-vert-nuit">{service.title}</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-encre/75">{service.body}</p>
+            <a href={localizeUrl('/contact/', lang)} class="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-vert no-underline hover:underline">
+              {t(lang, 'home.services_contact')} <span aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CalendrierSessions evenements={evenements} lang={lang} />
 
   {actualites.length > 0 && (
     <section class="border-t border-filet bg-fond py-12">
@@ -502,7 +549,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
         <ul class="mt-5 grid gap-4 sm:grid-cols-3">
           {actualites.map((a) => (
             <li data-revele>
-              <a href={localizeUrl(`/actualites/${a.id}/`, lang)} class="carte-vive group block h-full p-5 no-underline">
+              <a href={localizeUrl(`/actualites/${slugActualite(a.id)}/`, lang)} class="carte-vive group block h-full p-5 no-underline">
                 <time class="text-xs font-bold text-gris">{formatDate(a.data.date, lang)}</time>
                 <h3 class="mt-2 font-display text-lg font-black text-vert-nuit group-hover:text-vert">{a.data.titre}</h3>
                 {estPresent(a.data.resume) && <p class="mt-2 text-sm text-encre/75">{a.data.resume}</p>}
@@ -515,7 +562,7 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
   )}
 
   {/* ========================================================================
-      APPEL À L'ACTION FINAL — Énergique et chaleureux
+      APPEL À L'ACTION FINAL  Énergique et chaleureux
       ======================================================================== */}
   <section data-revele class="surface-atelier grain-surface motif-kente relative overflow-hidden border-t border-white/10 text-white">
     <div class="relative z-10 mx-auto max-w-4xl px-4 py-14 text-center sm:py-16">
@@ -538,6 +585,51 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
   </section>
 
   <script>
+    const heroSlides = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+    const heroPrevious = document.querySelector<HTMLButtonElement>('[data-hero-previous]');
+    const heroNext = document.querySelector<HTMLButtonElement>('[data-hero-next]');
+    const heroPause = document.querySelector<HTMLButtonElement>('[data-hero-pause]');
+    const heroIndicator = document.querySelector<HTMLElement>('[data-hero-indicator]');
+    const pauseIcon = heroPause?.querySelector<HTMLElement>('[data-pause-icon]');
+    const playIcon = heroPause?.querySelector<HTMLElement>('[data-play-icon]');
+    if (heroSlides.length > 1 && heroPrevious && heroNext && heroPause) {
+      let activeSlide = 0;
+      let rotationTimer = 0;
+      let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const showSlide = (index: number) => {
+        activeSlide = (index + heroSlides.length) % heroSlides.length;
+        heroSlides.forEach((slide, i) => {
+          slide.classList.toggle('hidden', i !== activeSlide);
+          slide.setAttribute('aria-hidden', String(i !== activeSlide));
+        });
+        if (heroIndicator) heroIndicator.textContent = `${activeSlide + 1} / ${heroSlides.length}`;
+      };
+      const syncPause = () => {
+        heroPause.setAttribute('aria-label', paused ? heroPause.dataset.labelResume || '' : heroPause.dataset.labelPause || '');
+        pauseIcon?.classList.toggle('hidden', paused);
+        playIcon?.classList.toggle('hidden', !paused);
+        window.clearInterval(rotationTimer);
+        if (!paused) rotationTimer = window.setInterval(() => showSlide(activeSlide + 1), 7000);
+      };
+      heroPrevious.addEventListener('click', () => showSlide(activeSlide - 1));
+      heroNext.addEventListener('click', () => showSlide(activeSlide + 1));
+      heroPause.addEventListener('click', () => {
+        paused = !paused;
+        syncPause();
+      });
+      heroSlides[0].parentElement?.addEventListener('mouseenter', () => {
+        window.clearInterval(rotationTimer);
+      });
+      heroSlides[0].parentElement?.addEventListener('mouseleave', syncPause);
+      heroSlides[0].parentElement?.addEventListener('focusin', () => {
+        window.clearInterval(rotationTimer);
+      });
+      heroSlides[0].parentElement?.addEventListener('focusout', (event) => {
+        if (!event.relatedTarget || !heroSlides[0].parentElement?.contains(event.relatedTarget as Node)) syncPause();
+      });
+      syncPause();
+    }
+
     // Synchronise les points de pagination avec le carrousel tactile mobile
     const rail = document.querySelector<HTMLElement>('[data-rail]');
     const dotsWrap = document.querySelector<HTMLElement>('[data-rail-dots]');

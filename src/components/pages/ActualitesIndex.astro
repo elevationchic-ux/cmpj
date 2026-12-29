@@ -3,12 +3,20 @@
 // Composant partage FR/EN : lit la langue sur l'URL, ne retient que le contenu de cette langue.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CalendrierSessions from '../CalendrierSessions.astro';
 import EnTetePage from '../EnTetePage.astro';
 import { getActualitesPubliees, estPresent, slugActualite, getOrganisation } from '../../lib/contenu';
 import { getLang, localizeUrl, formatDate, t, type Lang } from '../../lib/i18n';
 
 const lang: Lang = getLang(Astro.url.pathname);
-const actualites = await getActualitesPubliees(lang);
+const toutesActualites = await getActualitesPubliees(lang);
+// Separer les offres d'emploi (categorie Carrières) des autres actualités.
+const estCarriere = (categorie: string | null | undefined) => {
+  const normalisee = (categorie ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return normalisee.includes('carrier') || normalisee.includes('career');
+};
+const carrières = toutesActualites.filter((a) => estCarriere(a.data.categorie));
+const actualites = toutesActualites.filter((a) => !estCarriere(a.data.categorie));
 const categories = Array.from(new Set(actualites.map((a) => a.data.categorie).filter((c) => estPresent(c)))) as string[];
 
 const evenements = (await getCollection('evenements', (e) => e.data.publie === true && (e.data.lang === 'en' ? 'en' : 'fr') === lang))
@@ -44,23 +52,27 @@ const ldEvenements = evenements.map(({ e, date }) => ({
 
   <div class="section-titre mx-auto max-w-4xl px-4 py-10">
     {
-      evenements.length > 0 && (
+      carrières.length > 0 && (
         <section class="mb-10">
-          <h2>{t(lang, 'news.upcoming')}</h2>
-          <ul class="mt-3 divide-y divide-filet border-y border-filet">
-            {evenements.map(({ e, date }) => (
-              <li class="flex flex-wrap gap-x-4 gap-y-1 py-3">
-                <time class="font-semibold text-vert">{formatDate(date, lang)}</time>
-                <div>
-                  <p class="font-medium">{e.data.titre}</p>
-                  {estPresent(e.data.lieu) && <p class="text-sm text-gris">{e.data.lieu}{estPresent(e.data.heure) ? `, ${e.data.heure}` : ''}</p>}
-                </div>
+          <h2>{t(lang, 'news.jobs')}</h2>
+          <ul class="mt-4 grid gap-4">
+            {carrières.map((a) => (
+              <li>
+                <a href={localizeUrl(`/actualites/${slugActualite(a.id)}/`, lang)} class="carte-vive group block border-l-4 border-brique bg-white p-5 no-underline">
+                  <time class="text-xs font-bold text-gris">{formatDate(a.data.date, lang)}</time>
+                  <h3 class="mt-1 font-display text-lg font-black text-vert-nuit group-hover:text-vert">{a.data.titre}</h3>
+                  {estPresent(a.data.resume) && <p class="mt-1.5 text-sm text-encre/80">{a.data.resume}</p>}
+                </a>
               </li>
             ))}
           </ul>
         </section>
       )
     }
+
+    <div class="mb-10 -mx-4 sm:mx-0">
+      <CalendrierSessions evenements={evenements} lang={lang} />
+    </div>
 
     {
       actualites.length > 0 ? (

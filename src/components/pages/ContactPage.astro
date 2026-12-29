@@ -13,6 +13,13 @@ const org = await getOrganisation(lang);
 const adr = org.adresse ?? {};
 const contacts = org.contacts ?? {};
 const reseaux = org.reseaux ?? {};
+const liensReseaux = [
+  { nom: 'Facebook', url: reseaux.facebook },
+  { nom: 'Instagram', url: reseaux.instagram },
+  { nom: 'LinkedIn', url: reseaux.linkedin },
+  { nom: 'YouTube', url: reseaux.youtube },
+  { nom: 'TikTok', url: reseaux.tiktok },
+].filter((lien) => estPresent(lien.url));
 const gps = org.coordinatees_gps ?? {};
 const whatsapp = lienWhatsApp(contacts.whatsapp, t(lang, 'contact.whatsapp_msg'));
 
@@ -97,9 +104,8 @@ const fil = [{ titre: t(lang, 'contact.home'), url: '/' }, { titre: t(lang, 'con
           </p>
         )}
 
-        <ul class="mt-6 flex flex-wrap gap-3 text-sm">
-          {estPresent(reseaux.facebook) && <li><a class="btn-3d-verre !min-h-[40px] !px-3.5 !text-sm" href={reseaux.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>}
-          {estPresent(reseaux.tiktok) && <li><a class="btn-3d-verre !min-h-[40px] !px-3.5 !text-sm" href={reseaux.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a></li>}
+        <ul class="mt-6 flex flex-wrap gap-3 text-sm" aria-label={t(lang, 'footer.follow')}>
+          {liensReseaux.map((lien) => <li><a class="btn-3d-verre !min-h-[40px] !px-3.5 !text-sm" href={String(lien.url)} target="_blank" rel="noopener noreferrer">{lien.nom}<span class="sr-only">{t(lang, 'a11y.new_tab')}</span></a></li>)}
         </ul>
 
         {carte && (

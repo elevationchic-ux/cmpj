@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /* ============================================================================
-   POLICES AUTO-HÉBERGÉES — Zéro latence réseau, rendu net dès la 1ère frame
+   POLICES AUTO-HÉBERGÉES  Zéro latence réseau, rendu net dès la 1ère frame
    ============================================================================ */
 @font-face {
   font-family: 'Source Sans 3 Fallback';
@@ -341,7 +341,7 @@
 }
 
 /* ============================================================================
-   MICRO-GRAIN TACTILE (papier / émail — brise l'aspect plat "IA")
+   MICRO-GRAIN TACTILE (papier / émail  brise l'aspect plat "IA")
    ============================================================================ */
 .grain-surface {
   position: relative;

@@ -3,7 +3,7 @@
 // Fonctionne sans JavaScript ; mémorise le choix via cookie.
 import { getLang, localizeUrl, t, LOCALES } from '../lib/i18n';
 
-const path = Astro.url.pathname;
+const path = Astro.props.path ?? Astro.url.pathname;
 const lang = getLang(path);
 const libelle: Record<string, string> = { fr: 'FR', en: 'EN' };
 ---

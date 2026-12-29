@@ -33,7 +33,7 @@ const site = await getSite(lang);
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const canonical = pageUrl.href;
 // Alternates hreflang : la page miroir dans chaque langue, plus x-default sur la version francaise.
-const alternates = LOCALES.map((code) => {
+const alternates = props.noindex ? [] : LOCALES.map((code) => {
   const u = new URL(localizeUrl(Astro.url.pathname, code), Astro.site ?? Astro.url);
   return { hreflang: code, href: u.href };
 });
@@ -73,7 +73,13 @@ const meme = sansVides({
   address: Object.keys(postal).length > 1 ? postal : undefined,
   email: estPresent(contacts.email) ? contacts.email : undefined,
   telephone: estPresent(contacts.telephones) ? contacts.telephones?.[0] : undefined,
-  sameAs: [org.reseaux?.facebook, org.reseaux?.tiktok].filter(Boolean),
+  sameAs: [
+    org.reseaux?.facebook,
+    org.reseaux?.instagram,
+    org.reseaux?.linkedin,
+    org.reseaux?.youtube,
+    org.reseaux?.tiktok,
+  ].filter(Boolean),
   parentOrganization: estPresent(org.tutelle?.ministere)
     ? { '@type': 'GovernmentOrganization', name: org.tutelle?.ministere }
     : undefined,
@@ -101,7 +107,7 @@ const meme = sansVides({
         }
         // Mode economies de donnees : les animations decoratives sont coupees.
         const connexion = navigator.connection;
-        if (connexion && (connexion as any).saveData) {
+        if (connexion && connexion.saveData) {
           document.documentElement.classList.add('sd');
         }
       } catch (e) {}
@@ -114,7 +120,7 @@ const meme = sansVides({
     {
       alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)
     }
-    <link rel="alternate" hreflang="x-default" href={new URL(localizeUrl(Astro.url.pathname, 'fr'), Astro.site ?? Astro.url).href} />
+    {!props.noindex && <link rel="alternate" hreflang="x-default" href={new URL(localizeUrl(Astro.url.pathname, 'fr'), Astro.site ?? Astro.url).href} />}
     {props.noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
@@ -142,12 +148,12 @@ const meme = sansVides({
     <link
       rel="alternate"
       type="application/rss+xml"
-      title={`${org.denomination_courte ?? 'CMPJ'} — ${t(lang, 'news.heading')}`}
+      title={`${org.denomination_courte ?? 'CMPJ'}  ${t(lang, 'news.heading')}`}
       href={new URL(localizeUrl('/actualites.xml', lang), Astro.site ?? Astro.url).href} />
     <link
       rel="alternate"
       type="text/calendar"
-      title={`${org.denomination_courte ?? 'CMPJ'} — ${t(lang, 'news.upcoming')}`}
+      title={`${org.denomination_courte ?? 'CMPJ'}  ${t(lang, 'news.upcoming')}`}
       href={new URL(localizeUrl('/evenements.ics', lang), Astro.site ?? Astro.url).href} />
   </head>
   <body>
@@ -160,7 +166,7 @@ const meme = sansVides({
       >{t(lang, 'a11y.skip')}</a
     >
 
-    <SiteHeader org={org} site={site} />
+    <SiteHeader org={org} site={site} langPath={props.noindex ? '/' : Astro.url.pathname} />
 
     <main id="contenu">
       <slot />

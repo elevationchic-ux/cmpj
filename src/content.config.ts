@@ -63,6 +63,9 @@ const organisation = defineCollection({
     reseaux: z
       .object({
         facebook: texteLibre,
+        instagram: texteLibre,
+        linkedin: texteLibre,
+        youtube: texteLibre,
         tiktok: texteLibre,
       })
       .optional(),
@@ -223,6 +226,7 @@ const partenaires = defineCollection({
     nom: z.string(),
     role: texteLibre,
     url: texteLibre,
+    logo: texteLibre,
     ordre: z.number().optional(),
   }),
 });

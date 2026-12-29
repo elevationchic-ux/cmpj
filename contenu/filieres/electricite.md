@@ -1,5 +1,5 @@
 ---
-titre: Électricité
+titre: Électricité d’équipement
 slug: electricite
 ordre: 2
 publie: true

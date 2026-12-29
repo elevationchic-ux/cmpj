@@ -1,5 +1,5 @@
 ---
-titre: Joinery
+titre: Wood joinery
 slug: menuiserie
 ordre: 5
 publie: true

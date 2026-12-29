@@ -1,5 +1,5 @@
 ---
-titre: Menuiserie
+titre: Menuiserie bois
 slug: menuiserie
 ordre: 5
 publie: true

@@ -7,7 +7,7 @@ import BasculeLangue from './BasculeLangue.astro';
 import Lisibilite from './Lisibilite.astro';
 import Embleme from './Embleme.astro';
 
-const { org } = Astro.props;
+const { org, langPath = Astro.url.pathname } = Astro.props;
 const lang: Lang = getLang(Astro.url.pathname);
 const nav = await getNavigation(lang);
 const liens = (nav.liens ?? [])
@@ -49,7 +49,7 @@ const isActive = (url: string) =>
           <div class="hidden sm:block">
             <Lisibilite />
           </div>
-          <BasculeLangue />
+          <BasculeLangue path={langPath} />
         </div>
       </div>
     </div>

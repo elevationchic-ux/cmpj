@@ -1,5 +1,5 @@
 ---
-titre: Electrical Installation
+titre: Electrical equipment
 slug: electricite
 ordre: 2
 publie: true

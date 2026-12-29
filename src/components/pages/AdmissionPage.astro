@@ -63,7 +63,7 @@ const fil = [{ titre: t(lang, 'admission.home'), url: '/' }, { titre: t(lang, 'a
                   <span class="block font-bold text-vert-nuit group-hover:underline">{doc.titre}</span>
                   <span class="mt-0.5 block text-sm text-encre/75">
                     {[estPresent(doc.format) ? doc.format : null, estPresent(doc.taille) ? doc.taille : null].filter(Boolean).join(' · ')}
-                    {estPresent(doc.description) ? ` — ${doc.description}` : ''}
+                    {estPresent(doc.description) ? `  ${doc.description}` : ''}
                   </span>
                 </span>
               </a>
