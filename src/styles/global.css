@@ -500,15 +500,35 @@
   box-shadow: 0 0 0 3px rgb(244 180 0 / 0.28);
 }
 
+h2.section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: clamp(1.35rem, 1rem + 1.1vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-transform: none;
+  color: var(--color-vert-nuit);
+}
+
+h2.section-kicker::before {
+  width: 1rem;
+  height: 2px;
+  border-radius: 0;
+  background: var(--color-vert);
+  box-shadow: none;
+}
+
 .section-titre > h2,
 .section-titre h2.titre-eyebrow {
   font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 800;
-  line-height: 1.4;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-vert);
+  font-size: clamp(1.35rem, 1rem + 1.1vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--color-vert-nuit);
 }
 
 .liste-metiers {

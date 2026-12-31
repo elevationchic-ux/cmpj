@@ -3,8 +3,8 @@ titre: "Applications open for metalworking roles"
 date: 2026-12-29
 categorie: Careers
 resume: "An opportunity featured in Centre materials is seeking candidates in welding, metal fabrication, aluminium joinery and metalworking."
-image: null
-image_legende: null
+image: /images/offres-emploi/appel-candidatures-metallurgie.jpeg
+image_legende: Recruitment flyer for metalworking and industrial manufacturing roles.
 publie: true
 lang: en
 ---

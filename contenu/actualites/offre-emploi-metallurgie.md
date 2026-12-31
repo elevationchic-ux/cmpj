@@ -3,8 +3,8 @@ titre: "Appel à candidatures dans les métiers de la métallurgie"
 date: 2026-12-29
 categorie: Carrières
 resume: "Une offre présentée sur les supports du Centre recherche plusieurs profils en soudure, fabrication métallique, menuiserie aluminium et transformation des métaux."
-image: null
-image_legende: null
+image: /images/offres-emploi/appel-candidatures-metallurgie.jpeg
+image_legende: Flyer de l’offre d’emploi dans les métiers de la métallurgie et de la fabrication industrielle.
 publie: true
 lang: fr
 ---

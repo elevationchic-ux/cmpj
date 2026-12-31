@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EnTetePage from '../EnTetePage.astro';
 import { getGalerie, estPresent } from '../../lib/contenu';
 import { getLang, t, type Lang } from '../../lib/i18n';
+import { videosCentre } from '../../lib/videosCentre';
 
 const lang: Lang = getLang(Astro.url.pathname);
 const albums = await getGalerie(lang);
@@ -48,4 +49,42 @@ const fil = [{ titre: t(lang, 'news.home'), url: '/' }, { titre: t(lang, 'galler
       )
     }
   </div>
+
+  <section class="mx-auto max-w-6xl px-4 pb-12" aria-labelledby="galerie-videos">
+    <h2 id="galerie-videos" class="font-display text-2xl font-bold text-vert-nuit sm:text-3xl">
+      {lang === 'en' ? 'Videos from the Centre' : 'Vidéos du Centre'}
+    </h2>
+    <ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {videosCentre.map((video) => {
+        const legende = lang === 'en' ? video.titreEn : video.titre;
+        return (
+          <li>
+            <a
+              href={`https://www.youtube.com/watch?v=${video.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group block h-full text-encre no-underline"
+              aria-label={`${legende} — YouTube`}
+            >
+              <div class="relative aspect-video overflow-hidden bg-[#e7eee9]">
+                <img
+                  src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                  alt=""
+                  width="480"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition group-hover:brightness-90"
+                />
+                <span class="absolute bottom-3 left-3 grid h-10 w-10 place-items-center rounded-full bg-white text-vert" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" class="ml-0.5 h-4 w-4" fill="currentColor"><path d="M6 4.5a1 1 0 0 1 1.5-.86l8 4.5a1 1 0 0 1 0 1.72l-8 4.5A1 1 0 0 1 6 13.5z" /></svg>
+                </span>
+              </div>
+              <h3 class="mt-3 text-base font-semibold leading-snug text-vert-nuit group-hover:text-vert">{legende}</h3>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
 </BaseLayout>
