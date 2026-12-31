@@ -7,6 +7,8 @@ import CalendrierSessions from '../CalendrierSessions.astro';
 import IconFiliere from '../IconFiliere.astro';
 import IllustrationFiliere from '../IllustrationFiliere.astro';
 import QuizOrientation from '../QuizOrientation.astro';
+import TemoignagesAccueil from '../TemoignagesAccueil.astro';
+import VideosCentre from '../VideosCentre.astro';
 import { getOrganisation, getSite, estPresent, getActualitesPubliees, getFilieresPubliees, getPartenaires, slugActualite } from '../../lib/contenu';
 import { getLang, localizeUrl, t, formatDate, nombreEnLettres, type Lang } from '../../lib/i18n';
 
@@ -523,6 +525,10 @@ const resumeCourt = (r: string | null | undefined, max = 104): string => {
   </section>
 
   <CalendrierSessions evenements={evenements} lang={lang} />
+
+  <TemoignagesAccueil />
+
+  <VideosCentre />
 
   {actualites.length > 0 && (
     <section class="border-t border-filet bg-fond py-12">

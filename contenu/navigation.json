@@ -8,8 +8,9 @@
       { "titre": "Programmes", "url": "/programmes/", "ordre": 3, "groupe": "decouvrir" },
       { "titre": "Actualités", "url": "/actualites/", "ordre": 4, "groupe": "decouvrir" },
       { "titre": "Galerie", "url": "/galerie/", "ordre": 5, "groupe": "decouvrir" },
-      { "titre": "Admission", "url": "/admission/", "ordre": 6, "groupe": "agir" },
-      { "titre": "Contact", "url": "/contact/", "ordre": 7, "groupe": "agir" }
+      { "titre": "Carrières", "url": "/carrieres/", "ordre": 6, "groupe": "agir" },
+      { "titre": "Admission", "url": "/admission/", "ordre": 7, "groupe": "agir" },
+      { "titre": "Contact", "url": "/contact/", "ordre": 8, "groupe": "agir" }
     ],
     "liens_pied": [
       { "titre": "Textes officiels", "url": "/textes-officiels/" },
@@ -28,8 +29,9 @@
       { "titre": "Programmes", "url": "/programmes/", "ordre": 3, "groupe": "decouvrir" },
       { "titre": "News", "url": "/actualites/", "ordre": 4, "groupe": "decouvrir" },
       { "titre": "Gallery", "url": "/galerie/", "ordre": 5, "groupe": "decouvrir" },
-      { "titre": "Admission", "url": "/admission/", "ordre": 6, "groupe": "agir" },
-      { "titre": "Contact", "url": "/contact/", "ordre": 7, "groupe": "agir" }
+      { "titre": "Careers", "url": "/carrieres/", "ordre": 6, "groupe": "agir" },
+      { "titre": "Admission", "url": "/admission/", "ordre": 7, "groupe": "agir" },
+      { "titre": "Contact", "url": "/contact/", "ordre": 8, "groupe": "agir" }
     ],
     "liens_pied": [
       { "titre": "Official texts", "url": "/textes-officiels/" },

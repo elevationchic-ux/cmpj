@@ -1,0 +1,61 @@
+---
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="mx-auto max-w-6xl px-4 pt-8 sm:pt-12" aria-labelledby="mot-bienvenue">
+  <div class="grid overflow-hidden border border-filet bg-white md:grid-cols-[minmax(240px,0.72fr)_1.6fr]">
+    <img
+      src="/images/identite/chef-centre-cmpjr.jpeg"
+      alt={lang === 'en' ? 'Ayum James Ndep, Director of the CMPJ Regional Centre of the Littoral' : 'Ayum James Ndep, Chef du CMPJ Régional du Littoral'}
+      width="1372"
+      height="914"
+      loading="lazy"
+      decoding="async"
+      class="h-full max-h-[34rem] min-h-64 w-full object-cover object-[50%_25%]"
+    />
+    <div class="p-6 sm:p-8 lg:p-10">
+      <p class="text-sm font-semibold text-vert">
+        {lang === 'en' ? 'A welcome message' : 'Le mot du Chef de Centre'}
+      </p>
+      <h2 id="mot-bienvenue" class="mt-2 font-serif text-2xl font-bold text-vert-nuit sm:text-3xl">
+        {lang === 'en' ? 'Welcome to the CMPJ Regional Centre of the Littoral' : 'Mot de bienvenue du Chef de Centre'}
+      </h2>
+      {lang === 'en' ? (
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-encre/85">
+          <p>Dear visitors, partners, service providers, business operators and learners,</p>
+          <p>It is with great pleasure that I welcome you to the official website of the Regional Multipurpose Youth Empowerment Centre of the Littoral.</p>
+          <p>Our Centre is dedicated to vocational training, skills development, entrepreneurship and the social and economic integration of young people.</p>
+          <p>Beyond training, the CMPJ Regional Centre of the Littoral also makes its workshops and expertise available to individuals, households and businesses through services in metalworking, car mechanics, masonry, IT, communication and other professional fields.</p>
+          <p>We also organise quarterly commercial and professional exhibitions in Ngueben to present our work, showcase learners' skills and give the public an opportunity to discover and purchase products and services from our workshops.</p>
+          <p>We invite young people, businesses, traders, craftspeople and the wider community to discover our training programmes, request our services and build partnerships with our Centre.</p>
+          <p class="font-semibold text-vert-nuit">The CMPJ Regional Centre of the Littoral welcomes you: come and learn, discover, place an order and work with us!</p>
+          <p>I wish you an excellent visit to our platform.</p>
+        </div>
+      ) : (
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-encre/85">
+          <p>Chers visiteurs, partenaires, prestataires, opérateurs économiques et apprenants,</p>
+          <p>C'est avec un réel plaisir que je vous souhaite la bienvenue sur le site officiel du Centre Multifonctionnel de Promotion des Jeunes Régional du Littoral.</p>
+          <p>Notre centre est un espace dédié à la formation professionnelle, au développement des compétences, à l'entrepreneuriat et à l'insertion socio-économique des jeunes.</p>
+          <p>Au-delà de la formation, le CMPJ Régional du Littoral met également ses ateliers et son savoir-faire au service des particuliers, des ménages et des entreprises, à travers diverses prestations en menuiserie métallique, mécanique automobile, maçonnerie, informatique, communication et autres domaines professionnels.</p>
+          <p>Nous organisons également des expositions commerciales et professionnelles trimestrielles à Ngueben, afin de présenter nos réalisations, valoriser les compétences de nos apprenants et permettre au public de découvrir et d'acquérir les produits et services de nos différents ateliers.</p>
+          <p>Nous invitons les jeunes, les entreprises, les commerçants, les artisans et toute la population à découvrir nos formations, solliciter nos prestations et nouer des partenariats avec notre centre.</p>
+          <p class="font-semibold text-vert-nuit">Le CMPJ Régional du Littoral vous ouvre ses portes : venez vous former, découvrir, commander et collaborer avec nous !</p>
+          <p>Je vous souhaite une excellente visite sur notre plateforme.</p>
+        </div>
+      )}
+      <div class="mt-6 border-t border-filet pt-4">
+        <p class="font-bold text-vert-nuit">AYUM JAMES NDEP</p>
+        <p class="text-sm text-gris">
+          {lang === 'en' ? 'Director, CMPJ Regional Centre of the Littoral' : 'Chef de Centre'}
+        </p>
+        {lang === 'en' && <p class="text-sm text-gris">Regional Multipurpose Youth Empowerment Centre of the Littoral</p>}
+      </div>
+    </div>
+  </div>
+</section>

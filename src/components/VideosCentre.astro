@@ -1,0 +1,63 @@
+---
+import { getLang, type Lang } from '../lib/i18n';
+
+const lang: Lang = getLang(Astro.url.pathname);
+const videos = [
+  { id: 'hiqUUcBxyqw', titre: 'Découvrez le Centre Multifonctionnel de Promotion des Jeunes Régional du Littoral !', titreEn: 'Discover the Regional Multipurpose Youth Empowerment Centre of the Littoral!' },
+  { id: 'nyvWF_q5coM', titre: 'Interview de M. Amvela', titreEn: 'Interview with Mr Amvela' },
+  { id: 'qBg3eSjPcBY', titre: 'Interview de M. Beyeme, chargé des enrôlements à la Carte jeune biométrique', titreEn: 'Interview with Mr Beyeme, in charge of biometric Youth Card registrations' },
+  { id: '5KOSjCipb08', titre: 'Interview de Mme Engomè, chargée des affaires générales du CMPJ-R', titreEn: 'Interview with Mrs Engomè, CMPJ-R general affairs officer' },
+  { id: 'Wc-vug1EeAI', titre: 'Interview de Mme Eyaman, formatrice en industrie de l’habillement', titreEn: 'Interview with Mrs Eyaman, clothing industry trainer' },
+  { id: 'lYo3bxCrxHU', titre: 'Interview de M. Ngamga Renauld, formateur en électricité du bâtiment', titreEn: 'Interview with Mr Ngamga Renauld, building electricity trainer' },
+  { id: 'z_oHdPm-KD4', titre: 'Interview de M. Wandje Serge Citadelle, responsable de site du Projet Filets Sociaux (PFS-AIE)', titreEn: 'Interview with Mr Wandje Serge Citadelle, Social Safety Nets Project (PFS-AIE) site manager' },
+  { id: 'P4NGPTHuc88', titre: 'Visite du Délégué régional du MINJEC au CMPJ Régional du Littoral', titreEn: 'Visit of the MINJEC Regional Delegate to the CMPJ Regional Centre of the Littoral' },
+];
+---
+
+<section class="py-12 sm:py-16" aria-labelledby="videos-centre-titre">
+  <div class="mx-auto max-w-6xl px-4">
+    <div class="max-w-2xl">
+      <p class="section-kicker">{lang === 'en' ? 'Watch and discover' : 'À voir et à découvrir'}</p>
+      <h2 id="videos-centre-titre" class="mt-2 font-display text-2xl font-bold text-vert-nuit sm:text-3xl">
+        {lang === 'en' ? 'Videos from the Centre' : 'Le Centre en vidéos'}
+      </h2>
+      <p class="mt-2 text-encre/75">
+        {lang === 'en'
+          ? 'Interviews, training workshops and highlights from the CMPJ Regional Centre of the Littoral.'
+          : 'Interviews, ateliers de formation et temps forts du CMPJ Régional du Littoral.'}
+      </p>
+    </div>
+    <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {videos.map((video) => {
+        const titre = lang === 'en' ? video.titreEn : video.titre;
+        return (
+          <li>
+            <a
+              href={`https://www.youtube.com/watch?v=${video.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group block h-full text-encre no-underline"
+              aria-label={`${titre} — YouTube`}
+            >
+              <div class="relative aspect-video overflow-hidden bg-[#e7eee9]">
+                <img
+                  src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                  alt=""
+                  width="480"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition group-hover:brightness-90"
+                />
+                <span class="absolute bottom-3 left-3 grid h-10 w-10 place-items-center rounded-full bg-white text-vert" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" class="ml-0.5 h-4 w-4" fill="currentColor"><path d="M6 4.5a1 1 0 0 1 1.5-.86l8 4.5a1 1 0 0 1 0 1.72l-8 4.5A1 1 0 0 1 6 13.5z" /></svg>
+                </span>
+              </div>
+              <h3 class="mt-3 text-base font-semibold leading-snug text-vert-nuit group-hover:text-vert">{titre}</h3>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

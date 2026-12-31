@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EnTetePage from '../EnTetePage.astro';
+import { estPresent, getOrganisation } from '../../lib/contenu';
+import { getLang, localizeUrl, formatDate, type Lang } from '../../lib/i18n';
+import { slugActualite } from '../../lib/contenu';
+
+const lang: Lang = getLang(Astro.url.pathname);
+const org = await getOrganisation(lang);
+const email = org.contacts?.email;
+const offres = (await getCollection('actualites', (entry) =>
+  entry.data.publie === true &&
+  (entry.data.lang === 'en' ? 'en' : 'fr') === lang &&
+  /^(carrières|careers)$/i.test(entry.data.categorie?.trim() ?? '')
+)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const titre = lang === 'en' ? 'Careers and recruitment' : 'Carrières et recrutement';
+const description = lang === 'en'
+  ? 'Job opportunities from the CMPJ Regional Centre of the Littoral and its partners.'
+  : 'Offres d’emploi du CMPJ Régional du Littoral et de ses partenaires.';
+const fil = [{ titre: lang === 'en' ? 'Home' : 'Accueil', url: '/' }, { titre }];
+---
+
+<BaseLayout title={titre} description={description}>
+  <EnTetePage titre={titre} chapeau={description} fil={fil} />
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <div class="mb-8 max-w-3xl">
+      <p class="leading-relaxed text-encre/80">
+        {lang === 'en'
+          ? 'Find recruitment notices published by the Centre and its partners. Each notice specifies the role and application details.'
+          : 'Retrouvez ici les avis de recrutement publiés par le Centre et ses partenaires. Chaque annonce précise les profils recherchés et les modalités de candidature.'}
+      </p>
+      {estPresent(email) && (
+        <p class="mt-3 text-sm text-gris">
+          {lang === 'en' ? 'Applications and questions:' : 'Candidatures et renseignements :'}{' '}
+          <a href={`mailto:${email}`} class="font-semibold text-vert">{email}</a>
+        </p>
+      )}
+    </div>
+
+    {offres.length > 0 ? (
+      <ul class="space-y-5">
+        {offres.map((offre) => (
+          <li class="border border-filet bg-white p-5 sm:p-7">
+            <p class="text-sm font-semibold text-gris">{formatDate(offre.data.date, lang)}</p>
+            <h2 class="mt-2 font-display text-xl font-bold text-vert-nuit sm:text-2xl">{offre.data.titre}</h2>
+            {estPresent(offre.data.resume) && <p class="mt-3 leading-relaxed text-encre/80">{offre.data.resume}</p>}
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a
+                href={localizeUrl(`/actualites/${slugActualite(offre.id)}/`, lang)}
+                class="inline-flex min-h-11 items-center border border-vert px-4 font-semibold text-vert no-underline hover:bg-vert-clair"
+              >
+                {lang === 'en' ? 'Read the notice' : 'Lire l’annonce'}
+              </a>
+              {estPresent(email) && (
+                <a
+                  href={`mailto:${email}?subject=${encodeURIComponent(`${lang === 'en' ? 'Application' : 'Candidature'} — ${offre.data.titre}`)}`}
+                  class="inline-flex min-h-11 items-center bg-vert px-4 font-semibold text-white no-underline hover:bg-vert-nuit"
+                >
+                  {lang === 'en' ? 'Apply by email' : 'Postuler par e-mail'}
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="border-t border-filet py-6 text-encre/75">
+        {lang === 'en' ? 'No current job notices are published.' : 'Aucune offre d’emploi n’est publiée pour le moment.'}
+      </p>
+    )}
+  </main>
+</BaseLayout>

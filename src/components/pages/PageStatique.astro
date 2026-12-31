@@ -5,6 +5,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EnTetePage from '../EnTetePage.astro';
 import Chronologie from '../Chronologie.astro';
+import MotBienvenue from '../MotBienvenue.astro';
 import { getLang, t, type Lang } from '../../lib/i18n';
 
 interface Props {
@@ -19,6 +20,7 @@ const fil = [{ titre: t(lang, 'contact.home'), url: '/' }, { titre: page.data.ti
 
 <BaseLayout title={titre} description={page.data.description}>
   <EnTetePage titre={page.data.titre} chapeau={page.data.description} fil={fil} />
+  {page.data.slug === 'le-centre' && <MotBienvenue lang={lang} />}
   <article class="mx-auto max-w-4xl px-4 py-10">
     <div class="carte-vive p-6 sm:p-10">
       <div class="prose max-w-none">

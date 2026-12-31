@@ -1,0 +1,64 @@
+---
+import { getTemoignages, getOrganisation, estPresent } from '../lib/contenu';
+import { getLang, localizeUrl, type Lang } from '../lib/i18n';
+
+const lang: Lang = getLang(Astro.url.pathname);
+const temoignages = await getTemoignages(lang);
+const org = await getOrganisation(lang);
+const email = org.contacts?.email;
+---
+
+<section class="border-y border-filet bg-white py-12 sm:py-16" aria-labelledby="temoignages-titre">
+  <div class="mx-auto max-w-6xl px-4">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="section-kicker">{lang === 'en' ? 'Learner experiences' : 'Leurs expériences'}</p>
+        <h2 id="temoignages-titre" class="mt-2 font-display text-2xl font-bold text-vert-nuit sm:text-3xl">
+          {lang === 'en' ? 'Testimonials' : 'Témoignages'}
+        </h2>
+      </div>
+      {temoignages.length > 0 && (
+        <a href={localizeUrl('/galerie/', lang)} class="text-sm font-semibold text-vert no-underline hover:underline">
+          {lang === 'en' ? 'Discover the Centre' : 'Découvrir le Centre'} →
+        </a>
+      )}
+    </div>
+
+    {temoignages.length > 0 ? (
+      <ul class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {temoignages.map((temoignage) => (
+          <li class="border-l-2 border-vert bg-fond-clair p-5">
+            <blockquote class="font-serif text-lg leading-relaxed text-encre">
+              “{temoignage.texte}”
+            </blockquote>
+            <div class="mt-5 flex items-center gap-3 border-t border-filet pt-4">
+              {estPresent(temoignage.photo) && (
+                <img src={String(temoignage.photo)} alt="" width="48" height="48" loading="lazy" decoding="async" class="h-12 w-12 rounded-full object-cover" />
+              )}
+              <div>
+                {estPresent(temoignage.nom) && <p class="font-semibold text-vert-nuit">{temoignage.nom}</p>}
+                {estPresent(temoignage.metier) && <p class="text-sm text-gris">{temoignage.metier}</p>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="mt-6 flex flex-col gap-3 border-t border-filet pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-encre/75">
+          {lang === 'en'
+            ? 'No learner testimonials have been published yet.'
+            : 'Aucun témoignage d’apprenant n’a encore été publié.'}
+        </p>
+        {estPresent(email) && (
+          <a
+            href={`mailto:${email}?subject=${encodeURIComponent(lang === 'en' ? 'CMPJ testimonial' : 'Témoignage CMPJ-R')}`}
+            class="inline-flex items-center gap-2 font-semibold text-vert no-underline hover:underline"
+          >
+            {lang === 'en' ? 'Share your experience' : 'Partager votre expérience'} →
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</section>
